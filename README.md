@@ -142,7 +142,7 @@ ssh comma@<裝置 IP>
 cd /data
 mv openpilot openpilot.bak     # 保留原本的安裝，之後可以換回來
 git -c submodule.tinygrad.update=none clone --depth=1 --recurse-submodules \
-  -b claude/gifted-dirac-5sbp3o https://github.com/Miiduoa/autopilot.git openpilot
+  -b main https://github.com/Miiduoa/autopilot.git openpilot
 cd openpilot
 git -c 'remote.origin.fetch=^refs/heads/*' submodule update --init --depth 1 -- tinygrad_repo
 git submodule update --init
@@ -154,7 +154,8 @@ sudo reboot
 
 注意：
 
-- 這個分支指定的系統版本是 AGNOS `20.8-sunnypilot.2`。如果裝置目前不是這個版本，開機時會自動刷新系統，請接著電源等它完成。
+- 請安裝 `main`。裝置的更新程式會追蹤安裝時所用的分支，之後那個分支有新提交就會提示更新。`claude/` 開頭的是開發用分支，上面可能有還沒跑完檢查的修改；內容要先跑完 CI 才會合併進 `main`。
+- 這個版本指定的系統版本是 AGNOS `20.8-sunnypilot.2`。如果裝置目前不是這個版本，開機時會自動刷新系統，請接著電源等它完成。
 - 換回原本的安裝：`cd /data && mv openpilot openpilot.altis && mv openpilot.bak openpilot && sudo reboot`。
 - 上面的下載步驟（clone、子模組、LFS）我在一台 Linux 機器上照做過，可以完成。但我沒有 comma 3X，裝置上的編譯與開機流程沒有實測過。
 
