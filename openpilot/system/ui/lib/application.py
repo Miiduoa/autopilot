@@ -77,6 +77,10 @@ NOTO_FONTS = {
   "zh-CHS": "NotoSansCJKsc-Regular.otf",
   "zh-CHT": "NotoSansCJKtc-Regular.otf",
 }
+# Names are not part of the UI and can hold any character: a road, a Wi-Fi network. This font has the Chinese characters
+# of Big5, so a name in Chinese is drawn from it, in every language of the UI.
+NAMES_FONT = NOTO_FONTS["zh-CHT"]
+MAX_NAMES_CHARS = 300
 
 
 class FontWeight(StrEnum):
@@ -105,8 +109,22 @@ class TextAlignmentVertical(IntEnum):
   BOTTOM = 2
 
 
-def font_fallback(font: rl.Font) -> rl.Font:
-  """Use a Noto fallback for languages not covered by Inter."""
+def _is_chinese(char: str) -> bool:
+  code = ord(char)
+  return 0x2E80 <= code <= 0x9FFF or 0xF900 <= code <= 0xFAFF or 0xFF00 <= code <= 0xFFEF
+
+
+def font_fallback(font: rl.Font, text: str = "") -> rl.Font:
+  """Use a Noto fallback for languages not covered by Inter, and for a name in Chinese."""
+  if text and not text.isascii():
+    if gui_app.is_unifont(font):
+      # the names of the languages, each in its own script: the font of one language does not have them all
+      if gui_app.unifont_chars.issuperset(text):
+        return font
+    else:
+      names_font = gui_app.names_font(text)
+      if names_font is not None:
+        return names_font
   if multilang.requires_font_fallback():
     return gui_app.fallback_font()
   return font
@@ -197,7 +215,13 @@ class GuiApplication(GuiApplicationExt):
 
     self._fonts: dict[FontWeight, rl.Font] = {}
     self._fallback_fonts: dict[str, rl.Font] = {}
+    self._fallback_chars: dict[str, set[str]] = {}
     self._font_chars: set[str] = set()
+    self._unifont_chars: set[str] = set()
+    self._names_font: rl.Font | None = None
+    self._names_chars: set[str] = set()
+    self._names_texts: dict[str, bool] = {}
+    self._names_language = ""
     self._width = width if width is not None else GuiApplication._default_width()
     self._height = height if height is not None else GuiApplication._default_height()
 
@@ -561,6 +585,10 @@ class GuiApplication(GuiApplicationExt):
     for font in self._fallback_fonts.values():
       rl.unload_font(font)
     self._fallback_fonts = {}
+    if self._names_font is not None:
+      rl.unload_font(self._names_font)
+    self._names_font = None
+    self._names_chars = set()
 
     if not PC:
       self._mouse.stop()
@@ -681,7 +709,49 @@ class GuiApplication(GuiApplicationExt):
                                codepoints, len(codepoints))
       rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
       self._fallback_fonts[language] = font
+      self._fallback_chars[language] = chars
     return self._fallback_fonts[language]
+
+  def is_unifont(self, font: rl.Font) -> bool:
+    unifont = self._fonts.get(FontWeight.UNIFONT)
+    return unifont is not None and font.texture.id == unifont.texture.id
+
+  @property
+  def unifont_chars(self) -> set[str]:
+    return self._unifont_chars
+
+  def names_font(self, text: str) -> rl.Font | None:
+    """The font for a text with Chinese characters that the font of the UI was not loaded with, None for any other text."""
+    language = multilang.language
+    if language != self._names_language:
+      self._names_language = language
+      self._names_texts = {}
+
+    is_name = self._names_texts.get(text)
+    if is_name is None:
+      if language in FONT_FALLBACK_LANGUAGES:
+        self.fallback_font()
+      loaded = self._fallback_chars.get(language, self._font_chars)
+      is_name = any(c not in loaded and _is_chinese(c) for c in text)
+      if len(self._names_texts) >= 4096:
+        self._names_texts = {}
+      self._names_texts[text] = is_name
+    if not is_name:
+      return None
+
+    # One font for all names. It is loaded again when a name has a character it lacks; the parts of a name
+    # that was drawn before, which are measured to fit it to its place, need no new one.
+    if self._names_font is None or not self._names_chars.issuperset(text):
+      if len(self._names_chars) > MAX_NAMES_CHARS:
+        self._names_chars = set()
+      self._names_chars.update(text)
+      if self._names_font is not None:
+        rl.unload_font(self._names_font)
+      codepoints = sorted(map(ord, self._names_chars))
+      with as_file(FONT_DIR) as fspath:
+        self._names_font = rl.load_font_ex((fspath / NAMES_FONT).as_posix(), 48, codepoints, len(codepoints))
+      rl.set_texture_filter(self._names_font.texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
+    return self._names_font
 
   @property
   def width(self):
@@ -700,6 +770,7 @@ class GuiApplication(GuiApplicationExt):
         base_chars.update(TRANSLATIONS_DIR.joinpath(f"app_{code}.po").read_text(encoding="utf-8"))
 
     self._font_chars = base_chars
+    self._unifont_chars = unifont_chars
     for font_weight_file in FontWeight:
       with as_file(FONT_DIR) as fspath:
         unifont = font_weight_file == FontWeight.UNIFONT
@@ -717,7 +788,7 @@ class GuiApplication(GuiApplicationExt):
     orig_draw_text_ex = vars(rl).setdefault("_orig_draw_text_ex", rl.draw_text_ex)
 
     def _draw_text_ex_scaled(font, text, position, font_size, spacing, tint):
-      font = font_fallback(font)
+      font = font_fallback(font, text)
       return orig_draw_text_ex(font, text, position, font_size * FONT_SCALE, spacing, tint)
 
     vars(rl).update(draw_text_ex=_draw_text_ex_scaled)
