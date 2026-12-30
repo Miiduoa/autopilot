@@ -125,6 +125,6 @@ while IFS= read -r -d '' f; do
   if [[ -f $f ]]; then
     SHELL_FILES+=("$f")
   fi
-done < <(git ls-files -z '*.sh' '*.bash' scripts/post-commit)
+done < <(git ls-files -z '*.sh' '*.bash' scripts/post-commit ':!opendbc_repo')  # opendbc is a submodule upstream and is not linted here
 
 run_tests
