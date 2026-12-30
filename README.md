@@ -1,74 +1,212 @@
-![](https://user-images.githubusercontent.com/47793918/233812617-beab2e71-57b9-479e-8bff-c3931347ca40.png)
+# autopilot：為 Toyota Corolla Altis 1.8 汽油（TSS 2.0）調校的 sunnypilot
 
-## 🌞 What is sunnypilot?
-[sunnypilot](https://github.com/sunnyhaibin/sunnypilot) is a fork of comma.ai's openpilot, an open source driver assistance system. sunnypilot offers the user a unique driving experience for over 300+ supported car makes and models with modified behaviors of driving assist engagements. sunnypilot complies with comma.ai's safety rules as accurately as possible.
+這個分支以 [sunnypilot](https://github.com/sunnypilot/sunnypilot) master（`8d29098`，2026-12-30）為基礎，針對 comma 3X 加上 2019 年式 Corolla Altis 1.8 汽油版（openpilot 平台代號 `TOYOTA_COROLLA_TSS2`）做了三件事：
 
-## 💭 Join our Community Forum
-Join the official sunnypilot community forum to stay up to date with all the latest features and be a part of shaping the future of sunnypilot!
-* https://community.sunnypilot.ai/
+1. 用公開的實車行駛紀錄辨識這台車的油門、煞車反應，做出一個車輛模型。
+2. 建了一套閉迴路模擬，把 sunnypilot 真正在裝置上跑的規劃與控制程式接上車輛模型，在 65 種路況、5 種車輛變體上量測表現。
+3. 依量測結果改了一項縱向控制行為（停車保持），起步變快，其餘指標不變。
 
-## Documentation
-https://docs.sunnypilot.ai/ is your one stop shop for everything from features to installation to FAQ about the sunnypilot
+原本的 sunnypilot 說明在 [README.sunnypilot.md](README.sunnypilot.md)。
 
-## 🚘 Running on a dedicated device in a car
-First, check out this list of items you'll need to [get started](https://community.sunnypilot.ai/t/getting-started-using-sunnypilot-in-your-supported-car/251).
+## 先講清楚的事
 
-## Installation
-Next, refer to the sunnypilot community forum for [installation instructions](https://community.sunnypilot.ai/t/read-before-installing-sunnypilot/254), as well as a complete list of [Recommended Branch Installations](https://community.sunnypilot.ai/t/recommended-branch-installations/235).
+**這不會讓車子媲美特斯拉 FSD，調校做不到這件事。** sunnypilot 是 Level 2 駕駛輔助：車道維持、全速域跟車、停走、打方向燈後輔助變換車道、依模型判斷減速停車。它不會依導航自己轉彎、不會自己決定變換車道、不會處理路口與圓環。這些差距來自感測器數量、運算量與整套軟體架構，不是參數。駕駛人必須全程注意路況並隨時接手。
 
-## 🎆 Pull Requests
-We welcome both pull requests and issues on GitHub. Bug fixes are encouraged.
+**這裡的改動沒有在實車上跑過。** 我手上沒有車，所有驗證都來自模擬與既有測試。模擬裡的車輛模型是用別人車子的紀錄擬合的，其中 24 台 1.8 汽油 Corolla 幾乎都是北美車；台灣組裝的汽油車在資料集裡只有 1 台、1 分鐘。你的車第一次上路時請照下面「上路確認」那一節做。
 
-Pull requests should be against the most current `master` branch.
+**模擬只涵蓋縱向（油門、煞車）。** 橫向（方向盤）沒有動，也沒有模擬。這個平台的橫向扭矩參數本來就會在車上即時學習。
 
-## 📊 User Data
+## 相對 sunnypilot 改了什麼
 
-By default, sunnypilot uploads the driving data to comma servers. You can also access your data through [comma connect](https://connect.comma.ai/).
+| 項目 | 內容 |
+|---|---|
+| 輕保持（Light Standstill Hold） | 車子停穩 1 秒後，把停車保持的煞車請求從 −2.0 m/s² 放鬆到 −0.5 m/s²。預設開啟，只對汽油版 `TOYOTA_COROLLA_TSS2` 生效 |
+| `altis_sim` 模擬工具 | `openpilot/sunnypilot/tools/altis_sim/`，車輛模型、65 個情境、評分指標 |
+| opendbc 改為直接放進 repo | 原本是 submodule。因為要改 Toyota 的控制程式，而我只能推送到這個 repo |
 
-sunnypilot is open source software. The user is free to disable data collection if they wish to do so.
+其餘程式與 sunnypilot 完全相同。面板（panda）安全限制沒有動：加速度指令範圍仍是 −3.5 到 +2.0 m/s²。
 
-sunnypilot logs the road-facing camera, CAN, GPS, IMU, magnetometer, thermal sensors, crashes, and operating system logs.
-The driver-facing camera and microphone are only logged if you explicitly opt-in in settings.
+### 輕保持是什麼，為什麼
 
-By using this software, you understand that use of this software or its related services will generate certain types of user data, which may be logged and stored at the sole discretion of comma. By accepting this agreement, you grant an irrevocable, perpetual, worldwide right to comma for the use of this data.
+sunnypilot 停車後會持續送出 −2.0 m/s² 的煞車請求。前車起步時，這個請求受 PCM 的變化率限制（4 m/s³），要花約 0.5 秒才能回到正值，之後 PCM 才開始自己的起步程序（鬆煞車、建立扭力），那又要約 1 秒。
 
-## Licensing
+實車紀錄顯示兩件事：
 
-sunnypilot is released under the [MIT License](LICENSE). This repository includes original work as well as significant portions of code derived from [openpilot by comma.ai](https://github.com/commaai/openpilot), which is also released under the MIT license with additional disclaimers.
+- 原廠相機自己的 ACC 在停車時只送 −0.4 m/s²（24 台車、停車狀態共 5.1 分鐘的 `ACC_CONTROL`，中位數 −0.40）。也就是說原廠本來就用很輕的請求保持，煞車由 PCM 自己維持。
+- 指令轉正到車輪開始轉動要 0.85 到 1.2 秒（6 次起步），與指令大小無關。這段是車子本身的延遲，軟體改不了。
 
-The original openpilot license notice, including comma.ai’s indemnification and alpha software disclaimer, is reproduced below as required:
+所以改法是：停穩 1 秒後把請求放鬆到 −0.5 m/s²，起步時指令約 0.13 秒就轉正，省下約 0.4 秒。
 
-> openpilot is released under the MIT license. Some parts of the software are released under other licenses as specified.
->
-> Any user of this software shall indemnify and hold harmless Comma.ai, Inc. and its directors, officers, employees, agents, stockholders, affiliates, subcontractors and customers from and against all allegations, claims, actions, suits, demands, damages, liabilities, obligations, losses, settlements, judgments, costs and expenses (including without limitation attorneys’ fees and costs) which arise out of, relate to or result from any use of this software by user.
->
-> **THIS IS ALPHA QUALITY SOFTWARE FOR RESEARCH PURPOSES ONLY. THIS IS NOT A PRODUCT.
-> YOU ARE RESPONSIBLE FOR COMPLYING WITH LOCAL LAWS AND REGULATIONS.
-> NO WARRANTY EXPRESSED OR IMPLIED.**
+保護措施有三個：
 
-For full license terms, please see the [`LICENSE`](LICENSE) file.
+- 坡度超過約 5 % 時不放鬆，維持 −2.0。
+- 輕保持期間只要車輪一動，立刻回到 −2.0，而且這次停車不再放鬆，直到下一次起步。
+- PCM 補償量不能把請求推得比 −0.5 更輕。
 
-## 💰 Support sunnypilot
-If you find any of the features useful, consider becoming a [sponsor on GitHub](https://github.com/sponsors/sunnyhaibin) to support future feature development and improvements.
+在同一份紀錄裡，定速開啟的 16 次起步中有 10 次是駕駛人自己踩油門起步的，可見起步慢是這台車實際被抱怨的點。
 
+## 模擬結果
 
-By becoming a sponsor, you will gain access to exclusive content, early access to new features, and the opportunity to directly influence the project's development.
+65 個情境（19 個人工設計、46 個由實車速度軌跡重播的前車）在 5 種車輛變體上各跑一次，共 650 次模擬。車輛變體是把辨識出的延遲放大或縮小 0.6 到 1.8 倍、PCM 增益 0.6 到 1.4 倍，用來確認結論不依賴某一組擬合參數。
 
+### 輕保持與原版的比較
 
-<h3>GitHub Sponsor</h3>
+| 車輛變體 | 起步延遲（秒）原版 → 輕保持 | 最小車距（m） | 最小碰撞時間 TTC（秒） | jerk RMS（m/s³） |
+|---|---|---|---|---|
+| 標準 | 2.47 → 2.21 | 3.42 → 3.42 | 2.37 → 2.37 | 0.380 → 0.381 |
+| 反應慢 | 2.90 → 2.61 | 3.55 → 3.55 | 2.16 → 2.16 | 0.404 → 0.405 |
+| 反應快 | 2.24 → 2.00 | 3.37 → 3.37 | 2.36 → 2.36 | 0.363 → 0.363 |
+| 延遲大、增益高 | 2.58 → 2.30 | 3.45 → 3.45 | 2.30 → 2.30 | 0.392 → 0.392 |
+| 延遲小、增益低 | 2.74 → 2.47 | 3.41 → 3.41 | 2.38 → 2.38 | 0.366 → 0.366 |
 
-<a href="https://github.com/sponsors/sunnyhaibin">
-  <img src="https://user-images.githubusercontent.com/47793918/244135584-9800acbd-69fd-4b2b-bec9-e5fa2d85c817.png" alt="Become a Sponsor" width="300" style="max-width: 100%; height: auto;">
-</a>
-<br>
+起步延遲是從前車開始動到本車開始動的時間，表中是所有起步的平均（含不適用輕保持的坡道起步）。沒有任何一個情境變慢，也沒有碰撞。
 
-<h3>PayPal</h3>
+平地上個別情境的起步延遲（標準車）：
 
-<a href="https://paypal.me/sunnyhaibin0850" target="_blank">
-<img src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" alt="PayPal this" title="PayPal - The safer, easier way to pay online!" border="0" />
-</a>
-<br></br>
+| 情境 | 原版 | 輕保持 |
+|---|---|---|
+| 紅燈停車後前車起步 | 2.33 | 1.94 |
+| 綠燈前車快速起步 | 2.16 | 1.76 |
+| 走走停停 0 到 30 km/h | 2.41 | 2.01 |
+| 龜速塞車 0 到 8 km/h | 2.72 | 2.33 |
+| 7 % 上坡走走停停（不適用） | 2.55 | 2.55 |
+| 7 % 下坡走走停停（不適用） | 2.30 | 2.30 |
 
-Your continuous love and support are greatly appreciated! Enjoy 🥰
+實車軌跡裡有幾次起步幾乎沒有變快：車子停在超過門檻的坡上，或停不到 1 秒前車就走了，這些情況輕保持不會啟用。
 
-<span>-</span> Jason, Founder of sunnypilot
+**代價：** 起步早了，個別情境中車子會稍微貼近前車。變化最大的是龜速塞車，最小 TTC 在標準車從 4.39 秒降到 4.15 秒，在反應慢的變體從 4.04 降到 3.69 秒；最小車距變化最大的是 5.00 m 降到 4.51 m。所有情境中的最小值（上表）沒有變。
+
+### 原版在各類路況的表現（標準車）
+
+| 路況 | 情境數 | 最小車距（m） | 最小 TTC（秒） | jerk RMS（m/s³） | 油門煞車切換（次/分） |
+|---|---|---|---|---|---|
+| 人工設計 | 19 | 3.68 | 2.37 | 0.312 | 2.6 |
+| 實車軌跡：塞車 | 10 | 3.69 | 2.38 | 0.449 | 5.2 |
+| 實車軌跡：市區 | 12 | 3.42 | 2.39 | 0.543 | 5.3 |
+| 實車軌跡：一般道路 | 8 | 13.32 | 3.17 | 0.460 | 3.0 |
+| 實車軌跡：高速公路 | 8 | 15.20 | 6.84 | 0.324 | 5.1 |
+| 實車軌跡：坡道 | 8 | 11.75 | 6.05 | 0.190 | 1.5 |
+
+結論是：原版在這台車上已經相當穩定，5 種車輛變體都沒有出現振盪。模擬中找得到的弱點主要是起步慢。
+
+### 超出 ACC 能力的情況
+
+ACC 最多只能煞到 3.5 m/s²。下面兩個情境在模擬中都會撞上，兩種調校結果相同：
+
+| 情境 | 撞擊時相對速度 |
+|---|---|
+| 以 70 km/h 跟車，前車以 6 m/s² 急煞到停 | 9.3 m/s（約 33 km/h），各變體 9.0 到 9.9 |
+| 80 km/h 時，靜止車陣在前方 85 m 才進入視野 | 3.6 m/s（約 13 km/h），各變體 2.7 到 5.1 |
+
+模擬沒有包含車上原廠的自動緊急煞車（PCS），實車上它仍然有效。這兩列是要說明：這類情況靠的是原廠 AEB 和你自己，不是 sunnypilot。
+
+### 試過但沒有採用的調校
+
+| 候選 | 結果 | 決定 |
+|---|---|---|
+| sunnypilot 內建的 TSS2 Smooth | 各項指標與原版差距在 1 % 以內（jerk RMS 0.371 對 0.373） | 不改預設，要不要開由你決定 |
+| 縱向致動延遲 0.15 秒改為 0.35 到 0.55 秒 | jerk 降 1 到 1.5 %，但停車時平均離前車近 0.1 到 0.5 m，最小 TTC 在標準車從 2.37 降到 2.29 秒 | 不採用，舒適度的增益太小，換來的是較少的餘裕 |
+| 縱向致動延遲低於 0.25 秒 | 與原版完全相同，規劃器有 0.3 秒的下限 | 無效 |
+
+## 模擬有多可信
+
+真實程式的部分：radard 的前車濾波器、`LongitudinalPlanner`（前車 MPC 與巡航）、`LongControl`、Toyota `CarController`（產生 `ACC_CONTROL` 的程式）。
+
+模擬的部分：`ACC_CONTROL` 之後的車子，以及前車與坡度。
+
+車輛模型用 commaCarSegments 公開資料集裡 24 台 1.8 汽油 Corolla 的 771 段行駛（共 12.9 小時，其中 3.3 小時為 sunnypilot/openpilot 控制油門煞車）擬合：
+
+| | 實車紀錄 | 模型 |
+|---|---|---|
+| 油門：指令到加速度的延遲 | 5 到 10 m/s 時 0.29 秒，10 到 20 m/s 時 0.21 秒，更快時 0.18 秒 | 0.24 到 0.27 秒 |
+| 煞車：同上 | 0.09 到 0.16 秒 | 0.08 到 0.13 秒 |
+| 油門增益（10 m/s 以上） | 0.73 到 0.80 | 約 0.95，模型比實車積極 |
+| 開迴路重播誤差（RMS） | | 0.073 m/s²（假設車子完全照指令走則為 0.26） |
+| 停車時指令轉正到車輪轉動 | 0.85 到 1.2 秒 | 1.0 秒 |
+| 停止瞬間殘留的減速度 | 0.3 m/s²（5 次停車） | 0.75 m/s²，模型停得比實車頓 |
+| 滑行阻力、怠速蠕行、引擎功率上限 | 沒有辨識出來 | 假設值 |
+
+沒有模擬的東西：駕駛模型本身（端到端策略被排除在外，由前車與巡航策略決定）、橫向控制、感測器失效、前車太晚被偵測或跟丟、濕滑路面，以及 PCM 在陡坡上用輕請求保持時的實際行為（所以才加了坡度門檻與車輪滑動保護）。
+
+細節見 [`openpilot/sunnypilot/tools/altis_sim/README.md`](openpilot/sunnypilot/tools/altis_sim/README.md)。
+
+## 安裝到 comma 3X
+
+comma 的網址安裝方式要求 repo 名稱是 `openpilot`，這個 repo 不是，所以用 SSH 安裝。先在裝置的設定裡開啟 SSH 並填入你的 GitHub 帳號，然後：
+
+```bash
+ssh comma@<裝置 IP>
+
+cd /data
+mv openpilot openpilot.bak     # 保留原本的安裝，之後可以換回來
+git -c submodule.tinygrad.update=none clone --depth=1 --recurse-submodules \
+  -b claude/gifted-dirac-5sbp3o https://github.com/Miiduoa/autopilot.git openpilot
+cd openpilot
+git -c 'remote.origin.fetch=^refs/heads/*' submodule update --init --depth 1 -- tinygrad_repo
+git submodule update --init
+./tools/lfs.sh pull
+sudo reboot
+```
+
+這幾個指令與 sunnypilot 安裝程式內部執行的相同。重開機後裝置會在車上從原始碼編譯，第一次要等一段時間。
+
+注意：
+
+- 這個分支指定的系統版本是 AGNOS `20.8-sunnypilot.2`。如果裝置目前不是這個版本，開機時會自動刷新系統，請接著電源等它完成。
+- 換回原本的安裝：`cd /data && mv openpilot openpilot.altis && mv openpilot.bak openpilot && sudo reboot`。
+- 我沒有 comma 3X，裝置上的編譯與開機流程沒有實測過。
+
+## 上路確認
+
+第一次請在空曠、平坦的地方做，手放在方向盤上、腳準備踩煞車。
+
+1. **車型辨識。** 開機後確認畫面顯示的車型是 Toyota Corolla TSS2 系列。辨識不到時，在 sunnypilot 的車輛設定裡手動選擇車型。
+2. **定速能不能在低速啟用、能不能跟到停。** 2019 年台灣汽油版 Altis 的 ACC 規格我無法確認。資料集中其他市場同平台的車可以由 openpilot 控制到完全停止，但你的車要實際試過才知道。
+3. **輕保持。** 跟著前車停下，停穩後車子不應該往前或往後滑。前車起步時感受本車起步是否比以前快。若停車時有任何滑動或頓挫，到「設定 → 車輛 → Light Standstill Hold」把它關掉，然後告訴我當時的坡度與狀況。
+4. **坡道。** 在上坡與下坡各停一次，確認車子停得住。超過約 5 % 的坡度輕保持不會啟用，行為應該與原版相同。
+
+關閉輕保持也可以用 SSH：`echo -n 0 > /data/params/d/ToyotaLightStandstillHold`，然後重開機。
+
+## 建議設定
+
+這些是 sunnypilot 既有的選項，我沒有在模擬中驗證它們的效果（TSS2 Smooth 除外），請依自己的習慣決定：
+
+- **跟車距離（Longitudinal Personality）：** 標準與放鬆的跟車時距都是 1.45 秒，積極是 1.25 秒。先用標準。
+- **TSS2 Smooth Longitudinal：** 模擬中與原版沒有可測得的差別，開或關都可以。
+- **Neural Network Lateral Control：** 這個平台有對應的模型。想試可以開，方向盤的手感會不同。
+- **Stop and Go Hack：** 這台車用不到，它是給較舊的 TSS-P 車型的。
+
+## 自己重跑模擬
+
+需要一台 Linux 或 macOS 電腦，照 sunnypilot 的開發環境說明建好環境並編譯後：
+
+```bash
+# 原版與輕保持，在 5 種車輛變體上
+python -m openpilot.sunnypilot.tools.altis_sim.run --config stock light_hold --plants all
+
+# 只看塞車情境，逐一列出
+python -m openpilot.sunnypilot.tools.altis_sim.run --tag jam --per-scenario
+
+# 相關測試
+python tools/test_runner.py openpilot/sunnypilot/tools/altis_sim opendbc_repo/opendbc/sunnypilot/car/toyota
+```
+
+要試新的調校，在 `run.py` 的 `get_configs()` 加一個 `Config`。一項改動要在 5 種車輛變體上都成立才算數。
+
+## 已執行的檢查
+
+| 檢查 | 結果 |
+|---|---|
+| 匯入的原始碼與上游逐檔比對 | 2,231 個項目（含子模組指標）的雜湊全部相同，只有 `.gitmodules` 不同，因為拿掉了 opendbc |
+| opendbc：Toyota 車型測試、所有車型的介面測試、Toyota 面板安全測試 | 通過 |
+| openpilot：縱向情境測試、控制測試、車型介面、參數、sunnylink 設定 | 通過 |
+| 輕保持的單元測試（14 項）、模擬工具測試（9 項） | 通過 |
+| 以上合計 | 2,274 項通過，168 項略過，0 項失敗 |
+| 閉迴路模擬 | 650 次，無碰撞（另有 20 次超出 ACC 能力的情境，如上述） |
+
+沒有執行的：process replay（需要上游的參考紀錄）、裝置上的編譯、任何實車測試。
+
+## 資料來源與授權
+
+- 程式：sunnypilot（MIT 授權），見 [LICENSE.md](LICENSE.md)。
+- 行駛資料：[commaCarSegments](https://huggingface.co/datasets/commaai/commaCarSegments)。repo 裡的 46 條速度與坡度軌跡（`altis_sim/data/`）取自其中，已去除車輛與路線識別碼。
