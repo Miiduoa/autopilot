@@ -30,13 +30,12 @@ jobs:
       - name: Checkout sunnypilot cereal
         uses: actions/checkout@v6
         with:
+          # opendbc_repo is part of this repository, not a submodule, so car.capnp comes with the checkout
           sparse-checkout: |
             openpilot/cereal
+            opendbc_repo/opendbc/car
             uv.lock
           submodules: false
-
-      - name: Init sunnypilot opendbc submodule
-        run: git submodule update --init --depth 1 opendbc_repo
 
       - name: Locate sunnypilot capnp import paths
         id: locate-sp-capnp
