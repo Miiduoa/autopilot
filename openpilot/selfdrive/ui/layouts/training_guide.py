@@ -8,6 +8,7 @@ from openpilot.common.basedir import BASEDIR
 from openpilot.system.ui.lib.application import FontWeight, gui_app
 from openpilot.system.ui.lib.multilang import tr, tr_noop
 from openpilot.system.ui.lib.text_measure import measure_text_cached
+from openpilot.system.ui.lib.wrap_text import is_cjk, split_word
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.widgets.button import Button
 from openpilot.selfdrive.ui import UI_BORDER_SIZE
@@ -84,7 +85,8 @@ def _wrap(paragraph: Paragraph, font_size: int, max_width: float) -> list[list[t
   """Word wrap a paragraph of space separated styled spans into lines of (text, span) runs."""
   parts = paragraph if isinstance(paragraph, tuple) and not isinstance(paragraph, Span) else (paragraph,)
   spans = [Span(p) if isinstance(p, str) else p for p in parts]
-  words = [(word, span) for span in spans for word in tr(span.text).split()]
+  # a line may end before any piece, there is a space before the first piece of a word only
+  pieces = [(piece, span, i == 0) for span in spans for word in tr(span.text).split() for i, piece in enumerate(split_word(word))]
 
   def width(text: str, span: Span) -> float:
     return measure_text_cached(_font(span.bold), text, font_size).x
@@ -92,14 +94,20 @@ def _wrap(paragraph: Paragraph, font_size: int, max_width: float) -> list[list[t
   lines: list[list[tuple[str, Span]]] = []
   line: list[tuple[str, Span]] = []
   line_width = 0.
-  for text, span in words:
+  for text, span, spaced in pieces:
     w = width(text, span)
     if line:
+      # no space where Chinese or Japanese text follows on itself, e.g. between two sentences
+      spaced = spaced and not (is_cjk(line[-1][0][-1]) and is_cjk(text[0]))
       # spaces between words of one span take its style, e.g. continuous underline
-      space = (" ", span if line[-1][1] is span else Span(" "))
-      if line_width + width(*space) + w <= max_width:
-        line += [space, (text, span)]
-        line_width += width(*space) + w
+      space = [(" ", span if line[-1][1] is span else Span(" "))] if spaced else []
+      space_width = width(*space[0]) if space else 0.
+      if line_width + space_width + w <= max_width:
+        if not space and line[-1][1] is span:
+          line[-1] = (line[-1][0] + text, span)
+        else:
+          line += space + [(text, span)]
+        line_width += space_width + w
         continue
       lines.append(line)
     line = [(text, span)]

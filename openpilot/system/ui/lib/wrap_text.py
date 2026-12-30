@@ -2,6 +2,46 @@ import raylib_nb as rl
 from openpilot.system.ui.lib.text_measure import measure_text_cached
 from openpilot.system.ui.lib.application import font_fallback
 
+# Chinese and Japanese are written without spaces: a line may end after any character of these ranges.
+# Hangul is not here, Korean keeps its words whole.
+_CJK_RANGES = (
+  (0x2E80, 0x312F),    # radicals, CJK punctuation, kana, bopomofo
+  (0x3190, 0x4DBF),    # kanbun ... CJK extension A
+  (0x4E00, 0x9FFF),    # CJK unified ideographs
+  (0xF900, 0xFAFF),    # compatibility ideographs
+  (0xFE30, 0xFE4F),    # compatibility forms
+  (0xFF00, 0xFF60),    # fullwidth forms
+  (0xFFE0, 0xFFE6),    # fullwidth signs
+  (0x20000, 0x3FFFF),  # CJK extensions B and later
+)
+# no line starts with one of these, and none ends with one of those
+_NO_LINE_START = frozenset("!%),.:;?]}°·’”…‰′″、。〃々〉》」』】〕〗〞ぁぃぅぇぉっゃゅょゎゝゞァィゥェォッャュョヮ・ーヽヾ！％），．：；？］｝～")
+_NO_LINE_END = frozenset("([{‘“〈《「『【〔〖〝（［｛")
+
+
+def is_cjk(char: str) -> bool:
+  code = ord(char)
+  return code >= 0x2E80 and any(lo <= code <= hi for lo, hi in _CJK_RANGES)
+
+
+def split_word(word: str) -> list[str]:
+  """The pieces of a word (text without whitespace) between which a line may end.
+
+  A word in a script that separates its words with spaces is one piece.
+  """
+  if word.isascii():
+    return [word]
+
+  pieces = []
+  start = 0
+  for i in range(1, len(word)):
+    before, after = word[i - 1], word[i]
+    if (is_cjk(before) or is_cjk(after)) and after not in _NO_LINE_START and before not in _NO_LINE_END:
+      pieces.append(word[start:i])
+      start = i
+  pieces.append(word[start:])
+  return pieces
+
 
 def _break_long_word(font: rl.Font, word: str, font_size: int, max_width: float, spacing: float = 0) -> list[str]:
   if not word:
@@ -67,38 +107,40 @@ def wrap_text(font: rl.Font, text: str, font_size: int, max_width: float, spacin
       continue
 
     lines: list[str] = []
-    current_line: list[str] = []
+    current_line = ""
 
     for word in words:
-      word_width = measure_text_cached(font, word, font_size, spacing).x
+      # there is a space before a word, and none between the pieces of one
+      for i, piece in enumerate(split_word(word)):
+        piece_width = measure_text_cached(font, piece, font_size, spacing).x
 
-      # Check if word alone exceeds max width (need to break the word)
-      if word_width > max_width:
-        # Finish current line if it has content
-        if current_line:
-          lines.append(" ".join(current_line))
-          current_line = []
+        # Check if piece alone exceeds max width (need to break it)
+        if piece_width > max_width:
+          # Finish current line if it has content
+          if current_line:
+            lines.append(current_line)
+            current_line = ""
 
-        # Break the long word into parts
-        lines.extend(_break_long_word(font, word, font_size, max_width, spacing))
-        continue
+          # Break the long word into parts
+          lines.extend(_break_long_word(font, piece, font_size, max_width, spacing))
+          continue
 
-      # Measure the actual joined string to get accurate width (accounts for kerning, etc.)
-      test_line = " ".join(current_line + [word]) if current_line else word
-      test_width = measure_text_cached(font, test_line, font_size, spacing).x
+        # Measure the actual joined string to get accurate width (accounts for kerning, etc.)
+        test_line = current_line + (" " if i == 0 and current_line else "") + piece
+        test_width = measure_text_cached(font, test_line, font_size, spacing).x
 
-      # Check if word fits on current line
-      if test_width <= max_width:
-        current_line.append(word)
-      else:
-        # Start new line with this word
-        if current_line:
-          lines.append(" ".join(current_line))
-        current_line = [word]
+        # Check if piece fits on current line
+        if test_width <= max_width:
+          current_line = test_line
+        else:
+          # Start new line with this piece
+          if current_line:
+            lines.append(current_line)
+          current_line = piece
 
     # Add remaining words
     if current_line:
-      lines.append(" ".join(current_line))
+      lines.append(current_line)
 
     # Add all lines from this paragraph
     all_lines.extend(lines)
