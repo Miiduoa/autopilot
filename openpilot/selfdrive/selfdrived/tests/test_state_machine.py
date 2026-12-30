@@ -24,6 +24,8 @@ def make_event(event_types: list[str | None]):
 
 class TestStateMachine(OpenpilotTestCase):
   def setup_method(self):
+    # make_event replaces event 0 in the table every test in this process shares, put the real one back afterwards
+    self.addCleanup(EVENTS.__setitem__, 0, EVENTS[0])
     self.events = Events()
     self.state_machine = StateMachine()
     self.state_machine.soft_disable_timer = int(SOFT_DISABLE_TIME / DT_CTRL)

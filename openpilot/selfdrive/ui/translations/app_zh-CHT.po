@@ -2026,6 +2026,9 @@ msgstr "在螢幕左側顯示指示條，呈現車輛的即時加速與減速。
 msgid "Sleep Detected"
 msgstr "偵測到打瞌睡"
 
+msgid "Slow down ahead of curves that need more steering torque than the car can provide. Only acts on cars with a measured steering limit and sunnypilot longitudinal control."
+msgstr "前方彎道需要的轉向扭力超出車輛所能提供時，在進彎前先減速。僅對已量測轉向極限、且使用 sunnypilot 縱向控制的車輛生效。"
+
 msgid "Slow down to engage"
 msgstr "請減速後再啟動"
 
@@ -2136,6 +2139,9 @@ msgstr "轉向弧線"
 
 msgid "Steering Assist Temporarily Unavailable"
 msgstr "轉向輔助暫時無法使用"
+
+msgid "Steering Limit Curve Speed"
+msgstr "轉向極限彎道限速"
 
 msgid "Steering Mode on Brake Pedal"
 msgstr "踩煞車時的轉向模式"

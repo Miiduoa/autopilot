@@ -8,6 +8,20 @@
 
 原本的 sunnypilot 說明在 [README.sunnypilot.md](README.sunnypilot.md)。
 
+## main 裡現在有什麼
+
+`main` 合併了三條各自進行的開發分支。三條都以 sunnypilot 為基礎、針對同一台車，做的事不同，所以各有一份文件：
+
+| 內容 | 會改變上路行為的部分 | 說明文件 |
+|---|---|---|
+| 停車輕保持、`altis_sim` 模擬工具、繁體中文介面 | 輕保持，預設開啟 | 這份 README |
+| 轉向極限彎道限速、`corolla_sim` 模擬工具 | 彎道限速，預設開啟 | [ALTIS.md](ALTIS.md) |
+| 地圖速限的修正、`corolla_sil` 模擬工具（包含面板安全層）、行車紀錄檢查工具、加裝模組的車第一次上路的分階段程序 | 速限修正；速限控制車速預設關閉，只顯示 | [docs/altis/README.md](docs/altis/README.md) |
+
+合併時怎麼處理衝突、合併後重跑了哪些檢查，見最後的「合併紀錄」。
+
+**這台車的全速域 ACC 是加裝模組升級的。** 模組與 sunnypilot 並存時的行為沒有資料可查。第一次上路請照 [docs/altis/README.md](docs/altis/README.md) 的「第一次上路」分階段進行，那一節的順序優先於本文的「上路確認」。
+
 ## 先講清楚的事
 
 **這不會讓車子媲美特斯拉 FSD，調校做不到這件事。** sunnypilot 是 Level 2 駕駛輔助：車道維持、全速域跟車、停走、打方向燈後輔助變換車道、依模型判斷減速停車。它不會依導航自己轉彎、不會自己決定變換車道、不會處理路口與圓環。這些差距來自感測器數量、運算量與整套軟體架構，不是參數。駕駛人必須全程注意路況並隨時接手。
@@ -25,6 +39,10 @@
 | opendbc 改為直接放進 repo | 原本是 submodule。因為要改 Toyota 的控制程式，而我只能推送到這個 repo。CI 的 `cereal validation` 與 lint 的 shell 檢查因此各調整了一處取檔範圍 |
 | 移除兩個上游的定時工作流程 | `stale.yaml` 與 `lfs-maintenance.yaml`，它們在這個 repo 沒有用處，合併後會每天執行 |
 | 繁體中文介面 | 設定頁（包含 sunnypilot 的頁面）、主畫面的離線警示、行車中的警示都翻成繁體中文；修正中文換行與路名缺字。細節見下方「繁體中文介面」 |
+| 轉向極限彎道限速（Steering Limit Curve Speed） | 前方彎道需要的橫向加速度超過這台車電動轉向撐得住的量時，進彎前先減速。只會讓車慢，不會讓車快。預設開啟，在「設定 → 巡航」可關閉。見 [ALTIS.md](ALTIS.md) |
+| 地圖速限的修正 | 修正 sunnypilot 速限模組的時鐘錯誤：地圖資料過期的檢查原本永遠不成立，「前方速限變低時提前減速」原本永遠不觸發。只有在你把速限模式設成控制車速時才影響行車。見 [docs/altis/README.md](docs/altis/README.md) |
+| `corolla_sim` 模擬工具 | `openpilot/tools/corolla_sim/`，405 段實車前車重播與 170 條彎道，彎道限速的依據 |
+| `corolla_sil` 模擬工具與行車紀錄檢查工具 | `openpilot/tools/corolla_sil/`。模擬在 CAN 訊號層級進行，每個送出的訊框都經過真正的面板安全程式檢查；`drive_check.py` 讀裝置錄下的行車紀錄，判斷加裝的模組有沒有干擾 |
 
 除此之外的程式與 sunnypilot 完全相同。面板（panda）安全限制沒有動：加速度指令範圍仍是 −3.5 到 +2.0 m/s²。
 
@@ -169,7 +187,7 @@ sudo reboot
 - **行車中的警示。** 警示文字是由 selfdrived 以英文產生再送給介面的，介面原本直接照畫。現在介面會查表翻譯：142 條不帶數值的文字，加上 21 種帶數值的句型（例如「車速高於 30 km/h 才能啟動」「校正中：37%」）。
 - **主畫面的離線警示。** 19 條全部翻譯（裝置過熱、需要連網檢查更新、無法辨識車輛等）。
 - **HUD。** 速限牌下方的「AHEAD」改為「前方」。
-- 翻譯範本從上游的 286 條增加到 946 條，946 條都有繁體中文譯文。
+- 翻譯範本從上游的 286 條增加到 948 條（其中 2 條是合併後為彎道限速的開關補上的），948 條都有繁體中文譯文。
 
 另外修了三個在模擬中看到的顯示問題，都不限於繁體中文：
 
@@ -211,10 +229,12 @@ sudo reboot
 
 ## 上路確認
 
+這台車有加裝的全速域模組，請先完成 [docs/altis/README.md](docs/altis/README.md)「第一次上路」的階段 0 到 3。那幾個階段建議先把輕保持與彎道限速關掉，讓車子先以 sunnypilot 原本的行為通過，再回來做下面的第 3、4 項。
+
 第一次請在空曠、平坦的地方做，手放在方向盤上、腳準備踩煞車。
 
 1. **車型辨識。** 開機後確認畫面顯示的車型是 Toyota Corolla TSS2 系列。辨識不到時，在 sunnypilot 的車輛設定裡手動選擇車型。
-2. **定速能不能在低速啟用、能不能跟到停。** 2019 年台灣汽油版 Altis 的 ACC 規格我無法確認。資料集中其他市場同平台的車可以由 openpilot 控制到完全停止，但你的車要實際試過才知道。
+2. **定速能不能在低速啟用、能不能跟到停。** 這個年式的台灣汽油版 Altis 出廠時 ACC 不是全速域（30 km/h 以上才能設定，25 km/h 以下解除），這台車是後來用加裝模組升級的。模組在的情況下 sunnypilot 能不能控制到完全停止、停住時由誰保持煞車，沒有資料，要實際試過才知道。怎麼試、怎麼從行車紀錄判斷，見 [docs/altis/README.md](docs/altis/README.md)。
 3. **輕保持。** 跟著前車停下，停穩後車子不應該往前或往後滑。前車起步時感受本車起步是否比以前快。若停車時有任何滑動或頓挫，到「設定 → 車輛 → 停車輕保持 (Alpha)」（英文介面為 Vehicle → Light Standstill Hold (Alpha)）把它關掉，然後告訴我當時的坡度與狀況。
 4. **坡道。** 在上坡與下坡各停一次，確認車子停得住。超過約 5 % 的坡度輕保持不會啟用，行為應該與原版相同。
 
@@ -246,6 +266,19 @@ python tools/test_runner.py openpilot/sunnypilot/tools/altis_sim opendbc_repo/op
 
 要試新的調校，在 `run.py` 的 `get_configs()` 加一個 `Config`。一項改動要在 5 種車輛變體上都成立才算數。
 
+另外兩套模擬工具各自的執行方式：
+
+```bash
+# corolla_sim：實車前車重播與彎道（約 15 分鐘）。current 是裝置預設（彎道限速與輕保持都開）
+python openpilot/tools/corolla_sim/run.py
+python openpilot/tools/corolla_sim/run.py --variant current_no_light_hold   # 關掉輕保持
+python openpilot/tools/corolla_sim/run.py --variant baseline                # 兩項都關，即上游
+
+# corolla_sil：CAN 層級的情境測試與行車紀錄檢查工具
+python tools/test_runner.py openpilot/tools/corolla_sil
+python -m openpilot.tools.corolla_sil.drive_check rlog.zst
+```
+
 ## 已執行的檢查
 
 | 檢查 | 結果 |
@@ -261,6 +294,43 @@ python tools/test_runner.py openpilot/sunnypilot/tools/altis_sim opendbc_repo/op
 | 閉迴路模擬 | 650 次，無碰撞（另有 20 次超出 ACC 能力的情境，如上述）。模擬裡的車停住後不會滑動，所以滑動保護只由單元測試驗證 |
 
 沒有執行的：process replay（需要上游的參考紀錄）、裝置上的編譯、在真的 C3X 上執行介面、任何實車測試。
+
+## 合併紀錄
+
+`main` 原本已經包含 `claude/gifted-dirac-5sbp3o`（停車輕保持、`altis_sim`、繁體中文介面）。這次併入另外兩條分支：
+`claude/dreamy-gauss-wj3uh1`（彎道限速、`corolla_sim`）與 `claude/loving-euler-bx1lqi`（速限修正、`corolla_sil`、行車紀錄檢查工具）。
+
+這三條分支不是從同一份程式分出來的，每一條都各自匯入了一份 sunnypilot：一條匯入的是正式版 v2026.003.000，另外兩條是 master `8d29098`，
+`main` 還把 opendbc 從子模組改成直接放進 repo。所以 git 無法直接合併。做法是以 `main` 的程式為底，把另外兩條分支各自在匯入之後所做的修改套上來：
+
+| 項目 | 處理 |
+|---|---|
+| 基底 | 維持 `main` 的 sunnypilot master `8d29098` 與放進 repo 的 opendbc。正式版 v2026.003.000 那一份匯入沒有帶進來；兩個版本在規劃、控制、速限模組與 Toyota 程式上逐檔比對過，除了 `main` 自己加的輕保持以外沒有差別 |
+| 同名目錄 | 兩條分支都用了 `openpilot/tools/corolla_sim/`，內容是兩套不同的模擬器。彎道限速那一套留在原處，另一套改放 `openpilot/tools/corolla_sil/` |
+| README | 兩邊都改過。保留 `main` 的版本，補上另外兩條分支的內容與連結 |
+| 參數表、設定頁定義、`.gitattributes` | 各加各的，都保留 |
+| 模擬器的預設 | 併入的兩套模擬器原本都不知道有輕保持。現在都照裝置預設（輕保持開）執行，並保留關閉的對照 |
+| 介面翻譯 | 彎道限速的開關補上繁體中文 |
+| lint | `main` 的檢查比另外兩條分支嚴（型別檢查、拼字、檔案大小）。修了兩套模擬器裡 25 處型別標註與幾處拼字，沒有改行為；`corolla_sim` 的兩個實車資料檔（0.4 與 3.4 MB）列入大檔例外 |
+| 一個不穩定的測試 | 上游的 `test_state_machine.py` 會改掉所有測試共用的警示表而不還原，警示譯文的檢查若排在它後面就會失敗。這在合併前就存在，測試數量變多後才遇到。已改成測試結束後還原 |
+
+合併後在 `main` 的程式上重跑的檢查（都在開發機上，不是在車上）：
+
+| 檢查 | 結果 |
+|---|---|
+| 完整編譯 | 成功 |
+| lint，10 項，含型別檢查與拼字 | 通過 |
+| 全部單元測試（2,256 項） | 2,163 項通過，55 項略過，1 項為上游標記的預期失敗，0 項失敗。重跑第二次時有 1 項因為下載來源限流（HTTP 429）而出錯，與程式無關 |
+| 上游的 process replay：16 段各車型的實車紀錄（含一段 Corolla TSS2），80 項比對 | 與上游 `8d29098` 的參考輸出完全相同 |
+| Toyota 面板安全測試 | 1,295 項通過，167 項略過 |
+| `altis_sim`：原版與輕保持 × 5 種車輛變體，650 次 | 與上面「模擬結果」的表格逐格相同 |
+| `corolla_sim`：3 種設定 ×（424 個跟車情境 + 170 條彎道） | 上游與只開彎道限速的結果和合併前相同；兩項都開時只有起步變快。見 [ALTIS.md](ALTIS.md) 的「合併後重跑」 |
+| `corolla_sil`：138 項測試、輕保持與彎道限速各開關一次的 256 次對照、極限掃描 | 全部通過；極限掃描的三張表與合併前逐格相同。見 [docs/altis/README.md](docs/altis/README.md) |
+| 文件網站建置 | 成功 |
+
+三項會改變行車行為的功能來自三條分支，合併前沒有一起跑過。合併後一起跑的結果是互不影響：彎道限速不改變直路上的跟車與停車，輕保持只改變停穩之後的煞車請求與起步，速限修正只在開啟速限控制時作用。
+
+沒有做的：任何實車測試、裝置上的編譯與安裝、macOS 編譯、release 打包。GitHub 上的 CI 只在 pull request 時執行，直接推送到 `main` 不會觸發，所以這次沒有 CI 的紀錄。
 
 ## 資料來源與授權
 

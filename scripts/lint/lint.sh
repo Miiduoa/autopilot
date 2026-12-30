@@ -47,10 +47,13 @@ function run_tests() {
   run "check_dependencies" python3 "$DIR/check_dependencies.py"
   run "check_indentation" "$DIR/check_indentation.py" "${PYTHON_FILES[@]}"
   # the Traditional Chinese font cannot go to the LFS store from this repository, see .gitattributes;
-  # the translation template lists every text of the UI and of the alerts with the files it is in
+  # the translation template lists every text of the UI and of the alerts with the files it is in;
+  # corolla_sim replays these recorded leads and roads, and they cannot go to the LFS store either
   run "check_added_large_files" "$DIR/check_added_large_files.py" --maxkb=120 \
     --allow openpilot/selfdrive/assets/fonts/NotoSansCJKtc-Regular.otf \
-    --allow openpilot/selfdrive/ui/translations/app.pot "${ALL_FILES[@]}"
+    --allow openpilot/selfdrive/ui/translations/app.pot \
+    --allow openpilot/tools/corolla_sim/data/real_curves.npy \
+    --allow openpilot/tools/corolla_sim/data/real_leads.npy "${ALL_FILES[@]}"
   run "check_shebang_scripts_are_executable" "$DIR/check_shebang_scripts_are_executable.py" "${ALL_FILES[@]}"
   run "check_shebang_format" "$DIR/check_shebang_format.sh" "${ALL_FILES[@]}"
   run "check_nomerge_comments" "$DIR/check_nomerge_comments.sh" "${ALL_FILES[@]}"

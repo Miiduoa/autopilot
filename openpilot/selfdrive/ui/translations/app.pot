@@ -1634,6 +1634,14 @@ msgid "Use map data to estimate the appropriate speed to drive through turns ahe
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
+msgid "Steering Limit Curve Speed"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
+msgid "Slow down ahead of curves that need more steering torque than the car can provide. Only acts on cars with a measured steering limit and sunnypilot longitudinal control."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Custom ACC Speed Increments"
 msgstr ""
 
