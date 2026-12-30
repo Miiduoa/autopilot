@@ -24,8 +24,9 @@
 | `altis_sim` 模擬工具 | `openpilot/sunnypilot/tools/altis_sim/`，車輛模型、65 個情境、評分指標 |
 | opendbc 改為直接放進 repo | 原本是 submodule。因為要改 Toyota 的控制程式，而我只能推送到這個 repo。CI 的 `cereal validation` 與 lint 的 shell 檢查因此各調整了一處取檔範圍 |
 | 移除兩個上游的定時工作流程 | `stale.yaml` 與 `lfs-maintenance.yaml`，它們在這個 repo 沒有用處，合併後會每天執行 |
+| 繁體中文介面 | 設定頁（包含 sunnypilot 的頁面）翻成繁體中文，並重建繁中字型。細節見下方「繁體中文介面」 |
 
-其餘程式與 sunnypilot 完全相同。面板（panda）安全限制沒有動：加速度指令範圍仍是 −3.5 到 +2.0 m/s²。
+除此之外的程式與 sunnypilot 完全相同。面板（panda）安全限制沒有動：加速度指令範圍仍是 −3.5 到 +2.0 m/s²。
 
 ### 輕保持是什麼，為什麼
 
@@ -157,13 +158,38 @@ sudo reboot
 - 換回原本的安裝：`cd /data && mv openpilot openpilot.altis && mv openpilot.bak openpilot && sudo reboot`。
 - 上面的下載步驟（clone、子模組、LFS）我在一台 Linux 機器上照做過，可以完成。但我沒有 comma 3X，裝置上的編譯與開機流程沒有實測過。
 
+## 繁體中文介面
+
+切換方式：設定 → Device → Change Language → 選「中文（繁體）」。
+
+上游的 sunnypilot 只有原廠 openpilot 的頁面有翻譯，sunnypilot 自己的設定頁（轉向、巡航、車輛、sunnylink、模型、視覺、顯示、OSM、行程等）在任何語言下都是英文，原因是翻譯工具沒有掃到那些檔案。這個分支做了以下的事：
+
+- 讓翻譯工具也掃 sunnypilot 的設定頁，翻譯範本從 286 條增加到 746 條。
+- 746 條全部翻成繁體中文，包含原廠頁面中原本沒翻的部分。
+- 有幾處文字寫死在程式裡無法翻譯（側邊欄的頁面名稱、MADS 的模式說明、地圖下載進度等），改成可翻譯。
+- 重建繁中字型。原本的字型只含舊譯文用到的字，新譯文有 390 個字不在裡面，畫面上會顯示成「?」。
+
+仍然是英文的部分：
+
+- 行車中的警示訊息與 HUD 上的文字（例如速限、紅綠燈提示）。
+- 車型名稱、模型名稱、sunnylink 的贊助等級名稱。
+- Firehose 頁的一行狀態文字，以及少數由介面以外的程式產生的訊息。
+- 其他語言沒有動：sunnypilot 的頁面在其他語言下仍是英文。
+
+需要知道的事：
+
+- 譯文是我翻的，沒有第二個人校對。看到不順或翻錯的地方請告訴我。
+- 檢查方式是在虛擬顯示器上以 C3X 的解析度畫出全部 16 個設定頁與 6 個子頁，確認畫出的每個字都在字型裡，並看過其中 9 張截圖。沒有在裝置上看過。
+- 重建的字型（162 KB）直接存在 git 裡。sunnypilot 的字型放在它自己的 LFS 儲存空間，這個 repo 沒有寫入權限。repo 的 lint 規定不在 LFS 的檔案不得超過 120 KB，我為這一個檔案加了例外。
+- 之後若修改譯文：先執行 `openpilot/selfdrive/ui/translations/update_translations.py`，用到新的字時再執行同目錄的 `subset_zh_cht_font.sh` 重建字型。`openpilot/selfdrive/ui/tests/test_fonts.py` 會檢查字型有沒有缺字。
+
 ## 上路確認
 
 第一次請在空曠、平坦的地方做，手放在方向盤上、腳準備踩煞車。
 
 1. **車型辨識。** 開機後確認畫面顯示的車型是 Toyota Corolla TSS2 系列。辨識不到時，在 sunnypilot 的車輛設定裡手動選擇車型。
 2. **定速能不能在低速啟用、能不能跟到停。** 2019 年台灣汽油版 Altis 的 ACC 規格我無法確認。資料集中其他市場同平台的車可以由 openpilot 控制到完全停止，但你的車要實際試過才知道。
-3. **輕保持。** 跟著前車停下，停穩後車子不應該往前或往後滑。前車起步時感受本車起步是否比以前快。若停車時有任何滑動或頓挫，到「設定 → 車輛 → Light Standstill Hold (Alpha)」把它關掉，然後告訴我當時的坡度與狀況。
+3. **輕保持。** 跟著前車停下，停穩後車子不應該往前或往後滑。前車起步時感受本車起步是否比以前快。若停車時有任何滑動或頓挫，到「設定 → 車輛 → 停車輕保持 (Alpha)」（英文介面為 Vehicle → Light Standstill Hold (Alpha)）把它關掉，然後告訴我當時的坡度與狀況。
 4. **坡道。** 在上坡與下坡各停一次，確認車子停得住。超過約 5 % 的坡度輕保持不會啟用，行為應該與原版相同。
 
 關閉輕保持也可以用 SSH：`echo -n 0 > /data/params/d/ToyotaLightStandstillHold`，然後重開機。
@@ -172,10 +198,10 @@ sudo reboot
 
 這些是 sunnypilot 既有的選項，我沒有在模擬中驗證它們的效果（TSS2 Smooth 除外），請依自己的習慣決定：
 
-- **跟車距離（Longitudinal Personality）：** 標準與放鬆的跟車時距都是 1.45 秒，積極是 1.25 秒。先用標準。
-- **TSS2 Smooth Longitudinal：** 模擬中與原版沒有可測得的差別，開或關都可以。
-- **Neural Network Lateral Control：** 這個平台有對應的模型。想試可以開，方向盤的手感會不同。
-- **Stop and Go Hack：** 這台車用不到，它是給較舊的 TSS-P 車型的。
+- **駕駛風格（Driving Personality），即跟車距離：** 標準與從容（Relaxed）的跟車時距都是 1.45 秒，積極是 1.25 秒。先用標準。
+- **TSS2 平順縱向控制（TSS2 Smooth Longitudinal）：** 模擬中與原版沒有可測得的差別，開或關都可以。
+- **神經網路橫向控制（Neural Network Lateral Control）：** 這個平台有對應的模型。想試可以開，方向盤的手感會不同。
+- **跟車停走 Hack（Stop and Go Hack）：** 這台車用不到，它是給較舊的 TSS-P 車型的。
 
 ## 自己重跑模擬
 
@@ -202,8 +228,9 @@ python tools/test_runner.py openpilot/sunnypilot/tools/altis_sim opendbc_repo/op
 | opendbc：Toyota 車型測試、所有車型的介面測試、Toyota 面板安全測試 | 通過 |
 | openpilot：縱向情境測試、控制測試、車型介面、參數、sunnylink 設定 | 通過 |
 | 輕保持的單元測試（18 項）、模擬工具測試（9 項） | 通過 |
-| 介面翻譯檔測試（52 項） | 通過 |
-| 以上合計 | 2,330 項通過，168 項略過，0 項失敗 |
+| 介面測試，包含翻譯檔與字型（`openpilot/selfdrive/ui`、`openpilot/system/ui`） | 通過 |
+| 以上合計 | 2,404 項通過，169 項略過，1 項為上游標記的預期失敗，0 項失敗 |
+| 繁體中文設定頁 | 在虛擬顯示器上畫出 16 個設定頁與 6 個子頁，共 490 段文字，畫出的每個字都在字型裡 |
 | 設定頁的新開關 | 在虛擬顯示器上以 C3X 的解析度實際畫出；確認汽油 Corolla 顯示為開啟，油電、原廠縱向控制、其他車型顯示為不可用；切換後參數有寫入 |
 | 閉迴路模擬 | 650 次，無碰撞（另有 20 次超出 ACC 能力的情境，如上述）。模擬裡的車停住後不會滑動，所以滑動保護只由單元測試驗證 |
 
