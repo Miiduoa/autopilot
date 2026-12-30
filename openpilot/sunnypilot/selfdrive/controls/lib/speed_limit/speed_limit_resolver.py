@@ -9,7 +9,6 @@ import time
 import openpilot.cereal.messaging as messaging
 from openpilot.cereal import custom
 from openpilot.common.constants import CV
-from openpilot.common.gps import get_gps_location_service
 from openpilot.common.params import Params
 from openpilot.common.realtime import DT_MDL
 from openpilot.sunnypilot import PARAMS_UPDATE_PERIOD, get_sanitize_int_param
@@ -37,7 +36,6 @@ class SpeedLimitResolver:
     self.params = Params()
     self.frame = -1
 
-    self._gps_location_service = get_gps_location_service(self.params)
     self.limit_solutions = {}  # Store for speed limit solutions from different sources
     self.distance_solutions = {}  # Store for distance to current speed limit start for different sources
 
@@ -120,29 +118,30 @@ class SpeedLimitResolver:
     self._process_map_data(sm)
 
   def _process_map_data(self, sm: messaging.SubMaster) -> None:
-    gps_data = sm[self._gps_location_service]
     map_data = sm['liveMapDataSP']
-
-    gps_fix_age = time.monotonic() - gps_data.unixTimestampMillis * 1e-3
-    if gps_fix_age > LIMIT_MAX_MAP_DATA_AGE:
-      return
 
     speed_limit = map_data.speedLimit if map_data.speedLimitValid else 0.
     next_speed_limit = map_data.speedLimitAhead if map_data.speedLimitAheadValid else 0.
+    if speed_limit <= 0. and next_speed_limit <= 0.:
+      return
 
-    self._calculate_map_data_limits(sm, speed_limit, next_speed_limit)
+    # Age of the map data on the monotonic clock, the one the message was stamped with.
+    # A GPS fix carries wall-clock time (unixTimestampMillis), which cannot be compared with time.monotonic().
+    map_data_age = time.monotonic() - sm.logMonoTime['liveMapDataSP'] * 1e-9
+    if map_data_age > LIMIT_MAX_MAP_DATA_AGE:
+      return
 
-  def _calculate_map_data_limits(self, sm: messaging.SubMaster, speed_limit: float, next_speed_limit: float) -> None:
-    gps_data = sm[self._gps_location_service]
-    map_data = sm['liveMapDataSP']
+    self._calculate_map_data_limits(speed_limit, next_speed_limit, map_data.speedLimitAheadDistance, map_data_age)
 
-    distance_since_fix = self.v_ego * (time.monotonic() - gps_data.unixTimestampMillis * 1e-3)
-    distance_to_speed_limit_ahead = max(0., map_data.speedLimitAheadDistance - distance_since_fix)
+  def _calculate_map_data_limits(self, speed_limit: float, next_speed_limit: float, next_speed_limit_distance: float,
+                                 map_data_age: float) -> None:
+    # the distance was measured when the map data was published, the car has moved on since
+    distance_to_speed_limit_ahead = max(0., next_speed_limit_distance - self.v_ego * max(map_data_age, 0.))
 
     self.limit_solutions[SpeedLimitSource.map] = speed_limit
     self.distance_solutions[SpeedLimitSource.map] = 0.
 
-    # FIXME-SP: this is not working as expected
+    # switch to a lower limit ahead once it is as close as it takes to slow down to it
     if 0. < next_speed_limit < self.v_ego:
       adapt_time = (next_speed_limit - self.v_ego) / LIMIT_ADAPT_ACC
       adapt_distance = self.v_ego * adapt_time + 0.5 * LIMIT_ADAPT_ACC * adapt_time ** 2

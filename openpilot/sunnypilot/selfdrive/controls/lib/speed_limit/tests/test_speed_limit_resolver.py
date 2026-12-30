@@ -10,7 +10,7 @@ import time
 from openpilot.common.parameterized import parameterized
 
 from openpilot.cereal import custom
-from openpilot.sunnypilot.selfdrive.controls.lib.speed_limit import LIMIT_MAX_MAP_DATA_AGE
+from openpilot.sunnypilot.selfdrive.controls.lib.speed_limit import LIMIT_ADAPT_ACC, LIMIT_MAX_MAP_DATA_AGE
 
 from openpilot.sunnypilot.selfdrive.controls.lib.speed_limit.speed_limit_resolver import SpeedLimitResolver, ALL_SOURCES
 from openpilot.sunnypilot.selfdrive.controls.lib.speed_limit.common import Policy
@@ -26,7 +26,7 @@ def create_mock(properties, mocker):
   return mock
 
 
-def setup_sm_mock(mocker):
+def setup_sm_mock(mocker, map_data_age=0., **map_data):
   cruise_speed_limit = random.uniform(0, 120)
   live_map_data_limit = random.uniform(0, 120)
 
@@ -44,11 +44,13 @@ def setup_sm_mock(mocker):
     'speedLimitAhead': 0.,
     'speedLimitAheadValid': 0.,
     'speedLimitAheadDistance': 0.,
-  }, mocker)
+  } | map_data, mocker)
+  # a real fix carries wall-clock time, which has nothing to do with the monotonic clock messages are stamped with
   gps_data = create_mock({
-    'unixTimestampMillis': time.monotonic() * 1e3,
+    'unixTimestampMillis': 1.8e12,  # some day in 2027
   }, mocker)
   sm_mock = mocker.MagicMock()
+  sm_mock.logMonoTime = {'liveMapDataSP': int((time.monotonic() - map_data_age) * 1e9)}
   sm_mock.__getitem__.side_effect = lambda key: {
     'carState': car_state,
     'liveMapDataSP': live_map_data,
@@ -140,8 +142,47 @@ class TestSpeedLimitResolverValidation(OpenpilotTestCase):
   def test_old_map_data_ignored(self, resolver_class, policy, mocker):
     resolver = resolver_class()
     resolver.policy = policy
-    sm_mock = mocker.MagicMock()
-    sm_mock['gpsLocation'].unixTimestampMillis = (time.monotonic() - 2 * LIMIT_MAX_MAP_DATA_AGE) * 1e3
+    resolver.v_ego = 20.
+    sm_mock = setup_sm_mock(mocker, map_data_age=2 * LIMIT_MAX_MAP_DATA_AGE, speedLimit=25.)
     resolver._get_from_map_data(sm_mock)
     assert resolver.limit_solutions[SpeedLimitSource.map] == 0.
     assert resolver.distance_solutions[SpeedLimitSource.map] == 0.
+
+  def test_recent_map_data_used(self, resolver_class, mocker):
+    resolver = resolver_class()
+    resolver.v_ego = 20.
+    sm_mock = setup_sm_mock(mocker, map_data_age=0.5 * LIMIT_MAX_MAP_DATA_AGE, speedLimit=25.)
+    resolver._get_from_map_data(sm_mock)
+    assert resolver.limit_solutions[SpeedLimitSource.map] == 25.
+
+  def test_no_map_limits(self, resolver_class, mocker):
+    resolver = resolver_class()
+    resolver.v_ego = 20.
+    sm_mock = setup_sm_mock(mocker, speedLimitValid=False, speedLimitAheadValid=False)
+    resolver._get_from_map_data(sm_mock)
+    assert resolver.limit_solutions[SpeedLimitSource.map] == 0.
+
+  @parameterized.expand([
+    # v_ego, limit ahead, distance to it, age of the map data, expect the limit ahead to apply
+    (30., 25., 600., 0., False),   # slowing from 30 to 25 m/s at 0.45 m/s^2 takes 305.6 m
+    (30., 25., 310., 0., False),
+    (30., 25., 300., 0., True),
+    (30., 25., 330., 1., True),    # 30 m closer than when the map data was published
+    (30., 25., 0., 0., True),
+    (20., 25., 10., 0., False),    # a higher limit ahead applies when it is reached, not before
+    (30., 0., 10., 0., False),     # no limit ahead
+  ], names=["v_ego", "limit_ahead", "distance", "map_data_age", "applies"])
+  def test_limit_ahead(self, resolver_class, v_ego, limit_ahead, distance, map_data_age, applies, mocker):
+    resolver = resolver_class()
+    resolver.policy = Policy.map_data_only
+    sm_mock = setup_sm_mock(mocker, map_data_age=map_data_age, speedLimit=33., speedLimitAhead=limit_ahead,
+                            speedLimitAheadValid=limit_ahead > 0., speedLimitAheadDistance=distance)
+    assert LIMIT_ADAPT_ACC == -0.45, "the distances in this test are for 0.45 m/s^2"
+    resolver.update(v_ego, sm_mock)
+
+    if applies:
+      assert resolver.speed_limit == limit_ahead
+      assert abs(resolver.distance - max(0., distance - v_ego * map_data_age)) < 0.5
+    else:
+      assert resolver.speed_limit == 33.
+      assert resolver.distance == 0.
