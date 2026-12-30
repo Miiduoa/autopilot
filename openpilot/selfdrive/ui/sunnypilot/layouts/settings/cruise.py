@@ -57,6 +57,12 @@ class CruiseLayout(Widget):
       description=tr("Use map data to estimate the appropriate speed to drive through turns ahead."),
       param="SmartCruiseControlMap")
 
+    self.steer_limit_speed_toggle = toggle_item_sp(
+      title=tr("Steering Limit Curve Speed"),
+      description=tr("Slow down ahead of curves that need more steering torque than the car can provide. " +
+                     "Only acts on cars with a measured steering limit and sunnypilot longitudinal control."),
+      param="SteerLimitSpeed")
+
     self.custom_acc_toggle = toggle_item_sp(
       title=tr("Custom ACC Speed Increments"),
       description="",
@@ -86,6 +92,7 @@ class CruiseLayout(Widget):
       self.icbm_toggle,
       self.scc_v_toggle,
       self.scc_m_toggle,
+      self.steer_limit_speed_toggle,
       self.custom_acc_toggle,
       self.custom_acc_short_increment,
       self.custom_acc_long_increment,

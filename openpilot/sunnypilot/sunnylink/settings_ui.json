@@ -1011,6 +1011,26 @@
                   ]
                 }
               ]
+            },
+            {
+              "key": "SteerLimitSpeed",
+              "widget": "toggle",
+              "title": "Steering Limit Curve Speed",
+              "description": "Slow down ahead of curves that need more steering torque than the car can provide. Only acts on cars with a measured steering limit and sunnypilot longitudinal control.",
+              "visibility": [
+                {
+                  "type": "capability",
+                  "field": "has_longitudinal_control",
+                  "equals": true
+                }
+              ],
+              "enablement": [
+                {
+                  "type": "capability",
+                  "field": "has_longitudinal_control",
+                  "equals": true
+                }
+              ]
             }
           ]
         }
