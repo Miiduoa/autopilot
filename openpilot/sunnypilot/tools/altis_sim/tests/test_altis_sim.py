@@ -74,7 +74,9 @@ class TestClosedLoop(unittest.TestCase):
     real = [s for s in all_scenarios() if "real" in s.tags]
     self.assertEqual(len(real), 46)
     for s in real:
-      self.assertTrue(np.all(np.isfinite(s.lead_v)) and np.all(s.lead_v >= 0.0))
+      lead_v = s.lead_v
+      assert lead_v is not None
+      self.assertTrue(np.all(np.isfinite(lead_v)) and np.all(lead_v >= 0.0))
       self.assertLess(np.abs(s.grade).max(), 1.01)
 
 

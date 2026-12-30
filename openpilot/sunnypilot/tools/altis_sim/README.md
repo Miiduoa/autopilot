@@ -46,13 +46,13 @@ never judged on the nominal car alone. `run.py --plants all` repeats every situa
 scaled by 0.6-1.8, the PCM gain by 0.6-1.4 and the delay between 0.05 and 0.15 s, and a change only counts
 if it holds on all five.
 
-Not modelled: the driving model (the lead and cruise policies decide, the end to end policy is held out of the way),
+Not modeled: the driving model (the lead and cruise policies decide, the end to end policy is held out of the way),
 lateral control, sensor dropouts, a lead that is detected late or lost, wet roads, and whatever the PCM does
 when a stopped car is held on a steep grade.
 
 ## Situations
 
-`scenarios.py` has 21 hand built situations that isolate one behaviour each (launch, set speed changes, hills, a lead that
+`scenarios.py` has 21 hand built situations that isolate one behavior each (launch, set speed changes, hills, a lead that
 brakes gently, hard, or to a stop, stop and go, a crawling jam, a stopped car ahead, cut-in, cut-out), and 46 real ones
 where the lead replays the speed of a real Corolla recorded in traffic, on the grade measured by its accelerometer
 (`data/`, 10 jam, 12 city, 8 road, 8 highway and 8 hilly drives of 56 s).

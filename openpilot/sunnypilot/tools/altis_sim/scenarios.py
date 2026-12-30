@@ -1,7 +1,7 @@
 """
 Road situations for the closed loop simulation.
 
-Two kinds: hand built ones that isolate one behaviour (a launch, a hard braking lead, a cut-in, a hill), and
+Two kinds: hand built ones that isolate one behavior (a launch, a hard braking lead, a cut-in, a hill), and
 real ones where the lead vehicle replays the speed of a real Corolla recorded in traffic, on the real grade.
 """
 import json
@@ -61,13 +61,13 @@ def synthetic() -> list[Scenario]:
                     lead_d0=4.5, tags=("launch",)))
 
   # *** traffic jam ***
-  pts, tt = [(0, 8.0)], 4.0
+  pts, tt = [(0.0, 8.0)], 4.0
   for _ in range(4):
     pts += [(tt, 8.0), (tt + 5, 0.0), (tt + 11, 0.0), (tt + 16, 8.0)]
     tt += 22.0
   s.append(Scenario("stop and go, 0-30 km/h waves", 95, v0=8.0, v_cruise=20.0, lead_v=profile(95, pts), lead_d0=follow_gap(8.0),
                     tags=("jam", "stop", "launch")))
-  pts, tt = [(0, 0.0)], 3.0
+  pts, tt = [(0.0, 0.0)], 3.0
   for k in range(6):
     top = 1.2 + 0.5 * (k % 3)
     pts += [(tt, 0.0), (tt + 2.5, top), (tt + 5.5, top), (tt + 8, 0.0)]

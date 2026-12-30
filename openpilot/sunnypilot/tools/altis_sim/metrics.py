@@ -32,7 +32,7 @@ def evaluate(out: dict) -> dict:
     closing = np.where(has_lead, v - np.nan_to_num(lead_v), 0.0)
     with np.errstate(divide="ignore", invalid="ignore"):
       ttc = np.where(has_lead & (closing > 0.1), gap / closing, np.inf)
-      thw = np.where(has_lead & (v > 3.0), gap / v, np.inf)
+      headway = np.where(has_lead & (v > 3.0), gap / v, np.inf)
     hit = np.where(has_lead & (gap <= 0.0))[0]
     m["collision"] = bool(len(hit))
     # what happens after a collision means nothing, safety numbers are taken up to that point
@@ -40,7 +40,7 @@ def evaluate(out: dict) -> dict:
     m["impact_speed"] = float(closing[hit[0]]) if len(hit) else 0.0
     m["min_gap"] = float(max(np.nanmin(gap[:end]), 0.0))
     m["min_ttc"] = float(ttc[:end].min())
-    m["min_thw"] = float(thw[:end].min())
+    m["min_thw"] = float(headway[:end].min())
   else:
     m.update(min_gap=np.nan, min_ttc=np.inf, min_thw=np.inf, collision=False, impact_speed=0.0)
   m["max_decel"] = float(-a.min())

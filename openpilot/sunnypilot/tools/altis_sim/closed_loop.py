@@ -53,8 +53,8 @@ class Scenario:
   personality: int = log.LongitudinalPersonality.standard
   tags: tuple = ()
 
-  def at(self, arr, i):
-    return float(arr) if np.isscalar(arr) else float(arr[min(i, len(arr) - 1)])
+  def at(self, arr: np.ndarray | float, i: int) -> float:
+    return float(arr[min(i, len(arr) - 1)]) if isinstance(arr, np.ndarray) else float(arr)
 
 
 @dataclass
@@ -124,6 +124,8 @@ class ClosedLoop:
     self.lead_hist = deque(maxlen=round(self.cfg.radar_delay / DT_MDL) + 1)
 
     # lead trajectory, extended so the "driving model" can look ahead when foresight is on
+    self.lead_v: np.ndarray | None = None  # None for no lead
+    self.lead_x = self.lead_a = np.zeros(0)
     if scenario.lead_v is not None:
       extra = round(LEAD_T_IDXS[-1] / DT_CTRL) + 1
       lv = np.asarray(scenario.lead_v, dtype=float)
@@ -131,8 +133,6 @@ class ClosedLoop:
       self.lead_v = lv
       self.lead_x = scenario.lead_d0 + np.concatenate([[0.0], np.cumsum(0.5 * (lv[1:] + lv[:-1]) * DT_CTRL)])
       self.lead_a = np.gradient(lv, DT_CTRL)
-    else:
-      self.lead_v = self.lead_x = self.lead_a = None
 
     self.lead_placed = False
     self.a_target = 0.0
@@ -187,6 +187,7 @@ class ClosedLoop:
       radar.leadTwo = lead
 
       if self.cfg.lead_foresight:
+        assert self.lead_v is not None
         fut = i_meas + (LEAD_T_IDXS / DT_CTRL).astype(int)
         fx = (self.lead_x[fut] - self.lead_x[i_meas] + d_rel + RADAR_TO_CAMERA).tolist()
         fv, fa = self.lead_v[fut].tolist(), self.lead_a[fut].tolist()
