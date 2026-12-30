@@ -4,1168 +4,2297 @@ msgstr ""
 "Language: zh-CHT\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid " (Default)"
+msgstr "（預設）"
+
 msgid " Steering torque response calibration is complete."
 msgstr " 轉向扭矩回應校正完成。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid " Steering torque response calibration is {}% complete."
 msgstr " 轉向扭矩回應校正已完成 {}%。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid " Your device is pointed {:.1f}° {} and {:.1f}° {}."
 msgstr " 您的裝置朝向 {:.1f}° {} 與 {:.1f}° {}。"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
+msgid "%"
+msgstr "%"
+
+msgid "(Only for highest tiers, and does NOT bring ANY benefit to you yet. We are just testing data volume.)"
+msgstr "（僅限最高贊助等級，目前對您「沒有任何」好處，我們只是在測試資料量。）"
+
+msgid ", but we'll be here when you're ready to come back."
+msgstr "，但只要您想回來，我們隨時都在。"
+
 msgid "--"
 msgstr "--"
 
-#: openpilot/selfdrive/ui/widgets/prime.py
 msgid "1 year of drive storage"
 msgstr "1 年行駛資料儲存"
 
-#: openpilot/selfdrive/ui/widgets/prime.py
 msgid "24/7 LTE connectivity"
 msgstr "全年無休 LTE 連線"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "2G"
 msgstr "2G"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
+msgid "3-Finger"
+msgstr "三指"
+
 msgid "3G"
 msgstr "3G"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
+msgid "4-Finger"
+msgstr "四指"
+
+msgid "5-Finger"
+msgstr "五指"
+
 msgid "5G"
 msgstr "5G"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "<b>WARNING: sunnypilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, sunnypilot defaults to the car's built-in ACC instead of sunnypilot's longitudinal control. Enable this to switch to sunnypilot longitudinal control. Enabling Experimental mode is recommended when enabling sunnypilot longitudinal control alpha. Changing this setting will restart sunnypilot if the car is powered on."
+msgstr "<b>警告：sunnypilot 縱向控制在此車型仍為 Alpha 版，可能會停用自動緊急煞車 (AEB)。</b><br><br>在此車型上，sunnypilot 預設使用車輛內建的 ACC，而非 sunnypilot 的縱向控制。啟用此項即可切換為 sunnypilot 縱向控制。啟用 sunnypilot 縱向控制 Alpha 時，建議同時啟用實驗模式。若車輛已發動，變更此設定會重新啟動 sunnypilot。"
+
 msgid "<br><br>Steering lag calibration is complete."
 msgstr "<br><br>轉向延遲校正完成。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "<br><br>Steering lag calibration is {}% complete."
 msgstr "<br><br>轉向延遲校正已完成 {}%。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "A beautiful rainbow effect on the path the model wants to take. It does not affect driving in any way."
+msgstr "在模型規劃的路徑上顯示漂亮的彩虹效果，完全不影響駕駛。"
+
+msgid "A chime and on-screen alert will play when the traffic light you are waiting for turns green and you have no vehicle in front of you.<br>Note: This chime is only designed as a notification. It is the driver's responsibility to observe their environment and make decisions accordingly."
+msgstr "您等待的號誌轉為綠燈且前方沒有車輛時，會發出提示音並在螢幕上顯示提醒。<br>注意：提示音僅供提醒。駕駛人有責任自行觀察周遭環境並做出判斷。"
+
+msgid "A chime and on-screen alert will play when you are stopped, and the vehicle in front of you start moving.<br>Note: This chime is only designed as a notification. It is the driver's responsibility to observe their environment and make decisions accordingly."
+msgstr "您停車等待而前車開始移動時，會發出提示音並在螢幕上顯示提醒。<br>注意：提示音僅供提醒。駕駛人有責任自行觀察周遭環境並做出判斷。"
+
 msgid "A driver assistance system is not a self-driving car."
-msgstr ""
+msgstr "駕駛輔助系統不是自動駕駛車。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "A green border will appear around the screen whenever openpilot is engaged."
-msgstr ""
+msgstr "openpilot 啟動時，螢幕四周會出現綠色邊框。"
 
-#: openpilot/selfdrive/ui/widgets/ssh_key.py
+msgid "ADB (Android Debug Bridge) allows connecting to your device over USB or over the network. See https://docs.comma.ai/how-to/connect-to-comma for more info."
+msgstr "ADB (Android Debug Bridge) 可透過 USB 或網路連線到您的裝置。詳情請見 https://docs.comma.ai/how-to/connect-to-comma。"
+
 msgid "ADD"
 msgstr "新增"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "ALL TIME"
+msgstr "累計"
+
 msgid "APN Setting"
 msgstr "APN 設定"
 
-#: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "Acknowledge Excessive Actuation"
 msgstr "確認過度作動"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Adjust the Max Speed"
-msgstr ""
+msgid "Actuator Delay:"
+msgstr "致動器延遲："
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Adds a gentle nudge toward lane center on top of the model's own steering, stronger when lane lines are clear. Yields around obstacles. Not available with the Default model."
+msgstr "在模型本身的轉向之外，再加上一點朝車道中央的修正；車道線越清楚，修正越強。遇到障礙物時會讓開。預設模型無法使用此功能。"
+
+msgid "Adjust Camera Offset"
+msgstr "調整鏡頭偏移"
+
+msgid "Adjust Lane Turn Speed"
+msgstr "調整車道轉彎速度"
+
+msgid "Adjust Software Delay"
+msgstr "調整軟體延遲"
+
+msgid "Adjust the Max Speed"
+msgstr "調整最高速度"
+
+msgid "Adjust the software delay when Live Learning Steer Delay is toggled off. The default software delay value is 0.2"
+msgstr "「即時學習轉向延遲」關閉時，調整軟體延遲。軟體延遲的預設值為 0.2"
+
 msgid "Advanced"
 msgstr "進階"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Aggressive"
 msgstr "積極"
 
-#: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Agree"
 msgstr "同意"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Alongside this path, lane lines are displayed in white and road edges are displayed in red."
-msgstr ""
+msgid "All"
+msgstr "全部"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "All states (~6.0 GB)"
+msgstr "所有州（約 6.0 GB）"
+
+msgid "Allow"
+msgstr "允許"
+
+msgid "Allow phones to connect to this device over Bluetooth."
+msgstr "允許手機透過藍牙連線到此裝置。"
+
+msgid "Allows the driver to provide limited steering input while openpilot is engaged."
+msgstr "openpilot 啟動時，允許駕駛人施加有限的轉向輸入。"
+
+msgid "Alongside this path, lane lines are displayed in white and road edges are displayed in red."
+msgstr "路徑兩旁，車道線以白色顯示，道路邊緣以紅色顯示。"
+
+msgid "Always On"
+msgstr "持續開機"
+
 msgid "Always-On Driver Monitoring"
 msgstr "持續啟用駕駛監控"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Apply a custom timeout for settings UI.<br>This is the time after which settings UI closes automatically if user is not interacting with the screen."
+msgstr "為設定介面套用自訂的逾時時間。<br>使用者沒有操作螢幕超過這段時間後，設定介面會自動關閉。"
+
+msgid "Are you sure you want to backup your current sunnypilot settings?"
+msgstr "確定要備份目前的 sunnypilot 設定嗎？"
+
+msgid "Are you sure you want to enter Always Offroad mode?"
+msgstr "確定要進入強制待機模式嗎？"
+
+msgid "Are you sure you want to exit Always Offroad mode?"
+msgstr "確定要退出強制待機模式嗎？"
+
 msgid "Are you sure you want to power off?"
 msgstr "確定要關機嗎？"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Are you sure you want to reboot?"
 msgstr "確定要重新啟動嗎？"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Are you sure you want to reset all sunnypilot settings to default? Once the settings are reset, there is no going back."
+msgstr "確定要將所有 sunnypilot 設定重設為預設值嗎？設定一旦重設就無法復原。"
+
 msgid "Are you sure you want to reset calibration?"
 msgstr "確定要重設校正嗎？"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Are you sure you want to restore the last backed up sunnypilot settings?"
+msgstr "確定要還原上次備份的 sunnypilot 設定嗎？"
+
 msgid "Are you sure you want to uninstall?"
 msgstr "確定要解除安裝嗎？"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Avoid construction barriers, cones, or pedestrians."
-msgstr ""
+msgid "Assist"
+msgstr "輔助"
 
-#: openpilot/selfdrive/ui/layouts/onboarding.py
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-#: openpilot/system/ui/widgets/network.py
+msgid "Assist: Adjusts the vehicle's cruise speed based on the current road's speed limit when operating the +/- buttons."
+msgstr "輔助：操作 +/- 按鍵時，依目前道路速限調整車輛的定速速度。"
+
+msgid "Auto (Dark)"
+msgstr "自動（暗）"
+
+msgid "Auto (Default)"
+msgstr "自動（預設）"
+
+msgid "Auto Lane Change by Blinker"
+msgstr "打方向燈自動變換車道"
+
+msgid "Auto Lane Change: Delay with Blind Spot"
+msgstr "自動變換車道：盲點有車時延後"
+
+msgid "Avoid construction barriers, cones, or pedestrians."
+msgstr "閃避施工圍欄、交通錐或行人。"
+
 msgid "Back"
 msgstr "返回"
 
-#: openpilot/selfdrive/ui/widgets/prime.py
+msgid "Backing up {}%"
+msgstr "備份中 {}%"
+
+msgid "Backup"
+msgstr "備份"
+
+msgid "Backup Failed"
+msgstr "備份失敗"
+
+msgid "Backup Settings"
+msgstr "備份設定"
+
 msgid "Become a comma prime member at connect.comma.ai"
 msgstr "前往 connect.comma.ai 成為 comma prime 會員"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Become a sponsor of sunnypilot to get early access to sunnylink features when they become available."
+msgstr "成為 sunnypilot 的贊助者，即可在 sunnylink 新功能推出時搶先使用。"
+
 msgid "Before we continue, please confirm the following:"
-msgstr ""
+msgstr "繼續之前，請確認下列事項："
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Begin Training"
-msgstr ""
+msgstr "開始訓練"
 
-#: openpilot/selfdrive/ui/widgets/pairing_dialog.py
+msgid "Big Model"
+msgstr "大模型"
+
+msgid "Big model unavailable until the next drive."
+msgstr "大模型在下次行駛前無法使用。"
+
+msgid "Big model unavailable, {} is driving until the next drive."
+msgstr "大模型無法使用，下次行駛前由 {} 駕駛。"
+
+msgid "Blendful (Alpha)"
+msgstr "Blendful (Alpha)"
+
+msgid "Blind spot status was not detected on this vehicle. If it has blind spot monitors, turn this on to use them."
+msgstr "未偵測到此車輛的盲點狀態。若車輛配備盲點偵測，開啟此項即可使用。"
+
+msgid "Block Lane Change: Road Edge Detection"
+msgstr "禁止變換車道：偵測到道路邊緣"
+
+msgid "Blocks the lane change if the model sees a road edge on your signaled side."
+msgstr "若模型在您打方向燈的那一側偵測到道路邊緣，就不變換車道。"
+
+msgid "Bluetooth"
+msgstr "藍牙"
+
+msgid "Bluetooth did not start"
+msgstr "藍牙未能啟動"
+
+msgid "Bluetooth is off. Turn Bluetooth on to connect a phone."
+msgstr "藍牙已關閉。請開啟藍牙以連接手機。"
+
 msgid "Bookmark connect.comma.ai to your home screen to use it like an app"
 msgstr "將 connect.comma.ai 加到主畫面，像 App 一樣使用"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Both steering and distance to the lead car will be managed by openpilot until the brake pedal is pressed to disengage."
-msgstr ""
+msgid "Both steering and distance to the lead car will be managed by openpilot until you press the brake pedal or your car's cancel button."
+msgstr "在您踩下煞車踏板或按下車上的取消鍵之前，轉向與前車距離都由 openpilot 控制。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Bottom"
+msgstr "下方"
+
+msgid "Braking or pressing cancel disengages speed control."
+msgstr "踩煞車或按取消鍵會解除速度控制。"
+
 msgid "CHANGE"
 msgstr "變更"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "CHECK"
 msgstr "檢查"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
-#: openpilot/system/ui/widgets/network.py
+msgid "CLEAR"
+msgstr "清除"
+
+msgid "CLEARING..."
+msgstr "清除中..."
+
 msgid "CONNECT"
 msgstr "連線"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "CONNECTING..."
 msgstr "連線中..."
 
-#: openpilot/system/ui/widgets/confirm_dialog.py
-#: openpilot/system/ui/widgets/keyboard.py
-#: openpilot/system/ui/widgets/network.py
-#: openpilot/system/ui/widgets/option_dialog.py
 msgid "Cancel"
 msgstr "取消"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Cancel Download"
+msgstr "取消下載"
+
+msgid "Cancel Verification"
+msgstr "取消驗證"
+
+msgid "Car First"
+msgstr "車輛優先"
+
+msgid "Car First: Use Speed Limit data from Car if available, else use from OpenStreetMaps"
+msgstr "車輛優先：優先使用車輛提供的速限資料，沒有時改用 OpenStreetMap"
+
+msgid "Car Only"
+msgstr "僅車輛"
+
+msgid "Car Only: Use Speed Limit data only from Car"
+msgstr "僅車輛：只使用車輛提供的速限資料"
+
 msgid "Cellular Metered"
 msgstr "行動網路計量"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Change Language"
 msgstr "變更語言"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Change lanes with driver assistance."
-msgstr ""
+msgstr "在駕駛人的協助下變換車道。"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Changing this setting will restart sunnypilot if the car is powered on."
-msgstr ""
+msgstr "若車輛已發動，變更此設定會重新啟動 sunnypilot。"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "Check that both screens show the same code, then tap Allow"
+msgstr "確認兩邊螢幕顯示相同的驗證碼，再點選「允許」"
+
+msgid "Choose how Automatic Lane Centering (ALC) behaves after the brake pedal is manually pressed in sunnypilot."
+msgstr "選擇在 sunnypilot 中手動踩下煞車踏板後，自動車道置中 (ALC) 的行為。"
+
 msgid "Choose your sponsorship tier and confirm your support"
-msgstr ""
+msgstr "選擇贊助等級並確認贊助"
 
-#: openpilot/selfdrive/ui/widgets/pairing_dialog.py
+msgid "Clear Cache"
+msgstr "清除快取"
+
+msgid "Clear Model Cache"
+msgstr "清除模型快取"
+
 msgid "Click \"add new device\" and scan the QR code on the right"
 msgstr "點選「add new device」，掃描右側 QR 碼"
 
-#: openpilot/selfdrive/ui/widgets/offroad_alerts.py
+msgid "Click the Sponsor button for more details"
+msgstr "點選「贊助」按鈕以瞭解詳情"
+
 msgid "Close"
 msgstr "關閉"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Congratulations! You have completed openpilot training."
+msgid ""
+"Code {}\n"
+"Is the same code on your phone?"
 msgstr ""
+"驗證碼 {}\n"
+"您的手機上顯示相同的驗證碼嗎？"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Colors represent vehicle fingerprint status:"
+msgstr "顏色代表車型辨識狀態："
+
+msgid "Combined"
+msgstr "綜合"
+
+msgid "Combined: Use combined Speed Limit data from Car & OpenStreetMaps"
+msgstr "綜合：結合車輛與 OpenStreetMap 的速限資料"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Congratulations! You have completed openpilot training."
+msgstr "恭喜！您已完成 openpilot 的訓練。"
+
+msgid "Congratulations! You have completed sunnypilot training."
+msgstr "恭喜！您已完成 sunnypilot 的訓練。"
+
+msgid "Connect a phone to {}"
+msgstr "將手機連接到 {}"
+
+msgid "Connect phone"
+msgstr "連接手機"
+
+msgid "Connecting phone"
+msgstr "正在連接手機"
+
+msgid "Controls state of the device after boot/sleep."
+msgstr "設定裝置開機／休眠後的狀態。"
+
+msgid "Cooperative Steering (Beta)"
+msgstr "協同轉向 (Beta)"
+
+msgid "Country"
+msgstr "國家"
+
+msgid "Cruise"
+msgstr "巡航"
+
 msgid "Current Version"
 msgstr "目前版本"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Custom ACC Speed Increments"
+msgstr "自訂 ACC 速度增減幅度"
+
+msgid "Custom Longitudinal Tuning"
+msgstr "自訂縱向調校"
+
+msgid "Customize Lane Change"
+msgstr "自訂變換車道"
+
+msgid "Customize MADS"
+msgstr "自訂 MADS"
+
+msgid "Customize Source"
+msgstr "自訂來源"
+
+msgid "Customize Torque Params"
+msgstr "自訂扭矩參數"
+
+msgid "Cyan: Steering Only (MADS)"
+msgstr "青色：僅轉向 (MADS)"
+
+msgid "DELETE"
+msgstr "刪除"
+
+msgid "DISABLED"
+msgstr "已停用"
+
 msgid "DOWNLOAD"
 msgstr "下載"
 
-#: openpilot/selfdrive/ui/layouts/onboarding.py
+msgid "Database Update"
+msgstr "資料庫更新"
+
 msgid "Decline"
 msgstr "拒絕"
 
-#: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Decline, uninstall sunnypilot"
-msgstr ""
+msgstr "拒絕並解除安裝 sunnypilot"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Default"
+msgstr "預設"
+
+msgid "Default (v1.0)"
+msgstr "預設 (v1.0)"
+
+msgid "Default: Device will boot/wake-up normally & will be ready to engage."
+msgstr "預設：裝置正常開機／喚醒，並可隨時啟動控制。"
+
+msgid "Delay before lateral control resumes after the turn signal ends."
+msgstr "方向燈結束後，橫向控制恢復前的延遲時間。"
+
+msgid "Deny"
+msgstr "拒絕"
+
 msgid "Determine a path to drive."
-msgstr ""
+msgstr "決定行駛路徑。"
 
-#: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Developer"
 msgstr "開發人員"
 
-#: openpilot/selfdrive/ui/layouts/settings/settings.py
+msgid "Developer UI"
+msgstr "開發人員介面"
+
 msgid "Device"
 msgstr "裝置"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
-msgid "Disengage on Accelerator Pedal"
-msgstr "踩下加速踏板時脫離"
-
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Disengage openpilot"
+msgid ""
+"Device will automatically shutdown after set time once the engine is turned off.\n"
+"(30h is the default)"
 msgstr ""
+"引擎熄火後，裝置會在設定的時間後自動關機。\n"
+"（預設為 30 小時）"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Disable"
+msgstr "停用"
+
+msgid "Disable Updates"
+msgstr "停用更新"
+
+msgid "Disable the sunnypilot Longitudinal Control (alpha) toggle to allow Intelligent Cruise Button Management."
+msgstr "請關閉「sunnypilot 縱向控制 (Alpha)」開關，才能使用智慧定速按鍵管理。"
+
+msgid "Disengage"
+msgstr "解除"
+
+msgid "Disengage on Accelerator Pedal"
+msgstr "踩下加速踏板時解除"
+
+msgid "Disengage openpilot"
+msgstr "解除 openpilot"
+
+msgid "Disengage sunnypilot"
+msgstr "解除 sunnypilot"
+
+msgid "Disengage to Enter Always Offroad Mode"
+msgstr "解除控制以進入強制待機"
+
 msgid "Disengage to Power Off"
-msgstr "脫離以關機"
+msgstr "解除控制以關機"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Disengage to Reboot"
-msgstr "脫離以重新啟動"
+msgstr "解除控制以重新啟動"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Disengage to Reset Calibration"
-msgstr "脫離以重設校正"
+msgstr "解除控制以重設校正"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Disengage: ALC will disengage when the brake pedal is pressed."
+msgstr "解除：踩下煞車踏板時，ALC 會解除。"
+
+msgid "Display"
+msgstr "顯示"
+
+msgid "Display Metrics Below Chevron"
+msgstr "在前車標記下方顯示數據"
+
+msgid "Display Road Name"
+msgstr "顯示道路名稱"
+
+msgid "Display Turn Signals"
+msgstr "顯示方向燈"
+
+msgid "Display real-time parameters and metrics from various sources."
+msgstr "顯示來自各種來源的即時參數與數據。"
+
 msgid "Display speed in km/h instead of mph."
 msgstr "以 km/h 顯示速度（非 mph）。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Distracted Driving"
-msgstr ""
+msgid "Display steering arc on the driving screen when lateral control is enabled."
+msgstr "橫向控制啟用時，在行車畫面顯示轉向弧線。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Display useful metrics below the chevron that tracks the lead car only applicable to cars with sunnypilot longitudinal control."
+msgstr "在追蹤前車的標記下方顯示實用數據，僅適用於使用 sunnypilot 縱向控制的車輛。"
+
+msgid "Displays the name of the road the car is traveling on.<br>The OpenStreetMap database of the location must be downloaded from the OSM panel to fetch the road name."
+msgstr "顯示車輛目前行駛的道路名稱。<br>須先在 OSM 頁面下載所在地區的 OpenStreetMap 資料庫，才能取得道路名稱。"
+
+msgid "Distance"
+msgstr "距離"
+
+msgid "Distracted Driving"
+msgstr "分心駕駛"
+
 msgid "Dongle ID"
 msgstr "裝置 ID"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Download"
 msgstr "下載"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Downloaded Maps"
+msgstr "已下載的地圖"
+
+msgid "Downloading Map"
+msgstr "正在下載地圖"
+
+msgid "Downloading Maps..."
+msgstr "正在下載地圖..."
+
 msgid "Driver Camera"
 msgstr "車內鏡頭"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Driver Camera Preview"
+msgstr "車內鏡頭預覽"
+
 msgid "Driver Distracted"
-msgstr ""
+msgstr "駕駛人分心"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Driver Monitoring"
-msgstr ""
+msgstr "駕駛監控"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Drives"
+msgstr "行駛次數"
+
 msgid "Driving Personality"
 msgstr "駕駛風格"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Dynamic"
+msgstr "動態"
+
 msgid "EDIT"
 msgstr "編輯"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "ERROR"
 msgstr "錯誤"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "ETH"
 msgstr "ETH"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Early Access: Become a sunnypilot Sponsor"
-msgstr ""
+msgstr "搶先體驗：成為 sunnypilot 贊助者"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Enable"
 msgstr "啟用"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Enable \"Always Offroad\" in Device panel, or turn vehicle off to change."
+msgstr "請在「裝置」頁面啟用「強制待機」，或將車輛熄火後再變更。"
+
+msgid "Enable \"Always Offroad\" in Device panel, or turn vehicle off to toggle."
+msgstr "請在「裝置」頁面啟用「強制待機」，或將車輛熄火後再切換。"
+
 msgid "Enable ADB"
 msgstr "啟用 ADB"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Enable Always Offroad"
+msgstr "啟用強制待機"
+
+msgid "Enable Custom Tuning"
+msgstr "啟用自訂調校"
+
 msgid "Enable Lane Departure Warnings"
 msgstr "啟用偏離車道警示"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "Enable Roaming"
 msgstr "啟用漫遊"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Enable SSH"
 msgstr "啟用 SSH"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Enable Standstill Timer"
+msgstr "啟用靜止計時器"
+
+msgid "Enable Tesla Rainbow Mode"
+msgstr "啟用 Tesla 彩虹模式"
+
 msgid "Enable Tethering"
 msgstr "啟用網路共享"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Enable custom Short & Long press increments for cruise speed increase/decrease."
+msgstr "自訂短按與長按時定速速度的增減幅度。"
+
 msgid "Enable driver monitoring even when sunnypilot is not engaged."
-msgstr ""
+msgstr "即使 sunnypilot 未啟動，也啟用駕駛監控。"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Enable smoother longitudinal control for TSS2 vehicles. Uses a custom speed-dependent integral gain curve for smoother traffic driving."
+msgstr "讓 TSS2 車輛的縱向控制更平順。使用隨車速變化的自訂積分增益曲線，讓車流中的行駛更平順。"
+
+msgid "Enable sunnylink"
+msgstr "啟用 sunnylink"
+
+msgid "Enable sunnylink uploader (infrastructure test)"
+msgstr "啟用 sunnylink 上傳（基礎設施測試）"
+
+msgid "Enable sunnylink uploader to allow sunnypilot to upload your driving data to sunnypilot servers. "
+msgstr "啟用 sunnylink 上傳，讓 sunnypilot 將您的行車資料上傳到 sunnypilot 伺服器。"
+
 msgid "Enable sunnypilot"
-msgstr ""
+msgstr "啟用 sunnypilot"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Enable the beloved MADS feature. Disable toggle to revert back to stock sunnypilot engagement/disengagement."
+msgstr "啟用廣受喜愛的 MADS 功能。關閉此開關即恢復 sunnypilot 原本的啟動／解除方式。"
+
+msgid "Enable this for the car to learn and adapt its steering response time. Disable to use a fixed steering response time. Keeping this on provides the stock openpilot experience."
+msgstr "啟用後，車輛會學習並調整轉向反應時間。停用則使用固定的轉向反應時間。保持開啟即為 openpilot 原本的體驗。"
+
+msgid "Enable this to enforce sunnypilot to steer with Torque lateral control."
+msgstr "啟用後，強制 sunnypilot 以扭矩橫向控制來轉向。"
+
+msgid "Enables custom tuning for Torque lateral control. Modifying Lateral Acceleration Factor and Friction below will override the offline values indicated in the YAML files within \"opendbc/car/torque_data\". The values will also be used live when \"Manual Real-Time Tuning\" toggle is enabled."
+msgstr "啟用扭矩橫向控制的自訂調校。修改下方的橫向加速度係數與摩擦力，會覆蓋「opendbc/car/torque_data」內 YAML 檔所列的離線數值。開啟「手動即時調校」時，這些數值也會即時套用。"
+
+msgid "Enables or disables the GitHub runner service."
+msgstr "啟用或停用 GitHub runner 服務。"
+
+msgid "Enables self-tune for Torque lateral control for platforms that do not use Torque lateral control by default."
+msgstr "讓預設不使用扭矩橫向控制的車型，也能啟用扭矩橫向控制的自動調校。"
+
+msgid "Enabling this will display warnings when a vehicle is detected in your blind spot as long as your car has BSM supported."
+msgstr "啟用後，只要您的車輛支援 BSM，偵測到盲點有車時就會顯示警示。"
+
+msgid "Enforce Factory Longitudinal Control"
+msgstr "強制使用原廠縱向控制"
+
+msgid "Enforce Torque Lateral Control"
+msgstr "強制使用扭矩橫向控制"
+
+msgid "Enforces the torque lateral controller to use the fixed values instead of the learned values from Self-Tune. Enabling this toggle overrides Self-Tune values."
+msgstr "強制扭矩橫向控制器使用固定數值，而非自動調校學到的數值。啟用此開關會覆蓋自動調校的數值。"
+
+msgid "Engage lateral and longitudinal control with cruise control engagement."
+msgstr "啟動定速巡航時，同時啟動橫向與縱向控制。"
+
 msgid "Engage openpilot"
-msgstr ""
+msgstr "啟動 openpilot"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Engage sunnypilot"
+msgstr "啟動 sunnypilot"
+
+msgid "Engaging and controlling sunnypilot"
+msgstr "啟動與操作 sunnypilot"
+
+msgid "Enhanced Blind Spot Monitoring (Alpha)"
+msgstr "強化盲點偵測 (Alpha)"
+
 msgid "Enter APN"
 msgstr "輸入 APN"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "Enter SSID"
 msgstr "輸入 SSID"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Enter model year (e.g., 2021) and model (Toyota Corolla):"
+msgstr "輸入年式（例如 2021）與車型（Toyota Corolla）："
+
 msgid "Enter new tethering password"
 msgstr "輸入新的網路共享密碼"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "Enter password"
 msgstr "輸入密碼"
 
-#: openpilot/system/ui/sunnypilot/widgets/tree_dialog.py
 msgid "Enter search query"
-msgstr ""
+msgstr "輸入搜尋關鍵字"
 
-#: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "Enter your GitHub username"
 msgstr "輸入您的 GitHub 使用者名稱"
 
-#: openpilot/system/ui/widgets/list_view.py
 msgid "Error"
 msgstr "錯誤"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Error Log"
+msgstr "錯誤記錄"
+
+msgid "Error: Invalid download. Retry."
+msgstr "錯誤：下載無效，請重試。"
+
+msgid "Exit Always Offroad"
+msgstr "退出強制待機"
+
+msgid "Experimental feature to enable auto-resume during stop-and-go for certain supported Subaru platforms."
+msgstr "實驗性功能：讓部分支援的 Subaru 車型在走走停停時自動恢復跟車。"
+
+msgid "Experimental feature to enable stop and go for Subaru Global models with manual handbrake. Models with electric parking brake should keep this disabled. Thanks to martinl for this implementation!"
+msgstr "實驗性功能：讓配備手煞車的 Subaru Global 車型可使用跟車停走。配備電子駐車煞車的車型請保持停用。感謝 martinl 的實作！"
+
+msgid "FAULT"
+msgstr "故障"
+
+msgid "FETCHING..."
+msgstr "取得中..."
+
 msgid "FORGETTING..."
 msgstr "正在遺忘..."
 
-#: openpilot/selfdrive/ui/widgets/setup.py
+msgid "Favorites"
+msgstr "我的最愛"
+
+msgid "Fingerprinted automatically"
+msgstr "已自動辨識車型"
+
 msgid "Finish Setup"
 msgstr "完成設定"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Finish Training"
-msgstr ""
+msgstr "完成訓練"
 
-#: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Firehose"
 msgstr "資料洪流"
 
-#: openpilot/selfdrive/ui/layouts/settings/firehose.py
-#: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr "Firehose 模式"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
-msgid "Follow the prompts to complete the pairing process"
-msgstr ""
+msgid "Fixed"
+msgstr "固定"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Fixed: Adds a fixed offset [Speed Limit + Offset]"
+msgstr "固定：加上固定偏移量［速限 + 偏移量］"
+
+msgid "Follow the prompts to complete the pairing process"
+msgstr "依照提示完成配對"
+
+msgid "For applicable vehicles, always display the true vehicle current speed from wheel speed sensors."
+msgstr "適用的車輛一律顯示來自輪速感測器的實際車速。"
+
+msgid ""
+"For maximum effectiveness, bring your device inside and connect to a good USB-C adapter and Wi-Fi weekly.\n"
+"\n"
+"Firehose Mode can also work while you're driving if connected to a hotspot or unlimited SIM card.\n"
+"\n"
+"\n"
+"Frequently Asked Questions\n"
+"\n"
+"Does it matter how or where I drive? Nope, just drive as you normally would.\n"
+"\n"
+"Do all of my segments get pulled in Firehose Mode? No, we selectively pull a subset of your segments.\n"
+"\n"
+"What's a good USB-C adapter? Any fast phone or laptop charger should be fine.\n"
+"\n"
+"Does it matter which software I run? Yes, only upstream openpilot (and particular forks) are able to be used for training."
+msgstr ""
+"為了達到最佳效果，請每週將裝置帶進室內，接上品質良好的 USB-C 充電器並連上 Wi-Fi。\n"
+"\n"
+"若連上熱點或使用不限流量的 SIM 卡，Firehose 模式也能在行車時運作。\n"
+"\n"
+"\n"
+"常見問題\n"
+"\n"
+"我怎麼開、在哪裡開有差別嗎？沒有，照平常的方式開車就好。\n"
+"\n"
+"Firehose 模式會上傳我所有的片段嗎？不會，我們只會挑選其中一部分。\n"
+"\n"
+"什麼是好的 USB-C 充電器？任何手機或筆電的快充充電器都可以。\n"
+"\n"
+"我執行的軟體有差別嗎？有，只有上游的 openpilot（以及特定分支）可用於訓練。"
+
+msgid "For secure backup, restore, and remote configuration"
+msgstr "用於安全備份、還原與遠端設定"
+
 msgid "Forget"
 msgstr "忘記"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "Forget Wi-Fi Network \"{}\"?"
 msgstr "要忘記 Wi‑Fi 網路「{}」嗎？"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
+msgid "Friction"
+msgstr "摩擦力"
+
 msgid "GOOD"
 msgstr "良好"
 
-#: openpilot/selfdrive/ui/widgets/pairing_dialog.py
+msgid "Getting the big model ready."
+msgstr "正在準備大模型。"
+
+msgid "GitHub Runner Service"
+msgstr "GitHub Runner 服務"
+
 msgid "Go to https://connect.comma.ai on your phone"
 msgstr "在手機上前往 https://connect.comma.ai"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
+msgid "Green Traffic Light Alert (Beta)"
+msgstr "綠燈提醒 (Beta)"
+
+msgid "Green: Steering + Speed"
+msgstr "綠色：轉向＋速度"
+
 msgid "HIGH"
 msgstr "高"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Help improve driver monitoring by including your driving data in the training data set."
-msgstr ""
+msgstr "將您的行車資料納入訓練資料，協助改善駕駛監控。"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Help improve driver monitoring by sharing your driver camera data with comma for the training data set."
+msgstr "將您的車內鏡頭資料提供給 comma 作為訓練資料，協助改善駕駛監控。"
+
 msgid "Hidden Network"
 msgstr "隱藏網路"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Holds the stopped car on level ground with the light brake request Toyota's own cruise control uses, so it pulls away about 0.4 s sooner when traffic moves. On grades, or if the car creeps, the full request is kept. Gasoline Corolla / Corolla Altis (TSS2) only. Checked in simulation, not yet in a car. Turn it off if the car does not stay put when stopped."
+msgstr "在平地停車時，改用 Toyota 原廠定速所用的較輕煞車請求來保持靜止，前車起步時可提早約 0.4 秒跟上。在坡道上或車輛滑動時，會維持完整的煞車請求。僅適用於汽油版 Corolla／Corolla Altis (TSS2)。僅經模擬驗證，尚未實車測試。若停車時車輛無法保持靜止，請關閉此功能。"
+
+msgid "Hours"
+msgstr "小時"
+
+msgid "How long the screen saver runs before the screen turns off."
+msgstr "螢幕保護程式執行多久後關閉螢幕。"
+
 msgid "How to change lanes with openpilot"
-msgstr ""
+msgstr "如何使用 openpilot 變換車道"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "How to change lanes with sunnypilot"
+msgstr "如何使用 sunnypilot 變換車道"
+
 msgid "How to disengage openpilot"
-msgstr ""
+msgstr "如何解除 openpilot"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "How to disengage sunnypilot"
+msgstr "如何解除 sunnypilot"
+
 msgid "How to engage and control openpilot"
-msgstr ""
+msgstr "如何啟動與操作 openpilot"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "I will be ready to take over at any time!"
-msgstr ""
+msgstr "我會隨時準備好接手！"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "I will be ready to take over at any time."
-msgstr ""
+msgstr "我會隨時準備好接手。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "I will keep my eyes on the road."
-msgstr ""
+msgstr "我會注視前方道路。"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "INSTALL"
 msgstr "安裝"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "IP Address"
 msgstr "IP 位址"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "If no triangle is present, your car may be using its stock ACC system, and some openpilot features may not be available."
-msgstr ""
+msgstr "若沒有出現三角形，您的車可能正在使用原廠 ACC 系統，部分 openpilot 功能可能無法使用。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If no triangle is present, your car may be using its stock ACC system, and some sunnypilot features may not be available."
+msgstr "若沒有出現三角形，您的車可能正在使用原廠 ACC 系統，部分 sunnypilot 功能可能無法使用。"
+
 msgid "If openpilot senses that your eyes aren't on the road, the system will go through a series of alerts and actions."
-msgstr ""
+msgstr "若 openpilot 偵測到您的視線沒有注視前方道路，系統會依序發出一連串警示並採取措施。"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "If sponsorship status was not updated, please contact a moderator on the community forum at https://community.sunnypilot.ai"
-msgstr ""
+msgstr "若贊助狀態沒有更新，請到社群論壇 https://community.sunnypilot.ai 聯絡管理員"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If sunnypilot senses that your eyes aren't on the road, the system will go through a series of alerts and actions."
+msgstr "若 sunnypilot 偵測到您的視線沒有注視前方道路，系統會依序發出一連串警示並採取措施。"
+
 msgid "If the problem persists, the system will begin decelerating the vehicle."
-msgstr ""
+msgstr "若情況持續，系統會開始讓車輛減速。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "If you are distracted, openpilot will show alerts of increasing severity, and you will be locked out from engaging."
-msgstr ""
+msgstr "若您分心，openpilot 會顯示逐步升級的警示，並禁止您啟動控制。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If you are distracted, sunnypilot shows escalating alerts and locks you out from engaging."
+msgstr "若您分心，sunnypilot 會顯示逐步升級的警示，並禁止您啟動控制。"
+
+msgid "If you are traveling above 20 mph (32 km/h) with steering active, sunnypilot can perform a lane change."
+msgstr "車速高於 32 km/h (20 mph) 且轉向控制作用中時，sunnypilot 可以變換車道。"
+
 msgid "If you are traveling above 20 mph (32 km/h), openpilot can perform a lane change."
-msgstr ""
+msgstr "車速高於 32 km/h (20 mph) 時，openpilot 可以變換車道。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If you never see one, your car's own cruise control manages speed."
+msgstr "若從未出現三角形，表示由車輛本身的定速巡航控制速度。"
+
+msgid "If you see a triangle under the car ahead, sunnypilot manages speed."
+msgstr "若前車下方出現三角形，表示由 sunnypilot 控制速度。"
+
+msgid "If you're driving at 20 mph (32 km/h) or below and have your blinker on, the car will plan a turn in that direction at the nearest drivable path. This prevents situations (like at red lights) where the car might plan the wrong turn direction."
+msgstr "車速在 32 km/h (20 mph) 以下且打了方向燈時，車輛會規劃朝該方向轉入最近的可行駛路徑。這可避免車輛規劃錯轉彎方向的情況（例如在紅燈前）。"
+
 msgid "Improve Driver Monitoring"
-msgstr ""
+msgstr "改善駕駛監控"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Info"
+msgstr "資訊"
+
+msgid "Information: Displays the current road's speed limit."
+msgstr "資訊：顯示目前道路的速限。"
+
 msgid "Initial Max Speed"
-msgstr ""
+msgstr "初始最高速度"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Install Update"
 msgstr "安裝更新"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
-msgid "Join our Community Forum at https://community.sunnypilot.ai and reach out to a moderator if you have issues"
-msgstr ""
+msgid "Intelligent Cruise Button Management (ICBM) (Alpha)"
+msgstr "智慧定速按鍵管理 (ICBM) (Alpha)"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Intelligent Cruise Button Management is currently unavailable on this platform."
+msgstr "此車型目前無法使用智慧定速按鍵管理。"
+
+msgid "Interactivity Timeout"
+msgstr "操作逾時"
+
+msgid "It may slow for red lights and stop signs, but it may not stop."
+msgstr "它可能會在紅燈與停止標誌前減速，但不一定會停下來。"
+
+msgid "It won't stop for them. Always be ready to brake."
+msgstr "它不會為紅燈或停止標誌停車。請隨時準備煞車。"
+
+msgid "Join our Community Forum at https://community.sunnypilot.ai and reach out to a moderator if you have issues"
+msgstr "若有問題，請加入社群論壇 https://community.sunnypilot.ai 並聯絡管理員"
+
 msgid "Joystick Debug Mode"
 msgstr "搖桿除錯模式"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "KM"
+msgstr "公里"
+
 msgid "Keep in mind that it is not capable of checking if a lane change is safe. This is your job."
-msgstr ""
+msgstr "請記住，它無法判斷變換車道是否安全，這是您的責任。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Keep in mind that openpilot will not recognize certain scenarios including construction zones, close cut-ins, or pedestrians."
-msgstr ""
+msgstr "請記住，openpilot 無法辨識某些情況，包括施工區域、近距離切入或行人。"
 
-#: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "LOADING"
 msgstr "載入中"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "LTE"
 msgstr "LTE"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Last checked {}"
+msgstr "上次檢查：{}"
+
+msgid "Lateral Acceleration Factor"
+msgstr "橫向加速度係數"
+
+msgid "Lateral Jerk Torque Controller"
+msgstr "橫向急動度扭矩控制器"
+
 msgid "Lateral Maneuver Mode"
-msgstr ""
+msgstr "橫向操作模式"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Lead Departure Alert (Beta)"
+msgstr "前車起步提醒 (Beta)"
+
+msgid "Learn more at docs.sunnypilot.ai and community.sunnypilot.ai."
+msgstr "詳情請見 docs.sunnypilot.ai 與 community.sunnypilot.ai。"
+
+msgid "Less Restrict Settings for Self-Tune (Beta)"
+msgstr "放寬自動調校的限制 (Beta)"
+
+msgid "Less strict settings when using Self-Tune. This allows torqued to be more forgiving when learning values."
+msgstr "使用自動調校時採用較寬鬆的設定，讓 torqued 在學習數值時容許度更高。"
+
 msgid "Let's review the functionality and limitations of openpilot before getting started."
-msgstr ""
+msgstr "開始之前，先來瞭解 openpilot 的功能與限制。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Let's review the functionality and limitations of sunnypilot before getting started."
+msgstr "開始之前，先來瞭解 sunnypilot 的功能與限制。"
+
 msgid "Let's review. openpilot can:"
-msgstr ""
+msgstr "複習一下，openpilot 可以："
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Let's review. sunnypilot can:"
+msgstr "複習一下，sunnypilot 可以："
+
+msgid "Light Standstill Hold (Alpha)"
+msgstr "停車輕保持 (Alpha)"
+
 msgid "Limited Features"
-msgstr ""
+msgstr "功能受限"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Live Learning Steer Delay"
+msgstr "即時學習轉向延遲"
+
+msgid "Live Steer Delay:"
+msgstr "即時轉向延遲："
+
+msgid "Loading..."
+msgstr "載入中..."
+
+msgid "Long Press Increment"
+msgstr "長按增減幅度"
+
 msgid "Longitudinal Maneuver Mode"
 msgstr "縱向操作模式"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-#: openpilot/selfdrive/ui/onroad/hud_renderer.py
+msgid "Looks ahead at planned steering to reduce sudden corrections, so the wheel moves more smoothly through turns. Works with Self-Tune and custom tuning. Thanks to @twilsonco for the implementation."
+msgstr "預先參考規劃中的轉向以減少突然的修正，讓方向盤在過彎時更平順。可搭配自動調校與自訂調校使用。感謝 @twilsonco 的實作。"
+
+msgid "MADS Screen Activation"
+msgstr "以車機螢幕切換 MADS"
+
+msgid "MADS Steering"
+msgstr "MADS 轉向"
+
+msgid "MADS keeps steering assistance independent of cruise control. Customize it anytime in Settings > Steering > Customize MADS."
+msgstr "MADS 讓轉向輔助獨立於定速巡航運作。您隨時可以在「設定 > 轉向 > 自訂 MADS」中調整。"
+
 msgid "MAX"
 msgstr "最大"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Maintain a maximum speed on supported cars."
+msgstr "在支援的車輛上維持最高速度。"
+
 msgid "Maintain a maximum speed."
-msgstr ""
+msgstr "維持最高速度。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Maintain a safe distance from a lead car on supported cars."
+msgstr "在支援的車輛上與前車保持安全距離。"
+
 msgid "Maintain a safe distance from a lead car."
-msgstr ""
+msgstr "與前車保持安全距離。"
 
-#: openpilot/selfdrive/ui/widgets/setup.py
+msgid "Manual Real-Time Tuning"
+msgstr "手動即時調校"
+
+msgid "Manually selected fingerprint"
+msgstr "手動選取的車型"
+
+msgid "Map First"
+msgstr "地圖優先"
+
+msgid "Map First: Use Speed Limit data from OpenStreetMaps if available, else use from Car"
+msgstr "地圖優先：優先使用 OpenStreetMap 的速限資料，沒有時改用車輛提供的資料"
+
+msgid "Map Only"
+msgstr "僅地圖"
+
+msgid "Map Only: Use Speed Limit data only from OpenStreetMaps"
+msgstr "僅地圖：只使用 OpenStreetMap 的速限資料"
+
+msgid "Mapd Version"
+msgstr "Mapd 版本"
+
+msgid "Max Time Offroad"
+msgstr "熄火後最長待機時間"
+
+msgid "Max speed when engaging openpilot. If you are already driving faster, your current speed is used. Resume restores the previous max speed. Changes apply the next time you engage."
+msgstr "啟動 openpilot 時的最高速度。若當時車速已經更快，則使用目前車速。按 Resume 會恢復先前的最高速度。變更會在下次啟動時生效。"
+
 msgid "Maximize your training data uploads to improve openpilot's driving models."
 msgstr "最大化上傳訓練資料，以改進 openpilot 的駕駛模型。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Miles"
+msgstr "英里"
+
+msgid "Minimum Speed to Pause Lateral Control"
+msgstr "暫停橫向控制的速度門檻"
+
+msgid "Model Status"
+msgstr "模型狀態"
+
+msgid "Models"
+msgstr "模型"
+
+msgid "Modular Assistive Driving System (MADS)"
+msgstr "模組化輔助駕駛系統 (MADS)"
+
+msgid "Modular Assistive Driving System (MADS) is enabled by default in sunnypilot."
+msgstr "sunnypilot 預設啟用模組化輔助駕駛系統 (MADS)。"
+
 msgid "N/A"
 msgstr "無"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "NO"
 msgstr "否"
 
-#: openpilot/selfdrive/ui/layouts/settings/settings.py
+msgid "Near"
+msgstr "接近"
+
 msgid "Network"
 msgstr "網路"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "No"
-msgstr ""
+msgid "Neural Network Lateral Control (NNLC)"
+msgstr "神經網路橫向控制 (NNLC)"
 
-#: openpilot/selfdrive/ui/widgets/ssh_key.py
+msgid "No"
+msgstr "否"
+
 msgid "No SSH keys found for user '{}'"
 msgstr "找不到使用者 '{}' 的 SSH 金鑰"
 
-#: openpilot/selfdrive/ui/widgets/offroad_alerts.py
+msgid "No models are available for this hardware yet. Connect to the internet and refresh the model list."
+msgstr "此硬體目前沒有可用的模型。請連上網路並重新整理模型清單。"
+
 msgid "No release notes available."
 msgstr "無可用發行說明。"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
+msgid "No vehicle selected"
+msgstr "未選取車輛"
+
+msgid "Non-Prebuilt Branches"
+msgstr "未預先編譯的分支"
+
+msgid "None"
+msgstr "無"
+
+msgid "None: No Offset"
+msgstr "無：不加偏移量"
+
+msgid "Not Paired"
+msgstr "未配對"
+
+msgid "Not Sponsor"
+msgstr "非贊助者"
+
+msgid "Not fingerprinted or manually selected"
+msgstr "尚未辨識，也未手動選取"
+
+msgid "Not going to lie, it's sad to see you disabled sunnylink"
+msgstr "說實話，看到您停用 sunnylink 有點難過"
+
+msgid "Note: For vehicles without LFA/LKAS button, disabling this will prevent lateral control engagement."
+msgstr "注意：沒有 LFA/LKAS 按鍵的車輛若停用此項，將無法啟動橫向控制。"
+
+msgid "Note: Once lateral control is engaged via UEM, it will remain engaged until it is manually disabled via the MADS button or car shut off."
+msgstr "注意：透過 UEM 啟動橫向控制後，會一直維持到以 MADS 按鍵手動關閉或車輛熄火為止。"
+
+msgid "Note: Setting this to Off will reset your MADS settings to default."
+msgstr "注意：設為關閉會將您的 MADS 設定重設為預設值。"
+
+msgid "Nudge"
+msgstr "輕推方向盤"
+
+msgid "Nudgeless"
+msgstr "免輕推"
+
 msgid "OFFLINE"
 msgstr "離線"
 
-#: openpilot/system/ui/widgets/confirm_dialog.py
-#: openpilot/system/ui/widgets/html_render.py
 msgid "OK"
 msgstr "確定"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "ONLINE"
 msgstr "線上"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Once initiated, openpilot will change lanes regardless if another vehicle is present."
-msgstr ""
+msgid "OSM"
+msgstr "OSM"
 
-#: openpilot/selfdrive/ui/widgets/setup.py
+msgid "Off"
+msgstr "關閉"
+
+msgid "Off: Disables the Speed Limit functions."
+msgstr "關閉：停用速限功能。"
+
+msgid "Offline Only"
+msgstr "僅離線"
+
+msgid "Offroad"
+msgstr "待機"
+
+msgid "Offroad: Device will be in Always Offroad mode after boot/wake-up."
+msgstr "待機：裝置開機／喚醒後進入強制待機模式。"
+
+msgid "On cars where sunnypilot controls speed, persistent distraction will begin decelerating the vehicle."
+msgstr "在由 sunnypilot 控制速度的車輛上，若持續分心，車輛會開始減速。"
+
+msgid "On some cars, turning on cruise control or pressing the lane-keep button starts steering only."
+msgstr "在部分車款上，開啟定速巡航或按下車道維持鍵只會啟動轉向。"
+
+msgid "Once initiated, openpilot will change lanes regardless if another vehicle is present."
+msgstr "一旦開始，不論旁邊是否有車，openpilot 都會變換車道。"
+
+msgid "Once initiated, sunnypilot will change lanes regardless if another vehicle is present."
+msgstr "一旦開始，不論旁邊是否有車，sunnypilot 都會變換車道。"
+
+msgid "Only available when vehicle is off, or always offroad mode is on"
+msgstr "僅在車輛熄火或強制待機模式開啟時可用"
+
+msgid "Onroad Brightness"
+msgstr "行車中螢幕亮度"
+
+msgid "Onroad Brightness Delay"
+msgstr "行車中亮度延遲"
+
+msgid "Onroad Uploads"
+msgstr "行車中上傳"
+
 msgid "Open"
 msgstr "開啟"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Open the sunnylink app and tap Connect phone"
+msgstr "開啟 sunnylink App 並點選「Connect phone」"
+
 msgid "PAIR"
 msgstr "配對"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "PANDA"
 msgstr "PANDA"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "PAST WEEK"
+msgstr "過去一週"
+
 msgid "PREVIEW"
 msgstr "預覽"
 
-#: openpilot/selfdrive/ui/widgets/prime.py
 msgid "PRIME FEATURES:"
 msgstr "PRIME 功能："
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Pair Device"
 msgstr "配對裝置"
 
-#: openpilot/selfdrive/ui/widgets/setup.py
+msgid "Pair GitHub Account"
+msgstr "配對 GitHub 帳號"
+
 msgid "Pair device"
 msgstr "配對裝置"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Pair your GitHub account"
-msgstr ""
+msgstr "配對您的 GitHub 帳號"
 
-#: openpilot/selfdrive/ui/widgets/pairing_dialog.py
+msgid "Pair your GitHub account to grant your device sponsor benefits, including API access on sunnylink."
+msgstr "配對您的 GitHub 帳號，讓裝置享有贊助者權益，包含 sunnylink 的 API 存取權。"
+
 msgid "Pair your device to your comma account"
 msgstr "將裝置配對至您的 comma 帳號"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
-#: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
 msgstr "將裝置與 comma connect（connect.comma.ai）配對，領取您的 comma prime 優惠。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Paired"
+msgstr "已配對"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Pause Lateral Control with Blinker"
+msgstr "打方向燈時暫停橫向控制"
+
+msgid "Pause lateral control with blinker when traveling below the desired speed selected."
+msgstr "車速低於所選速度時，打方向燈會暫停橫向控制。"
+
+msgid "Pause: ALC will pause when the brake pedal is pressed."
+msgstr "暫停：踩下煞車踏板時，ALC 會暫停。"
+
 msgid "Pay Attention"
-msgstr ""
+msgstr "請保持專注"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Percent: Adds a percent offset [Speed Limit + (Offset % Speed Limit)]"
+msgstr "百分比：加上百分比偏移量［速限 +（速限 × 偏移量 %）］"
+
 msgid "Perform Lane Change"
-msgstr ""
+msgstr "變換車道"
 
-#: openpilot/selfdrive/ui/widgets/setup.py
+msgid "Perform a search"
+msgstr "搜尋"
+
+msgid "Phone connected."
+msgstr "手機已連線。"
+
+msgid "Phone not connected."
+msgstr "手機未連線。"
+
+msgid "Phone not connected: 8 phones are already connected. Remove one first."
+msgstr "手機未連線：已連接 8 支手機，請先移除其中一支。"
+
+msgid "Phone not connected: Allow was not tapped in time."
+msgstr "手機未連線：未在時限內點選「允許」。"
+
+msgid "Phone not connected: the phone disconnected."
+msgstr "手機未連線：手機已中斷連線。"
+
+msgid "Phone not connected: too many wrong codes. Try again."
+msgstr "手機未連線：驗證碼錯誤次數過多，請再試一次。"
+
+msgid "Plan a driving path and assist steering via MADS."
+msgstr "規劃行駛路徑，並透過 MADS 輔助轉向。"
+
 msgid "Please connect to Wi-Fi to complete initial pairing"
 msgstr "請連線至 Wi‑Fi 以完成初始化配對"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Please enable \"Always Offroad\" mode or turn off the vehicle to adjust these toggles."
+msgstr "請啟用「強制待機」模式或將車輛熄火，才能調整這些開關。"
+
+msgid "Please reboot and try again."
+msgstr "請重新啟動後再試一次。"
+
+msgid "Post-Blinker Delay"
+msgstr "方向燈結束後的延遲"
+
 msgid "Power Off"
 msgstr "關機"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Press + or - on your cruise control inputs to adjust the max speed shown in the upper left corner."
-msgstr ""
+msgid "Prebuilt Branches"
+msgstr "預先編譯的分支"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "Predictive"
+msgstr "預測"
+
+msgid "Press + or - on your cruise control inputs to adjust the max speed shown in the upper left corner."
+msgstr "按下定速巡航的 + 或 - 鍵，調整左上角顯示的最高速度。"
+
+msgid "Press the brake pedal or your car's cancel button to disengage speed control."
+msgstr "踩下煞車踏板或按下車上的取消鍵，即可解除速度控制。"
+
+msgid "Press “SET” to start steering and speed control together."
+msgstr "按下「SET」即可同時啟動轉向與速度控制。"
+
 msgid "Prevent large data uploads when on a metered Wi-Fi connection"
 msgstr "在計量制 Wi‑Fi 連線時避免大量上傳"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered cellular connection"
 msgstr "在計量制行動網路時避免大量上傳"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
 msgstr "預覽車內鏡頭以確保駕駛監控視野良好。（車輛須熄火）"
 
-#: openpilot/selfdrive/ui/widgets/pairing_dialog.py
+msgid "Purple: Speed Only"
+msgstr "紫色：僅速度"
+
 msgid "QR Code Error"
 msgstr "QR 碼錯誤"
 
-#: openpilot/selfdrive/ui/widgets/ssh_key.py
+msgid "Quickboot Mode"
+msgstr "快速開機模式"
+
+msgid "Quickboot mode requires updates to be disabled.<br>Enable 'Disable Updates' in the Software panel first."
+msgstr "快速開機模式須先停用更新。<br>請先在「軟體」頁面開啟「停用更新」。"
+
+msgid "Quiet Mode"
+msgstr "靜音模式"
+
+msgid "REFRESH"
+msgstr "重新整理"
+
+msgid "REGIST..."
+msgstr "註冊中"
+
 msgid "REMOVE"
 msgstr "移除"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "RESET"
 msgstr "重設"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "REVIEW"
 msgstr "檢視"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
-msgstr ""
+msgstr "重新進入「sunnylink」頁面以確認贊助狀態"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "React to unsafe situations like close vehicle cut-ins or road hazards."
-msgstr ""
+msgstr "應對車輛近距離切入或路面障礙等危險狀況。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Read more at docs.comma.ai/limitations."
+msgstr "詳情請見 docs.comma.ai/limitations。"
+
+msgid "Read more at docs.sunnypilot.ai and docs.comma.ai/limitations."
+msgstr "詳情請見 docs.sunnypilot.ai 與 docs.comma.ai/limitations。"
+
+msgid "Real-Time & Offline"
+msgstr "即時與離線"
+
+msgid "Real-time Acceleration Bar"
+msgstr "即時加速度條"
+
 msgid "Reboot"
 msgstr "重新啟動"
 
-#: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "Reboot Device"
 msgstr "重新啟動裝置"
 
-#: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "Reboot and Update"
 msgstr "重新啟動並更新"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Receive alerts to steer back into the lane when your vehicle drifts over a detected lane line without a turn signal activated while driving over 31 mph (50 km/h)."
+msgstr "車速超過 50 km/h (31 mph) 時，若未打方向燈而車輛偏移越過偵測到的車道線，會發出警示提醒您轉回車道。"
+
 msgid "Record and Upload Driver Camera"
 msgstr "錄製並上傳車內鏡頭"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Record and Upload Microphone Audio"
 msgstr "錄製並上傳麥克風音訊"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Record and store microphone audio while driving. The audio will be included in the dashcam video in comma connect."
 msgstr "行車時錄製並儲存麥克風音訊。音訊將包含在 comma connect 的行車紀錄影片中。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Refresh Model List"
+msgstr "重新整理模型清單"
+
 msgid "Regulatory"
 msgstr "法規"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Relaxed"
 msgstr "從容"
 
-#: openpilot/selfdrive/ui/widgets/prime.py
+msgid "Remain Active"
+msgstr "維持作用"
+
+msgid "Remain Active: ALC will remain active when the brake pedal is pressed."
+msgstr "維持作用：踩下煞車踏板時，ALC 仍維持作用。"
+
 msgid "Remote access"
 msgstr "遠端存取"
 
-#: openpilot/selfdrive/ui/widgets/prime.py
 msgid "Remote snapshots"
 msgstr "遠端擷圖"
 
-#: openpilot/selfdrive/ui/widgets/ssh_key.py
+msgid "Remove"
+msgstr "移除"
+
+msgid "Remove \"{}\"?"
+msgstr "要移除「{}」嗎？"
+
 msgid "Request timed out"
 msgstr "要求逾時"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Reset"
 msgstr "重設"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Reset Calibration"
 msgstr "重設校正"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Restart"
-msgstr ""
+msgid "Reset Settings"
+msgstr "重設設定"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Restart"
+msgstr "重新啟動"
+
+msgid "Restore"
+msgstr "還原"
+
+msgid "Restore Failed"
+msgstr "還原失敗"
+
+msgid "Restore Settings"
+msgstr "還原設定"
+
+msgid "Restoring {}%"
+msgstr "還原中 {}%"
+
 msgid "Review Training Guide"
 msgstr "檢視訓練指南"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Review the rules, features, and limitations of sunnypilot"
-msgstr ""
+msgstr "檢視 sunnypilot 的規則、功能與限制"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Right"
+msgstr "右側"
+
+msgid "Right & Bottom"
+msgstr "右側與下方"
+
 msgid "SELECT"
 msgstr "選取"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "SPONSOR"
+msgstr "贊助"
+
 msgid "SSH Keys"
 msgstr "SSH 金鑰"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
+msgid "SUNNYLINK"
+msgstr "SUNNYLINK"
+
+msgid "Scan"
+msgstr "掃描"
+
+msgid "Scan the QR code on the right"
+msgstr "掃描右側的 QR 碼"
+
+msgid "Scan the QR code on the right, or type {}"
+msgstr "掃描右側的 QR 碼，或輸入 {}"
+
 msgid "Scan the QR code to login to your GitHub account"
-msgstr ""
+msgstr "掃描 QR 碼以登入您的 GitHub 帳號"
 
-#: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Scan the QR code to visit sunnyhaibin's GitHub Sponsors page"
-msgstr ""
+msgstr "掃描 QR 碼前往 sunnyhaibin 的 GitHub Sponsors 頁面"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "Scanning Wi-Fi networks..."
 msgstr "正在掃描 Wi‑Fi 網路…"
 
-#: openpilot/system/ui/sunnypilot/widgets/tree_dialog.py
+msgid "Scanning..."
+msgstr "掃描中..."
+
+msgid "Screen Off"
+msgstr "關閉螢幕"
+
+msgid "Screen Saver"
+msgstr "螢幕保護程式"
+
+msgid "Screen Saver Duration"
+msgstr "螢幕保護程式持續時間"
+
+msgid "Screen borders show active controls: green for both, cyan for steering only, and purple for speed only."
+msgstr "螢幕邊框顯示目前作用中的控制：綠色為兩者皆有，青色為僅轉向，紫色為僅速度。"
+
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Search your vehicle"
+msgstr "搜尋您的車輛"
+
 msgid "See other cars during a lane change."
-msgstr ""
+msgstr "在變換車道時看見其他車輛。"
 
-#: openpilot/system/ui/widgets/option_dialog.py
 msgid "Select"
 msgstr "選取"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Select Country"
+msgstr "選取國家"
+
+msgid "Select State"
+msgstr "選取州"
+
+msgid "Select Torque Control Tune Version"
+msgstr "選取扭矩控制調校版本"
+
+msgid "Select a Model"
+msgstr "選取模型"
+
 msgid "Select a branch"
 msgstr "選取分支"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Select a language"
 msgstr "選取語言"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "Select a non-Default model to use Blendful."
+msgstr "請選取非預設的模型以使用 Blendful。"
+
+msgid "Select a vehicle"
+msgstr "選取車輛"
+
+msgid "Select the version of Torque Control Tune to use."
+msgstr "選取要使用的扭矩控制調校版本。"
+
+msgid "Select vehicle to force fingerprint manually."
+msgstr "選取車輛以手動強制指定車型。"
+
+msgid "Selecting a higher finger count may reduce accidental activations."
+msgstr "選擇較多的手指數可減少誤觸。"
+
+msgid "Self-Tune"
+msgstr "自動調校"
+
 msgid "Serial"
 msgstr "序號"
 
-#: openpilot/selfdrive/ui/widgets/offroad_alerts.py
+msgid "Set a timer to delay the auto lane change operation when the blinker is used. No nudge on the steering wheel is required to auto lane change if a timer is set. Default is Nudge.<br>Please use caution when using this feature. Only use the blinker when traffic and road conditions permit."
+msgstr "設定打方向燈後延遲多久才自動變換車道。設定計時後，不需輕推方向盤即可自動變換車道。預設為「輕推方向盤」。<br>使用此功能時請特別小心，僅在交通與路況許可時才打方向燈。"
+
+msgid "Set the maximum speed for lane turn desires. Default is 19 mph."
+msgstr "設定車道轉彎意圖的最高速度。預設為 19 mph。"
+
+msgid "Settings backup completed."
+msgstr "設定備份完成。"
+
+msgid "Settings restored. Confirm to restart the interface."
+msgstr "設定已還原。請按確認以重新啟動介面。"
+
+msgid "Short Press Increment"
+msgstr "短按增減幅度"
+
+msgid "Show Advanced Controls"
+msgstr "顯示進階控制項"
+
+msgid "Show Blind Spot Warnings"
+msgstr "顯示盲點警示"
+
+msgid "Show a screen saver when the device is offroad and idle, instead of turning the screen off."
+msgstr "裝置待機且閒置時顯示螢幕保護程式，而不是關閉螢幕。"
+
+msgid "Show a timer on the HUD when the car is at a standstill."
+msgstr "車輛靜止時，在 HUD 上顯示計時器。"
+
+msgid "Show an indicator on the left side of the screen to display real-time vehicle acceleration and deceleration. This displays what the car is currently doing, not what the planner is requesting."
+msgstr "在螢幕左側顯示指示條，呈現車輛的即時加速與減速。顯示的是車輛目前的實際狀態，而不是規劃器的要求。"
+
+msgid "Small Model"
+msgstr "小模型"
+
+msgid "Smart Cruise Control - Map"
+msgstr "智慧巡航控制－地圖"
+
+msgid "Smart Cruise Control - Vision"
+msgstr "智慧巡航控制－視覺"
+
 msgid "Snooze Update"
 msgstr "延後更新"
 
-#: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Software"
 msgstr "軟體"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Software Delay:"
+msgstr "軟體延遲："
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Speed Control"
+msgstr "速度控制"
+
+msgid "Speed Limit"
+msgstr "速限"
+
+msgid "Speed Limit Offset"
+msgstr "速限偏移量"
+
+msgid "Speed Limit Source"
+msgstr "速限來源"
+
+msgid "Speedometer: Always Display True Speed"
+msgstr "時速表：一律顯示實際車速"
+
+msgid "Speedometer: Hide from Onroad Screen"
+msgstr "時速表：在行車畫面隱藏"
+
+msgid "Sponsor Status"
+msgstr "贊助狀態"
+
+msgid "Sponsorship isn't required for basic backup/restore"
+msgstr "基本的備份／還原不需要贊助"
+
 msgid "Standard"
 msgstr "標準"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "Stay engaged while the driver is distracted."
-msgstr ""
+msgid "Standard is recommended. Aggressive follows closer, with firmer gas and braking. Relaxed follows at the same distance as Standard, with gentler acceleration. On supported cars, you can cycle through these personalities with your steering wheel distance button."
+msgstr "建議使用「標準」。「積極」跟車較近，油門與煞車也較有力。「從容」的跟車距離與「標準」相同，但加速較溫和。在支援的車輛上，可用方向盤上的車距鍵切換這些風格。"
 
-#: openpilot/selfdrive/ui/onroad/alert_renderer.py
+msgid "Start Download"
+msgstr "開始下載"
+
+msgid "Start the vehicle to check vehicle compatibility."
+msgstr "請發動車輛以檢查車輛相容性。"
+
+msgid "Starting Bluetooth"
+msgstr "正在啟動藍牙"
+
+msgid "State"
+msgstr "州"
+
+msgid "Stay engaged while the driver is distracted."
+msgstr "在駕駛人分心時維持啟動。"
+
+msgid "Steering"
+msgstr "轉向"
+
+msgid "Steering Arc"
+msgstr "轉向弧線"
+
+msgid "Steering Mode on Brake Pedal"
+msgstr "踩煞車時的轉向模式"
+
+msgid "Steering may stay on, depending on your car and MADS settings."
+msgstr "轉向控制可能維持作用，視您的車輛與 MADS 設定而定。"
+
+msgid "Stop and Go (Beta)"
+msgstr "跟車停走 (Beta)"
+
+msgid "Stop and Go Hack (Alpha)"
+msgstr "跟車停走 Hack (Alpha)"
+
+msgid "Stop and Go for Manual Parking Brake (Beta)"
+msgstr "手煞車車型的跟車停走 (Beta)"
+
+msgid "Stop reliably for red lights and stop signs."
+msgstr "在紅燈與停止標誌前可靠地停車。"
+
 msgid "System Unresponsive"
 msgstr "系統無回應"
 
-#: openpilot/selfdrive/ui/onroad/alert_renderer.py
+msgid "System reboot required for changes to take effect. Reboot now?"
+msgstr "須重新啟動系統，變更才會生效。要立即重新啟動嗎？"
+
 msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "請立刻接手控制"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "TEMP"
 msgstr "溫度"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "THANKS ♥"
+msgstr "感謝 ♥"
+
+msgid "TSS2 Smooth Longitudinal (Alpha)"
+msgstr "TSS2 平順縱向控制 (Alpha)"
+
 msgid "Tap the alert to continue"
-msgstr ""
+msgstr "點選警示以繼續"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Tap the brake pedal to continue"
-msgstr ""
+msgstr "點選煞車踏板以繼續"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Tap the driver to continue"
-msgstr ""
+msgstr "點選駕駛人以繼續"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Tap the driving path to continue"
-msgstr ""
+msgstr "點選行駛路徑以繼續"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Tap the lead car indicator"
-msgstr ""
+msgstr "點選前車標記"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Tap the max speed to continue"
-msgstr ""
+msgstr "點選最高速度以繼續"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap the status preview to continue"
+msgstr "點選狀態預覽以繼續"
+
 msgid "Tap the steering wheel to continue"
-msgstr ""
+msgstr "點選方向盤以繼續"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Tap “SET” in the image to continue"
-msgstr ""
+msgstr "點選圖中的「SET」以繼續"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Target Branch"
 msgstr "目標分支"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "Tethering Password"
 msgstr "網路共享密碼"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "The Driving Path"
-msgstr ""
+msgstr "行駛路徑"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "The Lead Car Indicator"
-msgstr ""
+msgstr "前車標記"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "The connect window timed out. Try again."
+msgstr "連線等待逾時，請再試一次。"
+
+msgid "The device key is unavailable. Reboot and try again."
+msgstr "無法取得裝置金鑰。請重新啟動後再試一次。"
+
 msgid "The lead car indicator is displayed as a triangle under the lead car."
-msgstr ""
+msgstr "前車標記是顯示在前車下方的三角形。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "The reset cannot be undone. You have been warned."
+msgstr "重設後無法復原，請務必留意。"
+
 msgid "The sequence of turn signal and wheel nudge will prompt openpilot to change lanes."
-msgstr ""
+msgstr "先打方向燈、再輕推方向盤，openpilot 就會變換車道。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "The sequence of turn signal and wheel nudge will prompt sunnypilot to change lanes."
+msgstr "先打方向燈、再輕推方向盤，sunnypilot 就會變換車道。"
+
 msgid "These are usually located on the steering wheel or on a control lever near the steering column."
-msgstr ""
+msgstr "這些按鍵通常位於方向盤上，或轉向柱旁的控制撥桿上。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "This allows the use of full MADS functionality when enabled."
+msgstr "啟用後即可使用完整的 MADS 功能。"
+
+msgid "This depends on your car and MADS settings."
+msgstr "這取決於您的車輛與 MADS 設定。"
+
+msgid "This feature can only be used with sunnypilot longitudinal control enabled."
+msgstr "此功能須啟用 sunnypilot 縱向控制才能使用。"
+
+msgid "This feature defaults to OFF, and does not allow selection due to vehicle limitations."
+msgstr "受車輛限制，此功能預設為關閉且無法變更。"
+
+msgid "This feature defaults to ON, and does not allow selection due to vehicle limitations."
+msgstr "受車輛限制，此功能預設為開啟且無法變更。"
+
+msgid "This feature is currently not available on this platform."
+msgstr "此車型目前無法使用此功能。"
+
+msgid "This feature is not supported on this platform due to vehicle limitations."
+msgstr "受車輛限制，此車型不支援此功能。"
+
+msgid "This feature is unavailable because sunnypilot Longitudinal Control (Alpha) is not enabled."
+msgstr "未啟用 sunnypilot 縱向控制 (Alpha)，因此無法使用此功能。"
+
+msgid "This feature is unavailable while the car is onroad."
+msgstr "行車中無法使用此功能。"
+
+msgid "This feature requires sunnypilot longitudinal control to be available."
+msgstr "此功能須有 sunnypilot 縱向控制才能使用。"
+
+msgid "This guide can be replayed at any time from Device settings."
+msgstr "您隨時可以在「裝置」設定中重新觀看這份指南。"
+
 msgid "This guide can be replayed at any time from the device settings."
-msgstr ""
+msgstr "您隨時可以在裝置設定中重新觀看這份指南。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "This is only a maximum, not a set speed. openpilot may drive slower for curves, the road scene, red lights, and stop signs."
-msgstr ""
+msgstr "這只是速度上限，不是設定速度。遇到彎道、路況、紅燈與停止標誌時，openpilot 可能會開得比較慢。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "This is the master switch, it will allow you to cutoff any sunnylink requests should you want to do that."
+msgstr "這是總開關，關閉後可切斷所有 sunnylink 的連線請求。"
+
+msgid "This may be due to weak internet connection or sunnylink registration issue. "
+msgstr "可能是網路連線不穩或 sunnylink 註冊有問題。"
+
 msgid "This means openpilot is designed to work with you, not without you."
-msgstr ""
+msgstr "也就是說，openpilot 是設計來協助您，而不是取代您。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "This means sunnypilot is designed to work with you, not without you."
+msgstr "也就是說，sunnypilot 是設計來協助您，而不是取代您。"
+
+msgid "This platform only supports Disengage mode due to vehicle limitations."
+msgstr "受車輛限制，此車型僅支援「解除」模式。"
+
+msgid "This platform supports all MADS settings."
+msgstr "此車型支援所有 MADS 設定。"
+
+msgid "This platform supports limited MADS settings."
+msgstr "此車型僅支援部分 MADS 設定。"
+
+msgid "This setting will take effect immediately."
+msgstr "此設定會立即生效。"
+
+msgid "This setting will take effect once the device enters offroad state."
+msgstr "此設定會在裝置進入待機狀態後生效。"
+
+msgid "This vehicle already reports blind spot status. Not needed."
+msgstr "此車輛已會回報盲點狀態，不需要此功能。"
+
+msgid ""
+"This will delete ALL downloaded maps\n"
+"\n"
+"Are you sure you want to delete all maps?"
+msgstr ""
+"這會刪除所有已下載的地圖\n"
+"\n"
+"確定要刪除所有地圖嗎？"
+
+msgid "This will delete ALL downloaded models from the cache except the currently active model. Are you sure?"
+msgstr "這會刪除快取中所有已下載的模型（目前使用中的模型除外）。確定嗎？"
+
+msgid "This will start the download process and it might take a while to complete."
+msgstr "即將開始下載，可能需要一段時間才能完成。"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "Time left {}:{:02d}"
+msgstr "剩餘時間 {}:{:02d}"
+
 msgid "To read more about openpilot, visit github.com/commaai/openpilot and join the community at discord.comma.ai."
-msgstr ""
+msgstr "想進一步瞭解 openpilot，請前往 github.com/commaai/openpilot，並加入 discord.comma.ai 社群。"
 
-#: openpilot/selfdrive/ui/layouts/settings/settings.py
+msgid "Toggle to enable a delay timer for seamless lane changes when blind spot monitoring (BSM) detects a obstructing vehicle, ensuring safe maneuvering."
+msgstr "開啟後，盲點偵測 (BSM) 偵測到有車阻擋時，會延後變換車道，確保安全。"
+
+msgid "Toggle visibility of advanced sunnypilot controls.<br>This only changes the visibility of the toggles; it does not change the actual enabled/disabled state."
+msgstr "切換是否顯示 sunnypilot 的進階控制項。<br>這只會改變開關是否顯示，不會改變實際的啟用／停用狀態。"
+
+msgid "Toggle with Main Cruise"
+msgstr "隨定速主開關切換"
+
 msgid "Toggles"
-msgstr "切換"
+msgstr "功能開關"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "Torque Control Tune Version"
+msgstr "扭矩控制調校版本"
+
+msgid "Total Delay:"
+msgstr "總延遲："
+
+msgid "Training Guide"
+msgstr "訓練指南"
+
+msgid "Trips"
+msgstr "行程"
+
 msgid "UI Debug Mode"
 msgstr "介面除錯模式"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "UNINSTALL"
 msgstr "解除安裝"
 
-#: openpilot/selfdrive/ui/layouts/home.py
 msgid "UPDATE"
 msgstr "更新"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Unable to restore the settings, try again later."
+msgstr "無法還原設定，請稍後再試。"
+
+msgid "Unified Engagement Mode (UEM)"
+msgstr "統一啟動模式 (UEM)"
+
 msgid "Uninstall"
 msgstr "解除安裝"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "Unknown"
 msgstr "未知"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Unrecognized Vehicle"
+msgstr "無法辨識的車輛"
+
 msgid "Updates are only downloaded while the car is off."
 msgstr "僅在車輛熄火時下載更新。"
 
-#: openpilot/selfdrive/ui/widgets/prime.py
 msgid "Upgrade Now"
 msgstr "立即升級"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
 msgstr "上傳車內鏡頭資料，協助改善駕駛監控演算法。"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Use Lane Turn Desires"
+msgstr "使用車道轉彎意圖"
+
 msgid "Use Metric System"
 msgstr "使用公制"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
+msgid "Use a multi-finger press on the infotainment screen to toggle MADS."
+msgstr "在車機螢幕上以多指按壓來切換 MADS。"
+
+msgid "Use map data to estimate the appropriate speed to drive through turns ahead."
+msgstr "利用地圖資料，估算通過前方彎道的合適速度。"
+
+msgid "Use the sunnypilot system for adaptive cruise control and lane keep driver assistance. Your attention is required at all times to use this feature."
+msgstr "使用 sunnypilot 系統提供主動式定速巡航與車道維持的駕駛輔助。使用此功能時，您必須隨時保持專注。"
+
+msgid "Use vision path predictions to estimate the appropriate speed to drive through turns ahead."
+msgstr "利用視覺路徑預測，估算通過前方彎道的合適速度。"
+
 msgid "VEHICLE"
 msgstr "車輛"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "VIEW"
 msgstr "檢視"
 
-#: openpilot/selfdrive/ui/onroad/alert_renderer.py
+msgid "Vehicle"
+msgstr "車輛"
+
+msgid "View the error log for sunnypilot crashes."
+msgstr "檢視 sunnypilot 當機的錯誤記錄。"
+
+msgid "Virtually shift camera's perspective to move model's center to Left(+ values) or Right (- values)"
+msgstr "虛擬平移鏡頭視角，讓模型的中心偏左（正值）或偏右（負值）"
+
+msgid "Visuals"
+msgstr "視覺"
+
 msgid "Waiting to start"
 msgstr "等待開始"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Wake Up Behavior"
+msgstr "喚醒後的狀態"
+
+msgid "Warning"
+msgstr "警示"
+
+msgid "Warning: Provides a warning when exceeding the current road's speed limit."
+msgstr "警示：超過目前道路速限時發出警示。"
+
+msgid "Warning: This grants SSH access to all public keys in your GitHub settings. Never enter a GitHub username other than your own. A comma employee will NEVER ask you to add their GitHub username."
+msgstr "警告：這會讓您 GitHub 設定中的所有公開金鑰都取得 SSH 存取權。請勿輸入自己以外的 GitHub 使用者名稱。comma 員工「絕對不會」要求您加入他們的 GitHub 使用者名稱。"
+
+msgid "Welcome back!! We're excited to see you've enabled sunnylink again!"
+msgstr "歡迎回來！很高興看到您再次啟用 sunnylink！"
+
 msgid "Welcome to openpilot"
 msgstr "歡迎使用 openpilot"
 
-#: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Welcome to sunnypilot"
-msgstr ""
+msgstr "歡迎使用 sunnypilot"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "What is openpilot?"
-msgstr ""
+msgstr "什麼是 openpilot？"
 
-#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "What is sunnypilot?"
+msgstr "什麼是 sunnypilot？"
+
+msgid "When enabled, automatic software updates will be off.<br><b>This requires a reboot to take effect.</b>"
+msgstr "啟用後將關閉軟體自動更新。<br><b>須重新啟動才會生效。</b>"
+
 msgid "When enabled, pressing the accelerator pedal will disengage sunnypilot."
-msgstr ""
+msgstr "啟用後，踩下加速踏板會解除 sunnypilot。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "When enabled, sunnypilot will attempt to manage the built-in cruise control buttons by emulating button presses for limited longitudinal control."
+msgstr "啟用後，sunnypilot 會模擬按下車輛內建的定速按鍵，以提供有限的縱向控制。"
+
+msgid "When enabled, the speedometer on the onroad screen is not displayed."
+msgstr "啟用後，行車畫面不顯示時速表。"
+
+msgid "When enabled, visual turn indicators are drawn on the HUD."
+msgstr "啟用後，在 HUD 上顯示方向燈指示。"
+
 msgid "When it's safe, gently nudge the steering wheel towards your desired lane."
-msgstr ""
+msgstr "確認安全後，朝想去的車道輕推方向盤。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "When toggled on, this creates a prebuilt file to allow accelerated boot times. When toggled off, it removes the prebuilt file so compilation of locally edited cpp files can be made."
+msgstr "開啟時會建立 prebuilt 檔案以加快開機速度。關閉時會移除 prebuilt 檔案，以便編譯在本機修改過的 cpp 檔。"
+
 msgid "When you are ready to engage openpilot at a comfortable speed, engage the cruise control system and press “SET” to begin."
-msgstr ""
+msgstr "當您準備好在適當的速度啟動 openpilot 時，請開啟定速巡航並按下「SET」開始。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "When you encounter a potentially unsafe situation or need to exit a highway, disengage openpilot by pressing the brake pedal."
-msgstr ""
+msgid "When you brake, steering may stay on, turn off, or pause until you release the brake."
+msgstr "踩煞車時，轉向控制可能維持作用、關閉，或暫停到您放開煞車為止。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-msgid "While openpilot is engaged, you may keep your hands on the wheel to override steering controls."
-msgstr ""
+msgid "While openpilot is engaged, disengage at any time by pressing the brake pedal or your car's cancel button."
+msgstr "openpilot 啟動時，您隨時可以踩下煞車踏板或按下車上的取消鍵來解除。"
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
+msgid "While openpilot is engaged, you can override the accelerator and steering at any time."
+msgstr "openpilot 啟動時，您隨時可以自行操作油門與方向盤來介入。"
+
 msgid "Wi-Fi"
 msgstr "Wi‑Fi"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "Wi-Fi Network Metered"
 msgstr "Wi‑Fi 計量網路"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "With openpilot engaged, turn on your signal and check your surroundings."
-msgstr ""
+msgstr "openpilot 啟動時，打方向燈並確認周遭狀況。"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "With sunnypilot steering active (including MADS), turn on your signal and check your surroundings."
+msgstr "sunnypilot 轉向控制作用中（包含 MADS）時，打方向燈並確認周遭狀況。"
+
+msgid "Would you like to delete this log?"
+msgstr "要刪除這份記錄嗎？"
+
 msgid "Wrong password"
 msgstr "密碼錯誤"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Yes"
-msgstr ""
+msgstr "是"
 
-#: openpilot/selfdrive/ui/layouts/onboarding.py
+msgid "Yes, delete all maps"
+msgstr "是，刪除所有地圖"
+
+msgid "You can override the accelerator, brake, and steering at any time."
+msgstr "您隨時可以自行操作油門、煞車與方向盤來介入。"
+
 msgid "You must accept the Terms of Service in order to use sunnypilot."
-msgstr ""
+msgstr "您必須接受服務條款才能使用 sunnypilot。"
 
-#: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "You must accept the Terms of Service to use sunnypilot. Read the latest terms at https://sunnypilot.ai/terms before continuing."
-msgstr ""
+msgstr "您必須接受服務條款才能使用 sunnypilot。繼續之前，請先到 https://sunnypilot.ai/terms 閱讀最新條款。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "You must pay attention at all times."
-msgstr ""
+msgstr "您必須隨時保持專注。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "You must stay alert and be ready to retake control of the vehicle at all times."
-msgstr ""
+msgstr "您必須隨時保持警覺，並準備好重新接手控制車輛。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Your attention is required at all times to drive with openpilot."
-msgstr ""
+msgstr "使用 openpilot 行駛時，您必須隨時保持專注。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Your attention is required at all times to drive with sunnypilot."
+msgstr "使用 sunnypilot 行駛時，您必須隨時保持專注。"
+
 msgid "Your preference can be changed at any time in Settings. Would you like to share your data?"
-msgstr ""
+msgstr "您隨時可以在「設定」中變更這項偏好。要分享您的資料嗎？"
 
-#: openpilot/selfdrive/ui/onroad/cabin_camera_dialog.py
+msgid "Your vehicle will use the Default longitudinal tuning."
+msgstr "您的車輛將使用預設縱向調校。"
+
+msgid "Your vehicle will use the Dynamic longitudinal tuning."
+msgstr "您的車輛將使用動態縱向調校。"
+
+msgid "Your vehicle will use the Predictive longitudinal tuning."
+msgstr "您的車輛將使用預測縱向調校。"
+
+msgid "big"
+msgstr "大"
+
 msgid "camera starting"
 msgstr "相機啟動中"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "canceling..."
+msgstr "取消中..."
+
 msgid "checking..."
 msgstr "檢查中..."
 
-#: openpilot/selfdrive/ui/widgets/prime.py
 msgid "comma prime"
 msgstr "comma prime"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "copyparty Service"
+msgstr "copyparty 服務"
+
+msgid "copyparty is a very capable file server, you can use it to download your routes, view your logs and even make some edits on some files from your browser. Requires you to connect to your comma locally via its IP address."
+msgstr "copyparty 是功能強大的檔案伺服器，可用瀏覽器下載行駛路線、檢視記錄，甚至編輯部分檔案。須在區域網路內透過 comma 裝置的 IP 位址連線。"
+
 msgid "default"
 msgstr "預設"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "down"
 msgstr "下"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "download failed"
+msgstr "下載失敗"
+
 msgid "downloading..."
 msgstr "下載中..."
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "failed to check for update"
 msgstr "檢查更新失敗"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "finalizing update..."
 msgstr "正在完成更新..."
 
-#: openpilot/system/ui/widgets/network.py
 msgid "for \"{}\""
 msgstr "適用於「{}」"
 
-#: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
-#: openpilot/selfdrive/ui/onroad/hud_renderer.py
+msgid "h"
+msgstr " 小時"
+
 msgid "km/h"
 msgstr "km/h"
 
-#: openpilot/system/ui/widgets/network.py
 msgid "leave blank for automatic configuration"
 msgstr "留空以自動設定"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "left"
 msgstr "左"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "m"
+msgstr " 分鐘"
+
 msgid "metered"
 msgstr "計量"
 
-#: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
-#: openpilot/selfdrive/ui/layouts/training_guide.py
-#: openpilot/selfdrive/ui/onroad/hud_renderer.py
 msgid "mph"
 msgstr "mph"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "never"
 msgstr "從不"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "now"
 msgstr "現在"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "openpilot can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."
-msgstr ""
+msgstr "openpilot 可同時偵測 2 輛車。偵測到有車切入時，會出現第二個三角形。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "openpilot cannot:"
-msgstr ""
+msgstr "openpilot 無法："
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "openpilot is an advanced driver assistance system."
-msgstr ""
+msgstr "openpilot 是一套先進駕駛輔助系統。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "openpilot is controlled using your car's cruise control inputs."
-msgstr ""
+msgstr "openpilot 透過車上的定速巡航按鍵來操作。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "openpilot monitors your awareness through the device's driver-facing camera."
-msgstr ""
+msgstr "openpilot 透過裝置的車內鏡頭監控您的專注程度。"
 
-#: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "openpilot uses the road-facing camera to plan the best path to drive."
-msgstr ""
+msgstr "openpilot 利用前方道路鏡頭規劃最佳行駛路徑。"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "queued"
+msgstr "排隊中"
+
+msgid "resuming..."
+msgstr "繼續中..."
+
 msgid "right"
 msgstr "右"
 
-#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "s"
+msgstr "秒"
+
+msgid "small"
+msgstr "小"
+
+msgid "sunnylink"
+msgstr "sunnylink"
+
+msgid "sunnylink Dongle ID not found. "
+msgstr "找不到 sunnylink 裝置 ID。"
+
+msgid "sunnylink enables secured remote access to your comma device from anywhere, including settings management, remote monitoring, real-time dashboard, etc."
+msgstr "sunnylink 讓您可從任何地方安全地遠端存取 comma 裝置，包含設定管理、遠端監控、即時儀表板等。"
+
+msgid "sunnylink is designed to be enabled as part of sunnypilot's core functionality. If sunnylink is disabled, features such as settings management, remote monitoring, real-time dashboards will be unavailable."
+msgstr "sunnylink 是設計成 sunnypilot 核心功能的一部分而啟用的。若停用 sunnylink，設定管理、遠端監控、即時儀表板等功能將無法使用。"
+
 msgid "sunnypilot Longitudinal Control (Alpha)"
-msgstr ""
+msgstr "sunnypilot 縱向控制 (Alpha)"
 
-#: openpilot/selfdrive/ui/onroad/alert_renderer.py
+msgid "sunnypilot Longitudinal Control is the default longitudinal control for this platform."
+msgstr "此車型預設使用 sunnypilot 縱向控制。"
+
+msgid "sunnypilot Longitudinal Control must be available and enabled for your vehicle to use this feature."
+msgstr "您的車輛須支援並啟用 sunnypilot 縱向控制，才能使用此功能。"
+
 msgid "sunnypilot Unavailable"
-msgstr ""
+msgstr "sunnypilot 無法使用"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
+msgid "sunnypilot can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."
+msgstr "sunnypilot 可同時偵測 2 輛車。偵測到有車切入時，會出現第二個三角形。"
+
+msgid "sunnypilot cannot:"
+msgstr "sunnypilot 無法："
+
+msgid "sunnypilot is an advanced driver assistance system."
+msgstr "sunnypilot 是一套先進駕駛輔助系統。"
+
+msgid "sunnypilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart sunnypilot if the car is powered on."
+msgstr "sunnypilot 會持續校正，很少需要重設。若車輛已發動，重設校正會重新啟動 sunnypilot。"
+
+msgid "sunnypilot is controlled using your car's cruise control and lane-keep inputs."
+msgstr "sunnypilot 透過車上的定速巡航與車道維持按鍵來操作。"
+
+msgid ""
+"sunnypilot learns to drive by watching humans, like you, drive.\n"
+"\n"
+"Firehose Mode allows you to maximize your training data uploads to improve openpilot's driving models. More data means bigger models, which means better driving."
+msgstr ""
+"sunnypilot 是透過觀察像您這樣的人類駕駛來學習開車的。\n"
+"\n"
+"Firehose 模式可讓您上傳最多的訓練資料，以改進 openpilot 的駕駛模型。資料越多，模型越大，駕駛表現也越好。"
+
+msgid "sunnypilot monitors your awareness through the device's driver-facing camera."
+msgstr "sunnypilot 透過裝置的車內鏡頭監控您的專注程度。"
+
 msgid "sunnypilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
-msgstr ""
+msgstr "sunnypilot 要求裝置的安裝角度在左右 4° 以內，且在向上 5° 或向下 9° 以內。"
 
-#: openpilot/system/ui/widgets/network.py
+msgid "sunnypilot uses the road-facing camera to plan the best path to drive."
+msgstr "sunnypilot 利用前方道路鏡頭規劃最佳行駛路徑。"
+
+msgid "sunnypilot will allow some Toyota/Lexus cars to auto resume during stop and go traffic. This feature is only applicable to certain models that are able to use longitudinal control. This is an alpha feature. Use at your own risk."
+msgstr "sunnypilot 會讓部分 Toyota/Lexus 車款在走走停停的車流中自動恢復跟車。此功能僅適用於可使用縱向控制的特定車型。此為 Alpha 功能，使用風險請自行承擔。"
+
+msgid "sunnypilot will not recognize scenarios like construction zones, close cut-ins, or pedestrians."
+msgstr "sunnypilot 無法辨識施工區域、近距離切入或行人等情況。"
+
+msgid "sunnypilot will not take over control of gas and brakes. Factory Toyota longitudinal control will be used."
+msgstr "sunnypilot 不會接管油門與煞車，改用 Toyota 原廠的縱向控制。"
+
+msgid "sunnypilot will read blind spot status directly from the blind spot sensors, for vehicles that don't report it otherwise. Works above 7 mph (11 km/h). This is an alpha feature. Use at your own risk."
+msgstr "對於不會以其他方式回報盲點狀態的車輛，sunnypilot 會直接從盲點感測器讀取。車速高於 11 km/h (7 mph) 時作用。此為 Alpha 功能，使用風險請自行承擔。"
+
 msgid "unmetered"
 msgstr "不限流量"
 
-#: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "up"
 msgstr "上"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "up to date, last checked never"
 msgstr "已為最新，最後檢查：從未"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "up to date, last checked {}"
 msgstr "已為最新，最後檢查：{}"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "update available"
 msgstr "有可用更新"
 
-#: openpilot/selfdrive/ui/layouts/home.py
+msgid "verifying"
+msgstr "驗證中"
+
 msgid "{} ALERT"
 msgid_plural "{} ALERTS"
 msgstr[0] "{} 則警示"
 msgstr[1] "{} 則警示"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "{} day ago"
 msgid_plural "{} days ago"
 msgstr[0] "{} 天前"
 msgstr[1] "{} 天前"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "{} drives until the big model is ready."
+msgstr "大模型就緒前由 {} 駕駛。"
+
 msgid "{} hour ago"
 msgid_plural "{} hours ago"
 msgstr[0] "{} 小時前"
 msgstr[1] "{} 小時前"
 
-#: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "{} minute ago"
 msgid_plural "{} minutes ago"
 msgstr[0] "{} 分鐘前"
 msgstr[1] "{} 分鐘前"
 
-#: openpilot/selfdrive/ui/widgets/prime.py
+msgid "{} will drive when the chestnut is ready."
+msgstr "chestnut 就緒後將由 {} 駕駛。"
+
+msgid "{} will drive. If it fails during a drive, {} takes over until the next drive."
+msgstr "將由 {} 駕駛。若行駛中失效，{} 會接手直到下次行駛。"
+
+msgid "{}% - Downloading Maps"
+msgstr "{}% - 正在下載地圖"
+
 msgid "✓ SUBSCRIBED"
 msgstr "✓ 已訂閱"
 
