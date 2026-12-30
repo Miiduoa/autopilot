@@ -37,7 +37,7 @@ engine in the public [commaCarSegments](https://huggingface.co/datasets/commaai/
 | gain, engine above 10 m/s | 0.73-0.80 | about 0.95, the model is more willing than the car |
 | open loop replay error (RMS) | | 0.073 m/s² (0.26 m/s² if the car followed the command exactly) |
 | positive command at standstill to wheels turning | 0.85-1.2 s, 6 launches | 1.0 s |
-| hold request of Toyota's own ACC at standstill | -0.4 m/s² (camera's `ACC_CONTROL`) | |
+| what the camera's own `ACC_CONTROL` asks for to keep a stopped car stopped, while openpilot is in control and that message does not reach the PCM | -0.4 m/s², 8 cars, 2.8 min | |
 | deceleration left at the moment of stopping | 0.3 m/s², 5 stops | 0.75 m/s², the model stops harder than the car |
 | coasting drag, idle creep, engine power limit | not identified | assumed values |
 

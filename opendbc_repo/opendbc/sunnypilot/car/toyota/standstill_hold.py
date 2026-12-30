@@ -8,9 +8,13 @@ import math
 
 from opendbc.car import ACCELERATION_DUE_TO_GRAVITY, DT_CTRL
 
-# Toyota's own ACC holds a stopped car with a -0.4 m/s^2 request and lets the PCM keep the brakes applied
-# (seen on the camera's ACC_CONTROL in drives of TSS2 Corollas). openpilot holds with stopAccel (-2.0 m/s^2),
-# and that request then has to unwind at the PCM rate limit for half a second before the car can launch.
+# openpilot holds a stopped car with stopAccel (-2.0 m/s^2), and that request has to unwind at the PCM rate limit
+# for half a second before the car can launch.
+#
+# While openpilot is in control, the Toyota camera keeps computing an ACC_CONTROL of its own that does not reach
+# the PCM. When that one wants a stopped car to stay put it asks for -0.4 m/s^2 (8 gasoline TSS2 Corollas, 2.8 min).
+# So a light request is what Toyota's ACC holds with, but the logs do not show a car being held that way, and it
+# has not been tried in a car. Hence the grade limit and the fallback to the full request below.
 HOLD_ACCEL = -0.5        # m/s^2, request while holding a settled car
 SETTLE_TIME = 1.0        # s, the car has to be standing this long before the request is relaxed
 MAX_GRADE_ACCEL = 0.5    # m/s^2 (about a 5 % grade), steeper than this the full request is kept
