@@ -15,6 +15,7 @@ What is NOT simulated: the camera and the driving model. A scenario states what 
 about another road user (seen as a lead or not, when, how accurately). The results therefore answer
 "given this perception, does the car stop in time", not "will the model see it".
 """
+import time
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -27,6 +28,7 @@ from opendbc.safety import ALTERNATIVE_EXPERIENCE
 from opendbc.safety.tests.libsafety import libsafety_py
 from opendbc.sunnypilot.car.toyota.values import ToyotaFlagsSP
 from openpilot.cereal import custom, log
+from openpilot.common.params import Params
 from openpilot.common.realtime import DT_MDL
 from openpilot.selfdrive.car.cruise import V_CRUISE_UNSET
 from openpilot.selfdrive.controls.lib.longcontrol import LongControl, LongCtrlState
@@ -78,6 +80,8 @@ class Scenario:
   targets: list[Target] = field(default_factory=list)
   grade: tuple[list[float], list[float]] = ([0.0], [0.0])  # (breakpoints s, rad), positive uphill
   curvature: tuple[list[float], list[float]] = ([0.0], [0.0])  # (distance along the road m, 1/m)
+  speed_limits: tuple[list[float], list[float]] | None = None  # (where each limit starts m, km/h), as the map knows them
+  params: dict = field(default_factory=dict)  # settings on the device, e.g. {"SpeedLimitMode": 3}
   driver: Driver | None = None
   personality: int = log.LongitudinalPersonality.standard
   model_foresees: bool = False                # the model knows what a lead will do next instead of extrapolating what it does now
@@ -146,6 +150,11 @@ class ClosedLoop:
       self.CP_SP.flags |= ToyotaFlagsSP.TSS2_SMOOTH.value
     assert self.CP.openpilotLongitudinalControl and self.CP.carFingerprint == CAR.TOYOTA_COROLLA_TSS2
 
+    self.params = Params()
+    self.params_before = {k: self.params.get(k) for k in scenario.params}
+    for k, v in scenario.params.items():
+      self.params.put(k, v)
+
     self.CI = CarInterface(self.CP, self.CP_SP)
     self.RD = RadarD(self.CP, self.CP_SP, self.CP.radarDelay)
     self.planner = LongitudinalPlanner(self.CP, self.CP_SP, init_v=scenario.v0)
@@ -169,6 +178,8 @@ class ClosedLoop:
     self.has_lead = False
     self.fcw = False
     self.plan_source = ""
+    self.map_t = -1
+    self.map_msg = custom.LiveMapDataSP()
 
   # *** perception: what radar and model report about the targets ***
   def _perceive(self, t: float, v_ego: float, a_ego: float, states: list):
@@ -246,11 +257,29 @@ class ClosedLoop:
     model.orientationRate.z = (v_plan * curv + 1e-6).tolist()  # a real model never predicts a yaw rate of exactly zero
     return rr, model
 
+  def _map_data(self, t: float):
+    """what the map process published last: it runs at 1 Hz, so the data is up to a second old"""
+    if int(t) != self.map_t:
+      self.map_t, x = int(t), self.car.plant.x
+      starts, limits = self.sc.speed_limits or ([], [])
+      now = [v for s, v in zip(starts, limits, strict=True) if s <= x]
+      ahead = [(s, v) for s, v in zip(starts, limits, strict=True) if s > x]
+      self.map_msg = custom.LiveMapDataSP(speedLimitValid=bool(now), speedLimit=now[-1] / 3.6 if now else 0.0, speedLimitAheadValid=bool(ahead),
+                                          speedLimitAhead=ahead[0][1] / 3.6 if ahead else 0.0, speedLimitAheadDistance=ahead[0][0] - x if ahead else 0.0)
+    return self.map_msg, t - self.map_t
+
   def run(self) -> Result:
+    try:
+      return self._run()
+    finally:
+      for k, v in self.params_before.items():
+        self.params.remove(k) if v is None else self.params.put(k, v)
+
+  def _run(self) -> Result:
     sc = self.sc
     n = int(round(sc.duration / DT_CTRL))
     names = ("vEgo", "aEgo", "a_true", "v_true", "a_target", "accel_cmd", "pcm_cmd", "gap", "v_lead", "enabled", "long_state",
-             "lead_present", "lead_radar", "should_stop", "permit_braking", "controls_allowed")
+             "lead_present", "lead_radar", "should_stop", "permit_braking", "controls_allowed", "speed_limit", "x")
     rec = {k: np.zeros(n) for k in names}
     blocked_tx = 0
     can_invalid = 0
@@ -300,19 +329,16 @@ class ClosedLoop:
         self.RD.update(SimSM(i, now_nanos, carState=CS, modelV2=model), rr)
         radar_state = self.RD.radar_state
         long_active_plan = enabled and not CS.gasPressed
-        plan_sm = {
-          'radarState': radar_state,
-          'modelV2': model,
-          'carState': CS,
-          'controlsState': log.ControlsState(longControlState=self.LoC.long_control_state if long_active_plan else LongCtrlState.off,
-                                             forceDecel=sc.force_decel, curvature=float(np.interp(self.car.plant.x, *sc.curvature))),
-          'selfdriveState': log.SelfdriveState(personality=sc.personality, enabled=enabled),
-          'vehicleParameters': log.VehicleParameters(),
-          'carControl': structs.CarControl(enabled=enabled),
-          'carStateSP': custom.CarStateSP(),
-          'liveMapDataSP': custom.LiveMapDataSP(),
-          'gpsLocation': log.GpsLocationData(),
-        }
+        map_msg, map_age = self._map_data(t)
+        plan_sm = SimSM(i, now_nanos,
+                        radarState=radar_state, modelV2=model, carState=CS,
+                        controlsState=log.ControlsState(longControlState=self.LoC.long_control_state if long_active_plan else LongCtrlState.off,
+                                                        forceDecel=sc.force_decel, curvature=float(np.interp(self.car.plant.x, *sc.curvature))),
+                        selfdriveState=log.SelfdriveState(personality=sc.personality, enabled=enabled),
+                        vehicleParameters=log.VehicleParameters(), carControl=structs.CarControl(enabled=enabled),
+                        carStateSP=custom.CarStateSP(), liveMapDataSP=map_msg, gpsLocation=log.GpsLocationData(), gpsLocationExternal=log.GpsLocationData())
+        # the planner compares this stamp with the real monotonic clock
+        plan_sm.logMonoTime['liveMapDataSP'] = int((time.monotonic() - map_age) * 1e9)
         self.planner.update(plan_sm)
         self.a_target = float(self.planner.output_a_target)
         self.should_stop = bool(self.planner.output_should_stop)
@@ -352,6 +378,7 @@ class ClosedLoop:
       rec["lead_present"][i], rec["lead_radar"][i] = radar_state.leadOne.present, radar_state.leadOne.radar
       rec["should_stop"][i], rec["permit_braking"][i] = self.should_stop, self.car.permit_braking
       rec["controls_allowed"][i] = self.safety.get_controls_allowed()
+      rec["speed_limit"][i], rec["x"][i] = self.planner.resolver.speed_limit, self.car.plant.x
       sources.append(self.plan_source)
 
       self.car.step(float(np.interp(t, *sc.grade)))

@@ -28,6 +28,7 @@ class Case:
   final_speed: tuple[float, float] | None = None  # (km/h, tolerance)
   stops: bool | None = None             # ends at a standstill
   disengages: bool = False              # the PCM is expected to drop out
+  max_speed_at: tuple[float, float] | None = None  # (position m, km/h): no faster than this when passing that point
   group: str = "CORE"
   sim_kwargs: dict | None = None
 
@@ -79,6 +80,11 @@ def core() -> list[Case]:
                 final_speed=(90, 2.5), max_decel=1.2))
   c.append(Case(Scenario("hold 90 down a 6% hill", 30, v0=90 * KPH, set_speed_kph=90, grade=([0, 5, 8, 30], [0, 0, -0.06, -0.06])),
                 final_speed=(90, 3.0), max_decel=1.2))
+
+  # the map knows the limit drops from 110 to 90 at 1500 m. On a Toyota, Speed Limit Assist takes over once the set speed is 130
+  sla = {"SpeedLimitMode": 3, "SpeedLimitPolicy": 1, "IsMetric": True}
+  c.append(Case(Scenario("speed limit drops from 110 to 90, Speed Limit Assist on", 75, v0=110 * KPH, set_speed_kph=130,
+                         speed_limits=([0, 1500], [110, 90]), params=sla), final_speed=(90, 1.5), max_decel=0.6, max_jerk=1.5, max_speed_at=(1500, 92.5)))
 
   # *** following ***
   c.append(Case(Scenario("follow a car doing 100", 30, v0=100 * KPH, set_speed_kph=120, targets=[lead(45, 100 * KPH)]),

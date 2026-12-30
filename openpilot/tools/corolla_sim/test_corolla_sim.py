@@ -1,3 +1,5 @@
+import numpy as np
+
 from openpilot.common.parameterized import parameterized
 from openpilot.common.test import OpenpilotTestCase
 from openpilot.tools.corolla_sim.plant import NOMINAL, PESSIMISTIC
@@ -31,5 +33,9 @@ class TestCorollaSim(OpenpilotTestCase):
       assert r.max_jerk <= case.max_jerk, r.summary()
     if case.final_speed is not None:
       assert abs(v_end - case.final_speed[0]) <= case.final_speed[1], f"{r.summary()}, ends at {v_end:.1f} km/h"
+    if case.max_speed_at is not None:
+      position, limit = case.max_speed_at
+      v_there = float(np.interp(position, r.cols["x"], r.cols["v_true"])) * 3.6
+      assert v_there <= limit, f"{r.summary()}, {v_there:.1f} km/h at {position:.0f} m"
     if case.stops is not None:
       assert (v_end < 0.1) == case.stops, f"{r.summary()}, ends at {v_end:.1f} km/h"
