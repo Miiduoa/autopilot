@@ -1,0 +1,4822 @@
+[
+{
+"id": 0,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 22.46,
+"v_max": 22.46,
+"real_headway": 1.54,
+"a_lead_min": -0.9
+},
+{
+"id": 1,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 16.51,
+"v_max": 16.92,
+"real_headway": 3.13,
+"a_lead_min": -1.67
+},
+{
+"id": 2,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 30.04,
+"v_max": 30.04,
+"real_headway": 1.84,
+"a_lead_min": -1.16
+},
+{
+"id": 3,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 29.81,
+"v_max": 30.47,
+"real_headway": 1.86,
+"a_lead_min": -2.36
+},
+{
+"id": 4,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 21.67,
+"v_max": 27.3,
+"real_headway": 1.67,
+"a_lead_min": -1.09
+},
+{
+"id": 5,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 14.2,
+"v_max": 21.36,
+"real_headway": 2.12,
+"a_lead_min": -0.95
+},
+{
+"id": 6,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 23.12,
+"v_max": 23.13,
+"real_headway": 2.25,
+"a_lead_min": -1.57
+},
+{
+"id": 7,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 22.94,
+"real_headway": 3.7,
+"a_lead_min": -0.55
+},
+{
+"id": 8,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 14.56,
+"v_max": 14.56,
+"real_headway": 2.94,
+"a_lead_min": -1.97
+},
+{
+"id": 9,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 9.1,
+"v_max": 19.03,
+"real_headway": 3.53,
+"a_lead_min": -2.01
+},
+{
+"id": 10,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.49,
+"v_max": 27.69,
+"real_headway": 2.94,
+"a_lead_min": -0.63
+},
+{
+"id": 11,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 30.25,
+"v_max": 30.63,
+"real_headway": 1.65,
+"a_lead_min": -0.64
+},
+{
+"id": 12,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 29.79,
+"v_max": 30.32,
+"real_headway": 1.63,
+"a_lead_min": -0.26
+},
+{
+"id": 13,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 22.49,
+"v_max": 24.21,
+"real_headway": 2.54,
+"a_lead_min": -0.91
+},
+{
+"id": 14,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 17.33,
+"v_max": 23.86,
+"real_headway": 1.26,
+"a_lead_min": -0.83
+},
+{
+"id": 15,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 8.38,
+"v_max": 17.71,
+"real_headway": 4.06,
+"a_lead_min": -0.72
+},
+{
+"id": 16,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 5.8,
+"v_max": 10.63,
+"real_headway": 5.68,
+"a_lead_min": -1.76
+},
+{
+"id": 17,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 0.51,
+"v_max": 19.37,
+"real_headway": 3.21,
+"a_lead_min": -2.4
+},
+{
+"id": 18,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 15.38,
+"v_max": 15.38,
+"real_headway": 2.9,
+"a_lead_min": -1.44
+},
+{
+"id": 19,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 7.14,
+"v_max": 15.23,
+"real_headway": 4.76,
+"a_lead_min": -0.87
+},
+{
+"id": 20,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 16.59,
+"v_max": 16.59,
+"real_headway": 1.8,
+"a_lead_min": -2.31
+},
+{
+"id": 21,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 17.29,
+"v_max": 27.12,
+"real_headway": 1.73,
+"a_lead_min": -1.57
+},
+{
+"id": 22,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 18.07,
+"v_max": 23.9,
+"real_headway": 3.5,
+"a_lead_min": -0.65
+},
+{
+"id": 23,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": -0.0,
+"v_max": 24.33,
+"real_headway": 3.17,
+"a_lead_min": -0.77
+},
+{
+"id": 24,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 19.83,
+"v_max": 33.12,
+"real_headway": 0.88,
+"a_lead_min": -1.36
+},
+{
+"id": 25,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.59,
+"v_max": 32.74,
+"real_headway": 2.28,
+"a_lead_min": -0.97
+},
+{
+"id": 26,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 2.18,
+"v_max": 29.62,
+"real_headway": 1.36,
+"a_lead_min": -1.35
+},
+{
+"id": 27,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.69,
+"v_max": 34.73,
+"real_headway": 1.27,
+"a_lead_min": -0.58
+},
+{
+"id": 28,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 34.99,
+"v_max": 35.11,
+"real_headway": 1.7,
+"a_lead_min": -0.71
+},
+{
+"id": 29,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 30.08,
+"v_max": 33.49,
+"real_headway": 1.5,
+"a_lead_min": -1.09
+},
+{
+"id": 30,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.79,
+"v_max": 34.07,
+"real_headway": 2.61,
+"a_lead_min": -0.72
+},
+{
+"id": 31,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 16.66,
+"v_max": 16.75,
+"real_headway": 3.06,
+"a_lead_min": -2.47
+},
+{
+"id": 32,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 16.75,
+"v_max": 17.65,
+"real_headway": 3.12,
+"a_lead_min": -0.8
+},
+{
+"id": 33,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 16.66,
+"v_max": 16.95,
+"real_headway": 2.19,
+"a_lead_min": -1.58
+},
+{
+"id": 34,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 18.76,
+"v_max": 18.92,
+"real_headway": 1.94,
+"a_lead_min": -0.29
+},
+{
+"id": 35,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.8,
+"v_max": 18.39,
+"real_headway": 2.68,
+"a_lead_min": -0.79
+},
+{
+"id": 36,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 16.83,
+"v_max": 17.37,
+"real_headway": 1.65,
+"a_lead_min": -0.51
+},
+{
+"id": 37,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 17.69,
+"v_max": 19.6,
+"real_headway": 3.3,
+"a_lead_min": -1.33
+},
+{
+"id": 38,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 19.44,
+"v_max": 20.08,
+"real_headway": 3.09,
+"a_lead_min": -0.82
+},
+{
+"id": 39,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 12.4,
+"v_max": 19.09,
+"real_headway": 2.04,
+"a_lead_min": -0.81
+},
+{
+"id": 40,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 9.69,
+"v_max": 11.33,
+"real_headway": 1.82,
+"a_lead_min": -1.04
+},
+{
+"id": 41,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.48,
+"v_max": 32.92,
+"real_headway": 1.89,
+"a_lead_min": -0.82
+},
+{
+"id": 42,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.54,
+"v_max": 32.62,
+"real_headway": 2.63,
+"a_lead_min": -0.43
+},
+{
+"id": 43,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 34.15,
+"v_max": 34.27,
+"real_headway": 2.67,
+"a_lead_min": -0.22
+},
+{
+"id": 44,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 18.19,
+"v_max": 36.9,
+"real_headway": 3.21,
+"a_lead_min": -0.84
+},
+{
+"id": 45,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 12.35,
+"v_max": 18.08,
+"real_headway": 3.72,
+"a_lead_min": -0.33
+},
+{
+"id": 46,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 12.67,
+"v_max": 20.49,
+"real_headway": 1.79,
+"a_lead_min": -0.33
+},
+{
+"id": 47,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 14.42,
+"v_max": 19.05,
+"real_headway": 3.47,
+"a_lead_min": -2.2
+},
+{
+"id": 48,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 17.25,
+"v_max": 18.12,
+"real_headway": 3.05,
+"a_lead_min": -2.14
+},
+{
+"id": 49,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 19.09,
+"v_max": 19.49,
+"real_headway": 5.4,
+"a_lead_min": -2.35
+},
+{
+"id": 50,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 22.13,
+"real_headway": 3.43,
+"a_lead_min": -1.47
+},
+{
+"id": 51,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 12.09,
+"v_max": 16.83,
+"real_headway": 5.8,
+"a_lead_min": -3.36
+},
+{
+"id": 52,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 14.15,
+"v_max": 15.99,
+"real_headway": 2.21,
+"a_lead_min": -1.55
+},
+{
+"id": 53,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 14.81,
+"v_max": 17.32,
+"real_headway": 2.89,
+"a_lead_min": -2.4
+},
+{
+"id": 54,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 584,
+"v0": 16.29,
+"v_max": 22.79,
+"real_headway": 3.74,
+"a_lead_min": -2.89
+},
+{
+"id": 55,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 16.99,
+"real_headway": 2.92,
+"a_lead_min": -1.51
+},
+{
+"id": 56,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 6.7,
+"v_max": 11.86,
+"real_headway": 1.76,
+"a_lead_min": -0.44
+},
+{
+"id": 57,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 600,
+"v0": 13.1,
+"v_max": 20.7,
+"real_headway": 3.69,
+"a_lead_min": -2.12
+},
+{
+"id": 58,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 9.17,
+"v_max": 13.34,
+"real_headway": 4.44,
+"a_lead_min": -1.3
+},
+{
+"id": 59,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 5.55,
+"v_max": 23.35,
+"real_headway": 3.48,
+"a_lead_min": -0.62
+},
+{
+"id": 60,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 29.43,
+"v_max": 30.23,
+"real_headway": 1.44,
+"a_lead_min": -1.63
+},
+{
+"id": 61,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.8,
+"v_max": 30.5,
+"real_headway": 1.64,
+"a_lead_min": -0.5
+},
+{
+"id": 62,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 5.7,
+"v_max": 10.12,
+"real_headway": 4.65,
+"a_lead_min": -2.78
+},
+{
+"id": 63,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 27.97,
+"v_max": 27.97,
+"real_headway": 1.57,
+"a_lead_min": -2.4
+},
+{
+"id": 64,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 18.44,
+"v_max": 22.4,
+"real_headway": 1.39,
+"a_lead_min": -0.99
+},
+{
+"id": 65,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 22.66,
+"v_max": 26.58,
+"real_headway": 1.33,
+"a_lead_min": -0.37
+},
+{
+"id": 66,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 15.69,
+"v_max": 25.74,
+"real_headway": 0.93,
+"a_lead_min": -1.91
+},
+{
+"id": 67,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 25.35,
+"v_max": 29.52,
+"real_headway": 3.09,
+"a_lead_min": -1.35
+},
+{
+"id": 68,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 17.58,
+"v_max": 17.58,
+"real_headway": 4.57,
+"a_lead_min": -2.19
+},
+{
+"id": 69,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 13.32,
+"v_max": 17.51,
+"real_headway": 2.46,
+"a_lead_min": -0.76
+},
+{
+"id": 70,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 11.7,
+"v_max": 22.01,
+"real_headway": 4.73,
+"a_lead_min": -4.73
+},
+{
+"id": 71,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 15.98,
+"v_max": 22.68,
+"real_headway": 5.42,
+"a_lead_min": -0.39
+},
+{
+"id": 72,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 15.62,
+"v_max": 21.38,
+"real_headway": 1.95,
+"a_lead_min": -1.19
+},
+{
+"id": 73,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 15.78,
+"real_headway": 1.47,
+"a_lead_min": -1.08
+},
+{
+"id": 74,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 12.99,
+"v_max": 17.88,
+"real_headway": 3.71,
+"a_lead_min": -3.09
+},
+{
+"id": 75,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 34.89,
+"v_max": 35.6,
+"real_headway": 1.83,
+"a_lead_min": -0.23
+},
+{
+"id": 76,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 0.0,
+"v_max": 15.41,
+"real_headway": 1.62,
+"a_lead_min": -2.35
+},
+{
+"id": 77,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 13.77,
+"v_max": 16.92,
+"real_headway": 5.59,
+"a_lead_min": -2.31
+},
+{
+"id": 78,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 24.4,
+"v_max": 24.49,
+"real_headway": 4.14,
+"a_lead_min": -3.36
+},
+{
+"id": 79,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 6.16,
+"v_max": 14.0,
+"real_headway": 6.92,
+"a_lead_min": -2.08
+},
+{
+"id": 80,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 17.8,
+"v_max": 17.8,
+"real_headway": 2.6,
+"a_lead_min": -1.56
+},
+{
+"id": 81,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 15.58,
+"v_max": 16.92,
+"real_headway": 2.21,
+"a_lead_min": -1.33
+},
+{
+"id": 82,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 21.71,
+"v_max": 33.32,
+"real_headway": 2.34,
+"a_lead_min": -0.35
+},
+{
+"id": 83,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 4.31,
+"v_max": 17.39,
+"real_headway": 6.07,
+"a_lead_min": -1.72
+},
+{
+"id": 84,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.44,
+"v_max": 17.36,
+"real_headway": 5.44,
+"a_lead_min": -1.85
+},
+{
+"id": 85,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 8.36,
+"v_max": 11.54,
+"real_headway": 2.79,
+"a_lead_min": -2.32
+},
+{
+"id": 86,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 24.76,
+"v_max": 30.74,
+"real_headway": 1.84,
+"a_lead_min": -0.57
+},
+{
+"id": 87,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.07,
+"v_max": 28.24,
+"real_headway": 3.16,
+"a_lead_min": -0.55
+},
+{
+"id": 88,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 19.03,
+"v_max": 26.59,
+"real_headway": 2.02,
+"a_lead_min": -0.33
+},
+{
+"id": 89,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 28.06,
+"v_max": 28.06,
+"real_headway": 1.26,
+"a_lead_min": -1.8
+},
+{
+"id": 90,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 24.53,
+"v_max": 25.04,
+"real_headway": 2.03,
+"a_lead_min": -0.51
+},
+{
+"id": 91,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 27.55,
+"v_max": 28.27,
+"real_headway": 1.96,
+"a_lead_min": -0.42
+},
+{
+"id": 92,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 27.51,
+"v_max": 28.15,
+"real_headway": 2.06,
+"a_lead_min": -0.19
+},
+{
+"id": 93,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 29.03,
+"v_max": 29.81,
+"real_headway": 1.65,
+"a_lead_min": -1.26
+},
+{
+"id": 94,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 0.68,
+"v_max": 26.43,
+"real_headway": 2.87,
+"a_lead_min": -0.14
+},
+{
+"id": 95,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 23.38,
+"v_max": 23.99,
+"real_headway": 2.68,
+"a_lead_min": -0.25
+},
+{
+"id": 96,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 24.66,
+"v_max": 25.88,
+"real_headway": 2.55,
+"a_lead_min": 0.03
+},
+{
+"id": 97,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.9,
+"v_max": 18.86,
+"real_headway": 2.67,
+"a_lead_min": -0.22
+},
+{
+"id": 98,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 26.98,
+"v_max": 26.98,
+"real_headway": 1.24,
+"a_lead_min": -0.89
+},
+{
+"id": 99,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 15.81,
+"v_max": 20.75,
+"real_headway": 2.31,
+"a_lead_min": -1.18
+},
+{
+"id": 100,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 23.08,
+"v_max": 27.17,
+"real_headway": 1.4,
+"a_lead_min": -1.02
+},
+{
+"id": 101,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 7.67,
+"v_max": 15.09,
+"real_headway": 1.81,
+"a_lead_min": -0.44
+},
+{
+"id": 102,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": -0.0,
+"v_max": 21.4,
+"real_headway": 1.41,
+"a_lead_min": -2.65
+},
+{
+"id": 103,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 17.83,
+"v_max": 17.83,
+"real_headway": 0.92,
+"a_lead_min": -2.89
+},
+{
+"id": 104,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 23.37,
+"v_max": 27.22,
+"real_headway": 2.08,
+"a_lead_min": -1.16
+},
+{
+"id": 105,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.67,
+"v_max": 30.63,
+"real_headway": 2.29,
+"a_lead_min": -0.48
+},
+{
+"id": 106,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.13,
+"v_max": 33.88,
+"real_headway": 1.11,
+"a_lead_min": -1.27
+},
+{
+"id": 107,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 9.06,
+"v_max": 29.7,
+"real_headway": 1.06,
+"a_lead_min": -1.24
+},
+{
+"id": 108,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 30.97,
+"v_max": 31.04,
+"real_headway": 1.13,
+"a_lead_min": -3.79
+},
+{
+"id": 109,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 15.17,
+"v_max": 20.67,
+"real_headway": 4.08,
+"a_lead_min": -2.4
+},
+{
+"id": 110,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 18.6,
+"v_max": 18.82,
+"real_headway": 2.18,
+"a_lead_min": -3.29
+},
+{
+"id": 111,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 12.46,
+"v_max": 29.85,
+"real_headway": 1.82,
+"a_lead_min": -1.85
+},
+{
+"id": 112,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 34.61,
+"v_max": 39.19,
+"real_headway": 1.14,
+"a_lead_min": -2.52
+},
+{
+"id": 113,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 34.86,
+"v_max": 35.15,
+"real_headway": 1.43,
+"a_lead_min": -1.07
+},
+{
+"id": 114,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 27.28,
+"v_max": 30.45,
+"real_headway": 0.53,
+"a_lead_min": -1.52
+},
+{
+"id": 115,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 0.0,
+"v_max": 19.72,
+"real_headway": 2.22,
+"a_lead_min": -2.12
+},
+{
+"id": 116,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 26.79,
+"v_max": 32.37,
+"real_headway": 1.58,
+"a_lead_min": -1.14
+},
+{
+"id": 117,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 34.21,
+"v_max": 35.29,
+"real_headway": 2.36,
+"a_lead_min": -0.2
+},
+{
+"id": 118,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 1.33,
+"v_max": 18.26,
+"real_headway": 1.02,
+"a_lead_min": -1.21
+},
+{
+"id": 119,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 20.15,
+"v_max": 22.09,
+"real_headway": 1.57,
+"a_lead_min": -0.93
+},
+{
+"id": 120,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 584,
+"v0": 13.28,
+"v_max": 16.31,
+"real_headway": 1.9,
+"a_lead_min": -1.69
+},
+{
+"id": 121,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 0.0,
+"v_max": 18.77,
+"real_headway": 3.13,
+"a_lead_min": -0.28
+},
+{
+"id": 122,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 1.03,
+"v_max": 18.6,
+"real_headway": 1.13,
+"a_lead_min": -0.17
+},
+{
+"id": 123,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 17.13,
+"v_max": 19.42,
+"real_headway": 5.11,
+"a_lead_min": -0.22
+},
+{
+"id": 124,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.12,
+"v_max": 28.83,
+"real_headway": 2.35,
+"a_lead_min": -0.27
+},
+{
+"id": 125,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.15,
+"v_max": 34.83,
+"real_headway": 0.77,
+"a_lead_min": -0.22
+},
+{
+"id": 126,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.98,
+"v_max": 35.4,
+"real_headway": 2.98,
+"a_lead_min": -1.25
+},
+{
+"id": 127,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 24.43,
+"v_max": 26.74,
+"real_headway": 1.76,
+"a_lead_min": -2.11
+},
+{
+"id": 128,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 13.08,
+"v_max": 13.08,
+"real_headway": 2.76,
+"a_lead_min": -1.73
+},
+{
+"id": 129,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.53,
+"v_max": 14.16,
+"real_headway": 1.8,
+"a_lead_min": -1.86
+},
+{
+"id": 130,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 25.47,
+"v_max": 30.09,
+"real_headway": 1.56,
+"a_lead_min": -1.39
+},
+{
+"id": 131,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 19.74,
+"v_max": 21.22,
+"real_headway": 1.51,
+"a_lead_min": -2.29
+},
+{
+"id": 132,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 18.1,
+"v_max": 18.1,
+"real_headway": 2.1,
+"a_lead_min": -2.94
+},
+{
+"id": 133,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 27.2,
+"v_max": 28.14,
+"real_headway": 1.33,
+"a_lead_min": -1.34
+},
+{
+"id": 134,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 24.93,
+"v_max": 24.93,
+"real_headway": 1.49,
+"a_lead_min": -2.85
+},
+{
+"id": 135,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 19.53,
+"v_max": 19.67,
+"real_headway": 0.92,
+"a_lead_min": -0.66
+},
+{
+"id": 136,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 6.25,
+"v_max": 12.48,
+"real_headway": 9.8,
+"a_lead_min": -1.13
+},
+{
+"id": 137,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 10.34,
+"v_max": 13.87,
+"real_headway": 1.23,
+"a_lead_min": -1.93
+},
+{
+"id": 138,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 9.01,
+"v_max": 11.22,
+"real_headway": 2.24,
+"a_lead_min": -1.32
+},
+{
+"id": 139,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 24.49,
+"v_max": 26.92,
+"real_headway": 1.55,
+"a_lead_min": -0.24
+},
+{
+"id": 140,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 10.91,
+"v_max": 19.04,
+"real_headway": 1.58,
+"a_lead_min": -0.25
+},
+{
+"id": 141,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 15.54,
+"v_max": 21.95,
+"real_headway": 3.53,
+"a_lead_min": -1.88
+},
+{
+"id": 142,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 18.33,
+"v_max": 23.94,
+"real_headway": 2.35,
+"a_lead_min": -1.91
+},
+{
+"id": 143,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 34.53,
+"v_max": 35.83,
+"real_headway": 2.49,
+"a_lead_min": -0.22
+},
+{
+"id": 144,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 20.9,
+"v_max": 21.56,
+"real_headway": 1.72,
+"a_lead_min": -0.32
+},
+{
+"id": 145,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 20.89,
+"v_max": 24.01,
+"real_headway": 1.62,
+"a_lead_min": -0.52
+},
+{
+"id": 146,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 34.88,
+"v_max": 36.58,
+"real_headway": 0.36,
+"a_lead_min": -0.49
+},
+{
+"id": 147,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 34.6,
+"v_max": 36.48,
+"real_headway": 1.46,
+"a_lead_min": -0.64
+},
+{
+"id": 148,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.06,
+"v_max": 33.24,
+"real_headway": 1.43,
+"a_lead_min": -0.19
+},
+{
+"id": 149,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 11.95,
+"v_max": 12.91,
+"real_headway": 1.71,
+"a_lead_min": -0.33
+},
+{
+"id": 150,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 34.72,
+"v_max": 34.95,
+"real_headway": 1.73,
+"a_lead_min": -1.11
+},
+{
+"id": 151,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 0.0,
+"v_max": 20.56,
+"real_headway": 1.21,
+"a_lead_min": -0.18
+},
+{
+"id": 152,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 15.96,
+"v_max": 19.67,
+"real_headway": 4.22,
+"a_lead_min": -3.32
+},
+{
+"id": 153,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 16.76,
+"v_max": 19.76,
+"real_headway": 5.03,
+"a_lead_min": -3.6
+},
+{
+"id": 154,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 17.14,
+"real_headway": 4.49,
+"a_lead_min": -0.75
+},
+{
+"id": 155,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": -0.0,
+"v_max": 13.8,
+"real_headway": 2.45,
+"a_lead_min": -2.71
+},
+{
+"id": 156,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 584,
+"v0": 17.49,
+"v_max": 19.68,
+"real_headway": 4.99,
+"a_lead_min": -2.09
+},
+{
+"id": 157,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 0.37,
+"v_max": 18.68,
+"real_headway": 2.11,
+"a_lead_min": -1.45
+},
+{
+"id": 158,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 21.02,
+"v_max": 21.41,
+"real_headway": 2.06,
+"a_lead_min": -4.12
+},
+{
+"id": 159,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.6,
+"v_max": 29.2,
+"real_headway": 2.61,
+"a_lead_min": -0.59
+},
+{
+"id": 160,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 18.58,
+"v_max": 18.61,
+"real_headway": 1.78,
+"a_lead_min": -1.68
+},
+{
+"id": 161,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 28.05,
+"v_max": 29.03,
+"real_headway": 1.32,
+"a_lead_min": -0.69
+},
+{
+"id": 162,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.9,
+"v_max": 28.95,
+"real_headway": 3.41,
+"a_lead_min": -0.47
+},
+{
+"id": 163,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 14.58,
+"v_max": 16.1,
+"real_headway": 2.24,
+"a_lead_min": -1.97
+},
+{
+"id": 164,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 29.09,
+"v_max": 29.18,
+"real_headway": 3.69,
+"a_lead_min": -0.19
+},
+{
+"id": 165,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.94,
+"v_max": 28.94,
+"real_headway": 4.21,
+"a_lead_min": -0.23
+},
+{
+"id": 166,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 4.35,
+"v_max": 19.15,
+"real_headway": 2.57,
+"a_lead_min": -1.32
+},
+{
+"id": 167,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 2.81,
+"v_max": 20.5,
+"real_headway": 1.72,
+"a_lead_min": -0.98
+},
+{
+"id": 168,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 20.17,
+"v_max": 20.72,
+"real_headway": 5.48,
+"a_lead_min": -0.68
+},
+{
+"id": 169,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.35,
+"v_max": 15.08,
+"real_headway": 1.71,
+"a_lead_min": -1.91
+},
+{
+"id": 170,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 16.86,
+"v_max": 17.28,
+"real_headway": 5.18,
+"a_lead_min": -2.16
+},
+{
+"id": 171,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 6.82,
+"v_max": 13.01,
+"real_headway": 1.96,
+"a_lead_min": -0.16
+},
+{
+"id": 172,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 19.93,
+"real_headway": 2.39,
+"a_lead_min": -0.44
+},
+{
+"id": 173,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.64,
+"v_max": 27.55,
+"real_headway": 4.49,
+"a_lead_min": -0.97
+},
+{
+"id": 174,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 27.13,
+"v_max": 27.13,
+"real_headway": 2.71,
+"a_lead_min": -1.58
+},
+{
+"id": 175,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 23.91,
+"v_max": 26.75,
+"real_headway": 1.48,
+"a_lead_min": -1.63
+},
+{
+"id": 176,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 18.64,
+"v_max": 27.17,
+"real_headway": 1.6,
+"a_lead_min": -1.45
+},
+{
+"id": 177,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.3,
+"v_max": 33.43,
+"real_headway": 2.32,
+"a_lead_min": -0.51
+},
+{
+"id": 178,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.67,
+"v_max": 36.53,
+"real_headway": 2.4,
+"a_lead_min": -0.43
+},
+{
+"id": 179,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 22.43,
+"v_max": 27.26,
+"real_headway": 2.96,
+"a_lead_min": -2.42
+},
+{
+"id": 180,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 21.47,
+"v_max": 23.76,
+"real_headway": 2.39,
+"a_lead_min": -0.55
+},
+{
+"id": 181,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.22,
+"v_max": 30.32,
+"real_headway": 1.48,
+"a_lead_min": -0.99
+},
+{
+"id": 182,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 11.33,
+"v_max": 20.1,
+"real_headway": 2.24,
+"a_lead_min": -0.55
+},
+{
+"id": 183,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 22.95,
+"v_max": 27.16,
+"real_headway": 3.52,
+"a_lead_min": -3.86
+},
+{
+"id": 184,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 19.4,
+"v_max": 21.16,
+"real_headway": 2.67,
+"a_lead_min": -3.51
+},
+{
+"id": 185,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.34,
+"v_max": 20.38,
+"real_headway": 3.04,
+"a_lead_min": -1.29
+},
+{
+"id": 186,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.02,
+"v_max": 28.16,
+"real_headway": 1.51,
+"a_lead_min": -1.28
+},
+{
+"id": 187,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.65,
+"v_max": 30.34,
+"real_headway": 1.34,
+"a_lead_min": -1.51
+},
+{
+"id": 188,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.34,
+"v_max": 29.88,
+"real_headway": 1.5,
+"a_lead_min": -0.53
+},
+{
+"id": 189,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 23.42,
+"v_max": 24.07,
+"real_headway": 3.63,
+"a_lead_min": -1.79
+},
+{
+"id": 190,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 31.23,
+"v_max": 31.74,
+"real_headway": 3.26,
+"a_lead_min": -0.37
+},
+{
+"id": 191,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 22.95,
+"v_max": 24.27,
+"real_headway": 2.02,
+"a_lead_min": -1.1
+},
+{
+"id": 192,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 16.95,
+"v_max": 27.13,
+"real_headway": 2.06,
+"a_lead_min": -0.39
+},
+{
+"id": 193,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.81,
+"v_max": 28.35,
+"real_headway": 1.57,
+"a_lead_min": -0.84
+},
+{
+"id": 194,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 24.96,
+"v_max": 28.45,
+"real_headway": 1.75,
+"a_lead_min": -0.8
+},
+{
+"id": 195,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 22.64,
+"v_max": 26.08,
+"real_headway": 1.64,
+"a_lead_min": -0.61
+},
+{
+"id": 196,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.7,
+"v_max": 29.21,
+"real_headway": 1.45,
+"a_lead_min": -1.44
+},
+{
+"id": 197,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 24.9,
+"v_max": 24.9,
+"real_headway": 1.75,
+"a_lead_min": -1.36
+},
+{
+"id": 198,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 17.17,
+"v_max": 17.17,
+"real_headway": 1.99,
+"a_lead_min": -1.28
+},
+{
+"id": 199,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 8.98,
+"v_max": 18.89,
+"real_headway": 1.97,
+"a_lead_min": -1.99
+},
+{
+"id": 200,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 21.1,
+"v_max": 21.1,
+"real_headway": 3.09,
+"a_lead_min": -1.63
+},
+{
+"id": 201,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 14.01,
+"v_max": 24.95,
+"real_headway": 4.08,
+"a_lead_min": -3.22
+},
+{
+"id": 202,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.95,
+"v_max": 20.8,
+"real_headway": 1.35,
+"a_lead_min": -0.83
+},
+{
+"id": 203,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 16.73,
+"v_max": 17.63,
+"real_headway": 1.21,
+"a_lead_min": -1.74
+},
+{
+"id": 204,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 0.3,
+"v_max": 14.27,
+"real_headway": 1.39,
+"a_lead_min": -0.3
+},
+{
+"id": 205,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 14.78,
+"v_max": 21.01,
+"real_headway": 1.74,
+"a_lead_min": -1.76
+},
+{
+"id": 206,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 22.76,
+"real_headway": 1.24,
+"a_lead_min": -0.8
+},
+{
+"id": 207,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 1.31,
+"v_max": 2.65,
+"real_headway": null,
+"a_lead_min": -0.94
+},
+{
+"id": 208,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 5.05,
+"v_max": 16.85,
+"real_headway": 3.06,
+"a_lead_min": -1.65
+},
+{
+"id": 209,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 24.66,
+"v_max": 27.12,
+"real_headway": 2.78,
+"a_lead_min": -0.72
+},
+{
+"id": 210,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 22.33,
+"v_max": 22.38,
+"real_headway": 4.1,
+"a_lead_min": -2.55
+},
+{
+"id": 211,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 10.76,
+"v_max": 13.51,
+"real_headway": 4.06,
+"a_lead_min": -0.72
+},
+{
+"id": 212,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 16.03,
+"v_max": 30.08,
+"real_headway": 3.01,
+"a_lead_min": -0.29
+},
+{
+"id": 213,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.49,
+"v_max": 32.77,
+"real_headway": 2.24,
+"a_lead_min": -0.43
+},
+{
+"id": 214,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 18.45,
+"v_max": 28.26,
+"real_headway": 1.79,
+"a_lead_min": -0.36
+},
+{
+"id": 215,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 28.09,
+"v_max": 28.1,
+"real_headway": 3.63,
+"a_lead_min": -3.61
+},
+{
+"id": 216,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 15.35,
+"v_max": 15.82,
+"real_headway": 2.7,
+"a_lead_min": -1.49
+},
+{
+"id": 217,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 31.26,
+"v_max": 32.55,
+"real_headway": 2.26,
+"a_lead_min": -0.69
+},
+{
+"id": 218,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.7,
+"v_max": 34.19,
+"real_headway": 2.59,
+"a_lead_min": -0.36
+},
+{
+"id": 219,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 29.38,
+"v_max": 30.13,
+"real_headway": 1.65,
+"a_lead_min": -0.43
+},
+{
+"id": 220,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 584,
+"v0": 18.12,
+"v_max": 18.13,
+"real_headway": 2.09,
+"a_lead_min": -2.28
+},
+{
+"id": 221,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 20.37,
+"v_max": 20.5,
+"real_headway": 2.28,
+"a_lead_min": -2.84
+},
+{
+"id": 222,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 4.78,
+"v_max": 17.43,
+"real_headway": 3.25,
+"a_lead_min": -2.31
+},
+{
+"id": 223,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 600,
+"v0": -0.0,
+"v_max": 18.78,
+"real_headway": 3.7,
+"a_lead_min": -2.31
+},
+{
+"id": 224,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 21.64,
+"real_headway": 4.29,
+"a_lead_min": -0.32
+},
+{
+"id": 225,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 3.47,
+"v_max": 10.3,
+"real_headway": 1.89,
+"a_lead_min": -5.36
+},
+{
+"id": 226,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 31.92,
+"v_max": 32.55,
+"real_headway": 1.26,
+"a_lead_min": -0.28
+},
+{
+"id": 227,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 12.95,
+"v_max": 18.34,
+"real_headway": 2.03,
+"a_lead_min": -0.69
+},
+{
+"id": 228,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 17.75,
+"v_max": 22.63,
+"real_headway": 1.66,
+"a_lead_min": -0.67
+},
+{
+"id": 229,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 22.85,
+"v_max": 23.13,
+"real_headway": 4.57,
+"a_lead_min": -2.05
+},
+{
+"id": 230,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 12.43,
+"v_max": 15.74,
+"real_headway": 2.7,
+"a_lead_min": -2.21
+},
+{
+"id": 231,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 28.08,
+"v_max": 29.52,
+"real_headway": 1.86,
+"a_lead_min": -0.7
+},
+{
+"id": 232,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 30.26,
+"v_max": 30.88,
+"real_headway": 1.87,
+"a_lead_min": -1.15
+},
+{
+"id": 233,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.14,
+"v_max": 29.04,
+"real_headway": 1.68,
+"a_lead_min": -0.73
+},
+{
+"id": 234,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.8,
+"v_max": 32.98,
+"real_headway": 3.18,
+"a_lead_min": -1.95
+},
+{
+"id": 235,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 23.55,
+"v_max": 32.02,
+"real_headway": 1.59,
+"a_lead_min": -1.86
+},
+{
+"id": 236,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 25.84,
+"v_max": 27.16,
+"real_headway": 1.68,
+"a_lead_min": -0.78
+},
+{
+"id": 237,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 28.53,
+"v_max": 29.03,
+"real_headway": 1.68,
+"a_lead_min": -0.33
+},
+{
+"id": 238,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.32,
+"v_max": 33.47,
+"real_headway": 3.83,
+"a_lead_min": -0.69
+},
+{
+"id": 239,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.73,
+"v_max": 33.51,
+"real_headway": 1.96,
+"a_lead_min": -1.13
+},
+{
+"id": 240,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.27,
+"v_max": 33.45,
+"real_headway": 2.01,
+"a_lead_min": -0.89
+},
+{
+"id": 241,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 6.56,
+"v_max": 16.83,
+"real_headway": 5.36,
+"a_lead_min": -1.7
+},
+{
+"id": 242,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.1,
+"v_max": 14.47,
+"real_headway": 2.11,
+"a_lead_min": -1.27
+},
+{
+"id": 243,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 15.07,
+"v_max": 16.65,
+"real_headway": 2.66,
+"a_lead_min": -2.29
+},
+{
+"id": 244,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.7,
+"v_max": 16.02,
+"real_headway": 1.97,
+"a_lead_min": -0.71
+},
+{
+"id": 245,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 10.56,
+"v_max": 21.76,
+"real_headway": 4.66,
+"a_lead_min": -0.29
+},
+{
+"id": 246,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 15.49,
+"v_max": 20.79,
+"real_headway": 2.0,
+"a_lead_min": -1.06
+},
+{
+"id": 247,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": -0.0,
+"v_max": 17.53,
+"real_headway": 1.69,
+"a_lead_min": -0.86
+},
+{
+"id": 248,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 584,
+"v0": 15.32,
+"v_max": 17.62,
+"real_headway": 1.86,
+"a_lead_min": -2.02
+},
+{
+"id": 249,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 11.92,
+"v_max": 14.54,
+"real_headway": 1.75,
+"a_lead_min": -3.38
+},
+{
+"id": 250,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 0.56,
+"v_max": 14.05,
+"real_headway": 2.19,
+"a_lead_min": -2.49
+},
+{
+"id": 251,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 15.14,
+"v_max": 17.15,
+"real_headway": 1.86,
+"a_lead_min": -1.35
+},
+{
+"id": 252,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 0.0,
+"v_max": 14.18,
+"real_headway": 2.11,
+"a_lead_min": -1.7
+},
+{
+"id": 253,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 15.82,
+"v_max": 16.01,
+"real_headway": 2.88,
+"a_lead_min": -2.71
+},
+{
+"id": 254,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 11.79,
+"v_max": 17.73,
+"real_headway": 1.81,
+"a_lead_min": -2.47
+},
+{
+"id": 255,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 6.24,
+"v_max": 16.75,
+"real_headway": 2.77,
+"a_lead_min": -1.05
+},
+{
+"id": 256,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 0.33,
+"real_headway": null,
+"a_lead_min": -1.84
+},
+{
+"id": 257,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 13.77,
+"v_max": 17.06,
+"real_headway": 2.75,
+"a_lead_min": -1.37
+},
+{
+"id": 258,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 18.96,
+"v_max": 18.97,
+"real_headway": 2.87,
+"a_lead_min": -2.57
+},
+{
+"id": 259,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 27.48,
+"v_max": 28.2,
+"real_headway": 1.67,
+"a_lead_min": -0.88
+},
+{
+"id": 260,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": -0.0,
+"v_max": 8.57,
+"real_headway": 2.23,
+"a_lead_min": -1.48
+},
+{
+"id": 261,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 18.37,
+"v_max": 18.37,
+"real_headway": 3.04,
+"a_lead_min": -2.48
+},
+{
+"id": 262,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 15.0,
+"real_headway": 3.49,
+"a_lead_min": -0.36
+},
+{
+"id": 263,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 1.2,
+"v_max": 17.94,
+"real_headway": 4.31,
+"a_lead_min": -2.24
+},
+{
+"id": 264,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 7.34,
+"v_max": 19.46,
+"real_headway": 2.29,
+"a_lead_min": -2.9
+},
+{
+"id": 265,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 6.16,
+"v_max": 12.25,
+"real_headway": 2.44,
+"a_lead_min": -2.1
+},
+{
+"id": 266,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 10.48,
+"v_max": 15.33,
+"real_headway": 2.41,
+"a_lead_min": -1.66
+},
+{
+"id": 267,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 13.53,
+"v_max": 15.04,
+"real_headway": 2.27,
+"a_lead_min": -1.44
+},
+{
+"id": 268,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 8.91,
+"v_max": 20.68,
+"real_headway": 1.71,
+"a_lead_min": -1.38
+},
+{
+"id": 269,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.43,
+"v_max": 14.16,
+"real_headway": 2.01,
+"a_lead_min": -1.88
+},
+{
+"id": 270,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.23,
+"v_max": 33.94,
+"real_headway": 2.2,
+"a_lead_min": -1.65
+},
+{
+"id": 271,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 19.23,
+"v_max": 19.59,
+"real_headway": 0.8,
+"a_lead_min": -1.51
+},
+{
+"id": 272,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 31.06,
+"v_max": 32.27,
+"real_headway": 0.67,
+"a_lead_min": -1.99
+},
+{
+"id": 273,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 4.79,
+"v_max": 16.97,
+"real_headway": 3.25,
+"a_lead_min": -2.52
+},
+{
+"id": 274,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 19.02,
+"v_max": 19.08,
+"real_headway": 2.49,
+"a_lead_min": -2.09
+},
+{
+"id": 275,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 12.59,
+"v_max": 13.99,
+"real_headway": 1.86,
+"a_lead_min": -1.68
+},
+{
+"id": 276,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.31,
+"v_max": 16.62,
+"real_headway": 1.84,
+"a_lead_min": -0.66
+},
+{
+"id": 277,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 13.63,
+"v_max": 14.15,
+"real_headway": 1.58,
+"a_lead_min": -1.94
+},
+{
+"id": 278,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 16.45,
+"v_max": 20.5,
+"real_headway": 2.6,
+"a_lead_min": -0.37
+},
+{
+"id": 279,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 10.43,
+"v_max": 15.12,
+"real_headway": 1.58,
+"a_lead_min": -3.55
+},
+{
+"id": 280,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 9.21,
+"v_max": 19.65,
+"real_headway": 4.02,
+"a_lead_min": -2.42
+},
+{
+"id": 281,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 29.75,
+"v_max": 30.48,
+"real_headway": 1.72,
+"a_lead_min": -0.42
+},
+{
+"id": 282,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 30.7,
+"v_max": 30.79,
+"real_headway": 1.63,
+"a_lead_min": -0.31
+},
+{
+"id": 283,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 14.21,
+"v_max": 15.22,
+"real_headway": 2.61,
+"a_lead_min": -2.26
+},
+{
+"id": 284,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 11.95,
+"v_max": 13.93,
+"real_headway": 1.36,
+"a_lead_min": -1.15
+},
+{
+"id": 285,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.2,
+"v_max": 28.6,
+"real_headway": 4.33,
+"a_lead_min": -1.17
+},
+{
+"id": 286,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 15.09,
+"v_max": 15.09,
+"real_headway": 1.75,
+"a_lead_min": -1.37
+},
+{
+"id": 287,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 14.71,
+"v_max": 16.71,
+"real_headway": 3.29,
+"a_lead_min": -0.83
+},
+{
+"id": 288,
+"group": "gas18",
+"tag": "urban",
+"n": 600,
+"v0": 4.58,
+"v_max": 17.4,
+"real_headway": 1.87,
+"a_lead_min": -0.96
+},
+{
+"id": 289,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 16.31,
+"v_max": 26.19,
+"real_headway": 1.2,
+"a_lead_min": -0.28
+},
+{
+"id": 290,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 3.06,
+"v_max": 20.3,
+"real_headway": 1.69,
+"a_lead_min": -3.06
+},
+{
+"id": 291,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": -0.0,
+"v_max": 17.55,
+"real_headway": 1.07,
+"a_lead_min": -0.39
+},
+{
+"id": 292,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 20.98,
+"v_max": 24.01,
+"real_headway": 3.12,
+"a_lead_min": -1.08
+},
+{
+"id": 293,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 10.05,
+"v_max": 15.09,
+"real_headway": 1.52,
+"a_lead_min": -1.81
+},
+{
+"id": 294,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 17.49,
+"v_max": 22.32,
+"real_headway": 1.4,
+"a_lead_min": -3.99
+},
+{
+"id": 295,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 24.21,
+"v_max": 33.68,
+"real_headway": 1.76,
+"a_lead_min": -0.37
+},
+{
+"id": 296,
+"group": "gas18",
+"tag": "cutin",
+"n": 584,
+"v0": 28.89,
+"v_max": 28.89,
+"real_headway": 2.03,
+"a_lead_min": -1.11
+},
+{
+"id": 297,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.22,
+"v_max": 33.83,
+"real_headway": 1.57,
+"a_lead_min": -1.93
+},
+{
+"id": 298,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 16.18,
+"v_max": 19.5,
+"real_headway": 1.16,
+"a_lead_min": -2.76
+},
+{
+"id": 299,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.41,
+"v_max": 32.28,
+"real_headway": 1.81,
+"a_lead_min": -1.01
+},
+{
+"id": 300,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.4,
+"v_max": 32.85,
+"real_headway": 1.46,
+"a_lead_min": -1.55
+},
+{
+"id": 301,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 31.42,
+"v_max": 33.28,
+"real_headway": 0.89,
+"a_lead_min": -0.55
+},
+{
+"id": 302,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 26.18,
+"v_max": 26.53,
+"real_headway": 1.06,
+"a_lead_min": -0.19
+},
+{
+"id": 303,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 27.72,
+"v_max": 31.36,
+"real_headway": 1.81,
+"a_lead_min": -1.68
+},
+{
+"id": 304,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 18.41,
+"v_max": 26.55,
+"real_headway": 1.96,
+"a_lead_min": -2.51
+},
+{
+"id": 305,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 20.6,
+"v_max": 20.6,
+"real_headway": 1.58,
+"a_lead_min": -0.79
+},
+{
+"id": 306,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 29.23,
+"v_max": 32.13,
+"real_headway": 2.19,
+"a_lead_min": -0.41
+},
+{
+"id": 307,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 23.22,
+"v_max": 30.2,
+"real_headway": 1.31,
+"a_lead_min": -1.92
+},
+{
+"id": 308,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 27.76,
+"v_max": 28.26,
+"real_headway": 1.47,
+"a_lead_min": -0.34
+},
+{
+"id": 309,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 13.33,
+"v_max": 13.89,
+"real_headway": 3.84,
+"a_lead_min": -2.3
+},
+{
+"id": 310,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 11.16,
+"v_max": 17.28,
+"real_headway": 3.9,
+"a_lead_min": -1.34
+},
+{
+"id": 311,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 18.15,
+"v_max": 18.15,
+"real_headway": 2.82,
+"a_lead_min": -1.81
+},
+{
+"id": 312,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 5.82,
+"v_max": 9.9,
+"real_headway": 2.01,
+"a_lead_min": -0.57
+},
+{
+"id": 313,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 30.48,
+"v_max": 32.49,
+"real_headway": 1.47,
+"a_lead_min": -0.66
+},
+{
+"id": 314,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 14.77,
+"v_max": 15.48,
+"real_headway": 3.04,
+"a_lead_min": -1.41
+},
+{
+"id": 315,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 17.53,
+"v_max": 18.5,
+"real_headway": 3.9,
+"a_lead_min": -1.75
+},
+{
+"id": 316,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 8.85,
+"v_max": 9.97,
+"real_headway": 1.92,
+"a_lead_min": -0.82
+},
+{
+"id": 317,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 584,
+"v0": -0.0,
+"v_max": 11.08,
+"real_headway": 2.41,
+"a_lead_min": -1.45
+},
+{
+"id": 318,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.0,
+"v_max": 33.9,
+"real_headway": 3.13,
+"a_lead_min": -0.76
+},
+{
+"id": 319,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 19.36,
+"v_max": 19.5,
+"real_headway": 2.95,
+"a_lead_min": -2.2
+},
+{
+"id": 320,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 584,
+"v0": 28.89,
+"v_max": 30.43,
+"real_headway": 2.77,
+"a_lead_min": -2.72
+},
+{
+"id": 321,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 4.1,
+"v_max": 14.73,
+"real_headway": 1.13,
+"a_lead_min": -1.43
+},
+{
+"id": 322,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 24.85,
+"v_max": 26.38,
+"real_headway": 1.05,
+"a_lead_min": -0.84
+},
+{
+"id": 323,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 42.71,
+"v_max": 42.71,
+"real_headway": 1.0,
+"a_lead_min": -2.67
+},
+{
+"id": 324,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 8.37,
+"v_max": 14.15,
+"real_headway": 1.06,
+"a_lead_min": -1.06
+},
+{
+"id": 325,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 7.87,
+"v_max": 11.97,
+"real_headway": 3.81,
+"a_lead_min": -2.39
+},
+{
+"id": 326,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 21.3,
+"v_max": 22.8,
+"real_headway": 3.72,
+"a_lead_min": -2.25
+},
+{
+"id": 327,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 30.27,
+"v_max": 35.8,
+"real_headway": 1.99,
+"a_lead_min": -0.2
+},
+{
+"id": 328,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 34.14,
+"v_max": 35.94,
+"real_headway": 1.5,
+"a_lead_min": -0.52
+},
+{
+"id": 329,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 31.43,
+"v_max": 36.1,
+"real_headway": 1.41,
+"a_lead_min": -0.27
+},
+{
+"id": 330,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 0.0,
+"v_max": 16.84,
+"real_headway": 1.67,
+"a_lead_min": -2.25
+},
+{
+"id": 331,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.95,
+"v_max": 29.59,
+"real_headway": 1.9,
+"a_lead_min": -1.54
+},
+{
+"id": 332,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 29.57,
+"v_max": 30.68,
+"real_headway": 1.98,
+"a_lead_min": -0.72
+},
+{
+"id": 333,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 2.54,
+"v_max": 14.41,
+"real_headway": 2.24,
+"a_lead_min": -2.43
+},
+{
+"id": 334,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 0.29,
+"v_max": 12.87,
+"real_headway": 1.77,
+"a_lead_min": -2.18
+},
+{
+"id": 335,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 32.91,
+"v_max": 32.98,
+"real_headway": 1.98,
+"a_lead_min": -0.43
+},
+{
+"id": 336,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 16.13,
+"v_max": 16.13,
+"real_headway": 1.1,
+"a_lead_min": -2.26
+},
+{
+"id": 337,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 30.28,
+"v_max": 30.79,
+"real_headway": 2.98,
+"a_lead_min": -0.81
+},
+{
+"id": 338,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 21.63,
+"v_max": 21.79,
+"real_headway": 2.87,
+"a_lead_min": -1.74
+},
+{
+"id": 339,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 28.0,
+"v_max": 32.15,
+"real_headway": 2.5,
+"a_lead_min": -0.67
+},
+{
+"id": 340,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 6.58,
+"v_max": 17.0,
+"real_headway": 3.88,
+"a_lead_min": -1.76
+},
+{
+"id": 341,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 4.14,
+"v_max": 28.47,
+"real_headway": 2.29,
+"a_lead_min": -1.06
+},
+{
+"id": 342,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 14.95,
+"v_max": 21.63,
+"real_headway": 2.93,
+"a_lead_min": -1.17
+},
+{
+"id": 343,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 35.82,
+"v_max": 35.82,
+"real_headway": 1.01,
+"a_lead_min": -1.63
+},
+{
+"id": 344,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 39.88,
+"v_max": 40.66,
+"real_headway": 2.42,
+"a_lead_min": -0.32
+},
+{
+"id": 345,
+"group": "gas18",
+"tag": "cutin",
+"n": 585,
+"v0": 37.12,
+"v_max": 38.65,
+"real_headway": 2.24,
+"a_lead_min": -1.11
+},
+{
+"id": 346,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 33.73,
+"v_max": 33.75,
+"real_headway": 1.67,
+"a_lead_min": -1.2
+},
+{
+"id": 347,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 27.09,
+"v_max": 37.56,
+"real_headway": 0.89,
+"a_lead_min": -0.24
+},
+{
+"id": 348,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 19.6,
+"v_max": 19.6,
+"real_headway": 1.86,
+"a_lead_min": -2.15
+},
+{
+"id": 349,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 38.03,
+"v_max": 38.03,
+"real_headway": 2.17,
+"a_lead_min": -1.83
+},
+{
+"id": 350,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 6.57,
+"v_max": 17.02,
+"real_headway": 2.14,
+"a_lead_min": -2.39
+},
+{
+"id": 351,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 17.89,
+"v_max": 23.68,
+"real_headway": 2.12,
+"a_lead_min": -1.84
+},
+{
+"id": 352,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 7.02,
+"v_max": 16.86,
+"real_headway": 1.8,
+"a_lead_min": -0.75
+},
+{
+"id": 353,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 15.21,
+"v_max": 29.34,
+"real_headway": 1.37,
+"a_lead_min": -0.2
+},
+{
+"id": 354,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 15.77,
+"v_max": 16.47,
+"real_headway": 2.0,
+"a_lead_min": -2.29
+},
+{
+"id": 355,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 19.41,
+"v_max": 19.41,
+"real_headway": 4.68,
+"a_lead_min": -1.43
+},
+{
+"id": 356,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 23.25,
+"v_max": 23.44,
+"real_headway": 2.44,
+"a_lead_min": -1.94
+},
+{
+"id": 357,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 23.37,
+"v_max": 26.08,
+"real_headway": 2.83,
+"a_lead_min": -1.22
+},
+{
+"id": 358,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 15.26,
+"v_max": 18.32,
+"real_headway": 2.07,
+"a_lead_min": -0.36
+},
+{
+"id": 359,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 21.94,
+"v_max": 24.71,
+"real_headway": 3.57,
+"a_lead_min": -1.13
+},
+{
+"id": 360,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 17.89,
+"real_headway": 2.71,
+"a_lead_min": -0.54
+},
+{
+"id": 361,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 16.92,
+"v_max": 21.6,
+"real_headway": 2.36,
+"a_lead_min": -2.59
+},
+{
+"id": 362,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 18.59,
+"v_max": 21.98,
+"real_headway": 5.41,
+"a_lead_min": -2.35
+},
+{
+"id": 363,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 6.69,
+"v_max": 20.17,
+"real_headway": 3.15,
+"a_lead_min": -0.64
+},
+{
+"id": 364,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 3.25,
+"v_max": 14.38,
+"real_headway": 3.32,
+"a_lead_min": -2.52
+},
+{
+"id": 365,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 13.52,
+"v_max": 17.55,
+"real_headway": 3.63,
+"a_lead_min": -1.56
+},
+{
+"id": 366,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 17.25,
+"v_max": 19.86,
+"real_headway": 3.74,
+"a_lead_min": -0.71
+},
+{
+"id": 367,
+"group": "gas18",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 0.0,
+"v_max": 17.11,
+"real_headway": 3.74,
+"a_lead_min": -1.89
+},
+{
+"id": 368,
+"group": "gas18",
+"tag": "urban",
+"n": 584,
+"v0": 16.87,
+"v_max": 21.56,
+"real_headway": 2.08,
+"a_lead_min": -0.35
+},
+{
+"id": 369,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.45,
+"v_max": 29.05,
+"real_headway": 4.6,
+"a_lead_min": -0.26
+},
+{
+"id": 370,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 15.73,
+"v_max": 29.24,
+"real_headway": 4.38,
+"a_lead_min": -0.3
+},
+{
+"id": 371,
+"group": "gas18",
+"tag": "lead_brake",
+"n": 585,
+"v0": 28.13,
+"v_max": 28.32,
+"real_headway": 2.99,
+"a_lead_min": -2.01
+},
+{
+"id": 372,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 11.97,
+"v_max": 18.17,
+"real_headway": 1.79,
+"a_lead_min": -0.82
+},
+{
+"id": 373,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 2.16,
+"v_max": 11.97,
+"real_headway": 1.74,
+"a_lead_min": -1.09
+},
+{
+"id": 374,
+"group": "gas18",
+"tag": "highway",
+"n": 585,
+"v0": 28.01,
+"v_max": 28.51,
+"real_headway": 3.26,
+"a_lead_min": -0.46
+},
+{
+"id": 375,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 9.51,
+"v_max": 15.24,
+"real_headway": 4.85,
+"a_lead_min": -0.87
+},
+{
+"id": 376,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 1.29,
+"v_max": 15.49,
+"real_headway": 1.72,
+"a_lead_min": -0.5
+},
+{
+"id": 377,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 19.41,
+"v_max": 23.41,
+"real_headway": 3.51,
+"a_lead_min": -0.35
+},
+{
+"id": 378,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 21.58,
+"v_max": 21.58,
+"real_headway": 1.14,
+"a_lead_min": -1.02
+},
+{
+"id": 379,
+"group": "gas18",
+"tag": "highway",
+"n": 584,
+"v0": 29.06,
+"v_max": 29.35,
+"real_headway": 0.95,
+"a_lead_min": -0.17
+},
+{
+"id": 380,
+"group": "gas18",
+"tag": "urban",
+"n": 585,
+"v0": 18.16,
+"v_max": 18.16,
+"real_headway": 1.41,
+"a_lead_min": -0.28
+},
+{
+"id": 381,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 1.19,
+"v_max": 10.8,
+"real_headway": 1.94,
+"a_lead_min": -1.21
+},
+{
+"id": 382,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 4.18,
+"v_max": 11.29,
+"real_headway": 2.26,
+"a_lead_min": -2.5
+},
+{
+"id": 383,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 9.8,
+"v_max": 10.69,
+"real_headway": 7.53,
+"a_lead_min": -1.39
+},
+{
+"id": 384,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 6.47,
+"v_max": 12.77,
+"real_headway": 5.97,
+"a_lead_min": -0.84
+},
+{
+"id": 385,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 11.01,
+"v_max": 14.35,
+"real_headway": 7.09,
+"a_lead_min": -2.03
+},
+{
+"id": 386,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 584,
+"v0": 9.74,
+"v_max": 14.04,
+"real_headway": 5.42,
+"a_lead_min": -1.43
+},
+{
+"id": 387,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 2.2,
+"v_max": 5.46,
+"real_headway": null,
+"a_lead_min": -1.03
+},
+{
+"id": 388,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 16.06,
+"v_max": 16.06,
+"real_headway": 1.95,
+"a_lead_min": -1.0
+},
+{
+"id": 389,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 12.72,
+"v_max": 14.85,
+"real_headway": 3.16,
+"a_lead_min": -0.41
+},
+{
+"id": 390,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 13.77,
+"v_max": 14.68,
+"real_headway": 4.12,
+"a_lead_min": -2.51
+},
+{
+"id": 391,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 8.85,
+"v_max": 11.81,
+"real_headway": 1.43,
+"a_lead_min": -1.99
+},
+{
+"id": 392,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 5.82,
+"v_max": 14.4,
+"real_headway": 3.41,
+"a_lead_min": -1.96
+},
+{
+"id": 393,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 10.99,
+"v_max": 15.31,
+"real_headway": 1.92,
+"a_lead_min": -1.42
+},
+{
+"id": 394,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 15.43,
+"v_max": 15.6,
+"real_headway": 1.71,
+"a_lead_min": -1.72
+},
+{
+"id": 395,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 0.9,
+"v_max": 12.17,
+"real_headway": 1.8,
+"a_lead_min": -1.36
+},
+{
+"id": 396,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 9.75,
+"v_max": 11.51,
+"real_headway": 3.82,
+"a_lead_min": -1.44
+},
+{
+"id": 397,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 7.71,
+"v_max": 12.41,
+"real_headway": 4.71,
+"a_lead_min": -2.35
+},
+{
+"id": 398,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 8.33,
+"v_max": 12.74,
+"real_headway": 3.27,
+"a_lead_min": -0.3
+},
+{
+"id": 399,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 15.02,
+"v_max": 16.77,
+"real_headway": 3.08,
+"a_lead_min": -1.6
+},
+{
+"id": 400,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": -0.0,
+"v_max": 14.15,
+"real_headway": 1.06,
+"a_lead_min": -1.79
+},
+{
+"id": 401,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 13.4,
+"v_max": 14.04,
+"real_headway": 1.17,
+"a_lead_min": -2.61
+},
+{
+"id": 402,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 13.22,
+"v_max": 17.46,
+"real_headway": 0.76,
+"a_lead_min": -1.1
+},
+{
+"id": 403,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 12.41,
+"real_headway": 1.1,
+"a_lead_min": -1.21
+},
+{
+"id": 404,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 12.25,
+"real_headway": 0.83,
+"a_lead_min": -1.55
+},
+{
+"id": 405,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 18.32,
+"v_max": 20.93,
+"real_headway": 2.66,
+"a_lead_min": -2.69
+},
+{
+"id": 406,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": -0.0,
+"v_max": 13.17,
+"real_headway": 1.37,
+"a_lead_min": -1.48
+},
+{
+"id": 407,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 4.55,
+"v_max": 10.52,
+"real_headway": 1.16,
+"a_lead_min": -1.4
+},
+{
+"id": 408,
+"group": "tw",
+"tag": "urban",
+"n": 584,
+"v0": 10.98,
+"v_max": 12.57,
+"real_headway": 3.01,
+"a_lead_min": -1.8
+},
+{
+"id": 409,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 7.43,
+"v_max": 16.31,
+"real_headway": 2.51,
+"a_lead_min": -1.46
+},
+{
+"id": 410,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 12.54,
+"v_max": 20.8,
+"real_headway": 4.32,
+"a_lead_min": -1.03
+},
+{
+"id": 411,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 3.84,
+"v_max": 12.96,
+"real_headway": 1.28,
+"a_lead_min": -1.32
+},
+{
+"id": 412,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 21.29,
+"v_max": 21.31,
+"real_headway": 1.5,
+"a_lead_min": -0.88
+},
+{
+"id": 413,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 12.32,
+"v_max": 20.92,
+"real_headway": 4.56,
+"a_lead_min": -1.87
+},
+{
+"id": 414,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 2.15,
+"v_max": 11.45,
+"real_headway": 1.24,
+"a_lead_min": -3.22
+},
+{
+"id": 415,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 8.46,
+"v_max": 11.97,
+"real_headway": 1.17,
+"a_lead_min": -1.93
+},
+{
+"id": 416,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 12.96,
+"v_max": 17.1,
+"real_headway": 1.64,
+"a_lead_min": -2.65
+},
+{
+"id": 417,
+"group": "tw",
+"tag": "cutin",
+"n": 585,
+"v0": 25.29,
+"v_max": 26.27,
+"real_headway": 1.43,
+"a_lead_min": -2.22
+},
+{
+"id": 418,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 25.97,
+"v_max": 29.47,
+"real_headway": 1.81,
+"a_lead_min": -1.68
+},
+{
+"id": 419,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 1.96,
+"v_max": 8.95,
+"real_headway": 1.97,
+"a_lead_min": -1.05
+},
+{
+"id": 420,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 0.38,
+"v_max": 14.76,
+"real_headway": 1.6,
+"a_lead_min": -2.18
+},
+{
+"id": 421,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 15.66,
+"v_max": 19.76,
+"real_headway": 2.05,
+"a_lead_min": -0.51
+},
+{
+"id": 422,
+"group": "tw",
+"tag": "urban",
+"n": 584,
+"v0": 18.86,
+"v_max": 25.67,
+"real_headway": 1.5,
+"a_lead_min": -1.29
+},
+{
+"id": 423,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 26.2,
+"v_max": 26.21,
+"real_headway": 1.61,
+"a_lead_min": -2.11
+},
+{
+"id": 424,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 21.11,
+"v_max": 23.84,
+"real_headway": 0.72,
+"a_lead_min": -0.84
+},
+{
+"id": 425,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 21.08,
+"v_max": 26.74,
+"real_headway": 1.32,
+"a_lead_min": -0.48
+},
+{
+"id": 426,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 3.76,
+"v_max": 13.16,
+"real_headway": 3.05,
+"a_lead_min": -1.34
+},
+{
+"id": 427,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 13.39,
+"v_max": 13.59,
+"real_headway": 1.68,
+"a_lead_min": -3.78
+},
+{
+"id": 428,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": -0.0,
+"v_max": 13.54,
+"real_headway": 0.85,
+"a_lead_min": -1.18
+},
+{
+"id": 429,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 8.04,
+"v_max": 16.27,
+"real_headway": 2.01,
+"a_lead_min": -2.56
+},
+{
+"id": 430,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 22.06,
+"v_max": 28.97,
+"real_headway": 0.58,
+"a_lead_min": -0.68
+},
+{
+"id": 431,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 25.01,
+"v_max": 26.65,
+"real_headway": 1.13,
+"a_lead_min": -0.46
+},
+{
+"id": 432,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 23.27,
+"v_max": 24.41,
+"real_headway": 1.33,
+"a_lead_min": -1.75
+},
+{
+"id": 433,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 13.74,
+"v_max": 14.69,
+"real_headway": 1.71,
+"a_lead_min": -2.98
+},
+{
+"id": 434,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 19.52,
+"v_max": 28.55,
+"real_headway": 1.55,
+"a_lead_min": -0.56
+},
+{
+"id": 435,
+"group": "tw",
+"tag": "urban",
+"n": 584,
+"v0": 9.84,
+"v_max": 14.35,
+"real_headway": 1.62,
+"a_lead_min": -0.64
+},
+{
+"id": 436,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 29.33,
+"v_max": 31.91,
+"real_headway": 1.47,
+"a_lead_min": -0.51
+},
+{
+"id": 437,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 14.87,
+"v_max": 21.36,
+"real_headway": 2.81,
+"a_lead_min": -1.92
+},
+{
+"id": 438,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 30.85,
+"v_max": 30.87,
+"real_headway": 1.46,
+"a_lead_min": -0.39
+},
+{
+"id": 439,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 17.44,
+"v_max": 20.99,
+"real_headway": 1.99,
+"a_lead_min": -3.41
+},
+{
+"id": 440,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 22.92,
+"v_max": 22.93,
+"real_headway": 1.58,
+"a_lead_min": -0.56
+},
+{
+"id": 441,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 15.34,
+"v_max": 27.44,
+"real_headway": 1.56,
+"a_lead_min": -0.33
+},
+{
+"id": 442,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 24.96,
+"v_max": 29.6,
+"real_headway": 1.42,
+"a_lead_min": -3.31
+},
+{
+"id": 443,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 24.28,
+"v_max": 24.97,
+"real_headway": 1.22,
+"a_lead_min": -1.26
+},
+{
+"id": 444,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 12.68,
+"v_max": 12.68,
+"real_headway": 1.14,
+"a_lead_min": -1.57
+},
+{
+"id": 445,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 0.0,
+"v_max": 5.38,
+"real_headway": null,
+"a_lead_min": -1.41
+},
+{
+"id": 446,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 13.69,
+"v_max": 13.69,
+"real_headway": 1.94,
+"a_lead_min": -2.3
+},
+{
+"id": 447,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": -0.0,
+"v_max": 11.95,
+"real_headway": 2.25,
+"a_lead_min": -1.8
+},
+{
+"id": 448,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 9.14,
+"v_max": 14.12,
+"real_headway": 1.63,
+"a_lead_min": -2.64
+},
+{
+"id": 449,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 584,
+"v0": 13.8,
+"v_max": 16.96,
+"real_headway": 2.15,
+"a_lead_min": -1.51
+},
+{
+"id": 450,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 24.4,
+"v_max": 26.93,
+"real_headway": 1.51,
+"a_lead_min": -0.63
+},
+{
+"id": 451,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 26.81,
+"v_max": 26.9,
+"real_headway": 2.18,
+"a_lead_min": -0.37
+},
+{
+"id": 452,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 9.93,
+"v_max": 21.53,
+"real_headway": 2.18,
+"a_lead_min": -0.52
+},
+{
+"id": 453,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 17.66,
+"v_max": 17.74,
+"real_headway": 2.3,
+"a_lead_min": -0.68
+},
+{
+"id": 454,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 22.83,
+"v_max": 27.3,
+"real_headway": 2.3,
+"a_lead_min": -0.39
+},
+{
+"id": 455,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 25.46,
+"v_max": 25.67,
+"real_headway": 2.65,
+"a_lead_min": -2.55
+},
+{
+"id": 456,
+"group": "tw",
+"tag": "stop_and_go",
+"n": 585,
+"v0": 8.07,
+"v_max": 9.71,
+"real_headway": 2.5,
+"a_lead_min": -1.32
+},
+{
+"id": 457,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 25.71,
+"v_max": 26.41,
+"real_headway": 2.29,
+"a_lead_min": -1.26
+},
+{
+"id": 458,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 22.61,
+"v_max": 25.55,
+"real_headway": 2.96,
+"a_lead_min": -0.61
+},
+{
+"id": 459,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 16.87,
+"v_max": 25.44,
+"real_headway": 2.1,
+"a_lead_min": -0.64
+},
+{
+"id": 460,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 20.8,
+"v_max": 21.99,
+"real_headway": 2.3,
+"a_lead_min": -0.18
+},
+{
+"id": 461,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 26.41,
+"v_max": 27.25,
+"real_headway": 2.06,
+"a_lead_min": -0.39
+},
+{
+"id": 462,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 17.76,
+"v_max": 20.35,
+"real_headway": 1.93,
+"a_lead_min": -0.51
+},
+{
+"id": 463,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 24.08,
+"v_max": 25.43,
+"real_headway": 1.8,
+"a_lead_min": -0.97
+},
+{
+"id": 464,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 6.06,
+"v_max": 13.03,
+"real_headway": 1.7,
+"a_lead_min": -0.59
+},
+{
+"id": 465,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 24.65,
+"v_max": 24.65,
+"real_headway": 1.79,
+"a_lead_min": -0.61
+},
+{
+"id": 466,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 19.44,
+"v_max": 20.46,
+"real_headway": 1.7,
+"a_lead_min": -0.38
+},
+{
+"id": 467,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 11.28,
+"v_max": 12.71,
+"real_headway": 1.88,
+"a_lead_min": -1.09
+},
+{
+"id": 468,
+"group": "tw",
+"tag": "lead_brake",
+"n": 585,
+"v0": 21.38,
+"v_max": 21.45,
+"real_headway": 4.67,
+"a_lead_min": -2.3
+},
+{
+"id": 469,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 23.19,
+"v_max": 27.21,
+"real_headway": 1.73,
+"a_lead_min": -0.45
+},
+{
+"id": 470,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 6.95,
+"v_max": 13.04,
+"real_headway": 1.97,
+"a_lead_min": -1.03
+},
+{
+"id": 471,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 13.83,
+"v_max": 25.81,
+"real_headway": 2.65,
+"a_lead_min": -0.79
+},
+{
+"id": 472,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 1.68,
+"v_max": 10.32,
+"real_headway": 2.69,
+"a_lead_min": -1.22
+},
+{
+"id": 473,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 25.73,
+"v_max": 27.41,
+"real_headway": 3.88,
+"a_lead_min": -0.72
+},
+{
+"id": 474,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 26.64,
+"v_max": 26.64,
+"real_headway": 2.31,
+"a_lead_min": -1.15
+},
+{
+"id": 475,
+"group": "tw",
+"tag": "lead_brake",
+"n": 584,
+"v0": 5.93,
+"v_max": 13.03,
+"real_headway": 6.69,
+"a_lead_min": -3.44
+},
+{
+"id": 476,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 23.3,
+"v_max": 24.37,
+"real_headway": 2.02,
+"a_lead_min": -0.45
+},
+{
+"id": 477,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 12.58,
+"v_max": 13.87,
+"real_headway": 4.94,
+"a_lead_min": -1.44
+},
+{
+"id": 478,
+"group": "tw",
+"tag": "highway",
+"n": 585,
+"v0": 24.76,
+"v_max": 26.92,
+"real_headway": 3.02,
+"a_lead_min": -0.83
+},
+{
+"id": 479,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 14.32,
+"v_max": 18.78,
+"real_headway": 2.84,
+"a_lead_min": -0.25
+},
+{
+"id": 480,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 12.29,
+"v_max": 22.56,
+"real_headway": 3.34,
+"a_lead_min": -0.1
+},
+{
+"id": 481,
+"group": "tw",
+"tag": "urban",
+"n": 585,
+"v0": 4.29,
+"v_max": 16.88,
+"real_headway": 2.35,
+"a_lead_min": -1.1
+}
+]
