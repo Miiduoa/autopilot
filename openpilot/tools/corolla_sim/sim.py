@@ -41,6 +41,7 @@ from openpilot.tools.corolla_sim.simulated_car import Driver, SimulatedCorolla
 LEAD_T = np.asarray(ModelConstants.LEAD_T_IDXS)
 PLAN_T = np.asarray(ModelConstants.T_IDXS)
 VISION_LATENCY = 0.2  # s, age of what the model knows about a lead's speed
+GPS_FIX = log.GpsLocationData(hasFix=True, unixTimestampMillis=1_800_000_000_000)  # a fix carries wall-clock time, here some day in 2027
 MODEL_DECIMATION = int(round(DT_MDL / DT_CTRL))
 CAR_LENGTH = 4.63  # m, 12th generation Corolla sedan
 
@@ -336,7 +337,7 @@ class ClosedLoop:
                                                         forceDecel=sc.force_decel, curvature=float(np.interp(self.car.plant.x, *sc.curvature))),
                         selfdriveState=log.SelfdriveState(personality=sc.personality, enabled=enabled),
                         vehicleParameters=log.VehicleParameters(), carControl=structs.CarControl(enabled=enabled),
-                        carStateSP=custom.CarStateSP(), liveMapDataSP=map_msg, gpsLocation=log.GpsLocationData(), gpsLocationExternal=log.GpsLocationData())
+                        carStateSP=custom.CarStateSP(), liveMapDataSP=map_msg, gpsLocation=GPS_FIX, gpsLocationExternal=GPS_FIX)
         # the planner compares this stamp with the real monotonic clock
         plan_sm.logMonoTime['liveMapDataSP'] = int((time.monotonic() - map_age) * 1e9)
         self.planner.update(plan_sm)

@@ -9,7 +9,7 @@ vehicle to the ACC_CONTROL.ACCEL_CMD that openpilot sent. See docs/altis/SIMULAT
   -------------------------------------------------------  -----------------------------
   braking:      delay + lag of about 0.15 - 0.20 s          delay 0.05 s + lag 0.15 s
   accelerating: delay + lag of about 0.30 - 0.40 s          delay 0.05 s + lag 0.30 s
-  steady state: the car does what is asked (gain 1.0-1.08)  gain 1.0
+  steady state: slightly more than asked (1.04 - 1.14 x)    gain 1.0
   pulling away: 0.7 - 0.9 s from request to first movement  0.75 s
   at a stop:    PCM stays in state 8, holds with brakes     same
 
