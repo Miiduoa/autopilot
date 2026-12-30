@@ -76,11 +76,20 @@ msgstr "駕駛輔助系統不是自動駕駛車。"
 msgid "A green border will appear around the screen whenever openpilot is engaged."
 msgstr "openpilot 啟動時，螢幕四周會出現綠色邊框。"
 
+msgid "ACTIVE"
+msgstr "運作中"
+
 msgid "ADB (Android Debug Bridge) allows connecting to your device over USB or over the network. See https://docs.comma.ai/how-to/connect-to-comma for more info."
 msgstr "ADB (Android Debug Bridge) 可透過 USB 或網路連線到您的裝置。詳情請見 https://docs.comma.ai/how-to/connect-to-comma。"
 
 msgid "ADD"
 msgstr "新增"
+
+msgid "AEB: Risk of Collision"
+msgstr "AEB：有碰撞風險"
+
+msgid "AHEAD"
+msgstr "前方"
 
 msgid "ALL TIME"
 msgstr "累計"
@@ -88,11 +97,17 @@ msgstr "累計"
 msgid "APN Setting"
 msgstr "APN 設定"
 
+msgid "Abnormal tire stiffness"
+msgstr "輪胎剛性異常"
+
 msgid "Acknowledge Excessive Actuation"
 msgstr "確認過度作動"
 
 msgid "Actuator Delay:"
 msgstr "致動器延遲："
+
+msgid "Adaptive Cruise Disabled"
+msgstr "主動式定速巡航已停用"
 
 msgid "Adds a gentle nudge toward lane center on top of the model's own steering, stronger when lane lines are clear. Yields around obstacles. Not available with the Default model."
 msgstr "在模型本身的轉向之外，再加上一點朝車道中央的修正；車道線越清楚，修正越強。遇到障礙物時會讓開。預設模型無法使用此功能。"
@@ -111,6 +126,9 @@ msgstr "調整最高速度"
 
 msgid "Adjust the software delay when Live Learning Steer Delay is toggled off. The default software delay value is 0.2"
 msgstr "「即時學習轉向延遲」關閉時，調整軟體延遲。軟體延遲的預設值為 0.2"
+
+msgid "Adjusting to {} speed limit"
+msgstr "正在調整至速限 {}"
 
 msgid "Advanced"
 msgstr "進階"
@@ -142,8 +160,14 @@ msgstr "路徑兩旁，車道線以白色顯示，道路邊緣以紅色顯示。
 msgid "Always On"
 msgstr "持續開機"
 
+msgid "Always keep hands on wheel and eyes on road"
+msgstr "雙手請握方向盤，眼睛注視路面"
+
 msgid "Always-On Driver Monitoring"
 msgstr "持續啟用駕駛監控"
+
+msgid "Angle offset too high (Offset: {}°)"
+msgstr "角度偏移過大（偏移：{}°）"
 
 msgid "Apply a custom timeout for settings UI.<br>This is the time after which settings UI closes automatically if user is not interacting with the screen."
 msgstr "為設定介面套用自訂的逾時時間。<br>使用者沒有操作螢幕超過這段時間後，設定介面會自動關閉。"
@@ -193,8 +217,20 @@ msgstr "打方向燈自動變換車道"
 msgid "Auto Lane Change: Delay with Blind Spot"
 msgstr "自動變換車道：盲點有車時延後"
 
+msgid "Auto adjusting to last speed limit"
+msgstr "自動調整至上一個速限"
+
+msgid "Auto adjusting to speed limit"
+msgstr "自動調整至速限"
+
+msgid "Automatic Lane Centering is OFF"
+msgstr "自動車道置中已關閉"
+
 msgid "Avoid construction barriers, cones, or pedestrians."
 msgstr "閃避施工圍欄、交通錐或行人。"
+
+msgid "BRAKE!"
+msgstr "煞車！"
 
 msgid "Back"
 msgstr "返回"
@@ -211,6 +247,9 @@ msgstr "備份失敗"
 msgid "Backup Settings"
 msgstr "備份設定"
 
+msgid "Be ready to take over at any time"
+msgstr "請隨時準備接手"
+
 msgid "Become a comma prime member at connect.comma.ai"
 msgstr "前往 connect.comma.ai 成為 comma prime 會員"
 
@@ -225,6 +264,18 @@ msgstr "開始訓練"
 
 msgid "Big Model"
 msgstr "大模型"
+
+msgid "Big Model Failed"
+msgstr "大模型載入失敗"
+
+msgid "Big Model Failed "
+msgstr "大模型載入失敗"
+
+msgid "Big Model Loading"
+msgstr "大模型載入中"
+
+msgid "Big Model Ready"
+msgstr "大模型已就緒"
 
 msgid "Big model unavailable until the next drive."
 msgstr "大模型在下次行駛前無法使用。"
@@ -253,6 +304,9 @@ msgstr "藍牙未能啟動"
 msgid "Bluetooth is off. Turn Bluetooth on to connect a phone."
 msgstr "藍牙已關閉。請開啟藍牙以連接手機。"
 
+msgid "Bookmark Saved"
+msgstr "已儲存書籤"
+
 msgid "Bookmark connect.comma.ai to your home screen to use it like an app"
 msgstr "將 connect.comma.ai 加到主畫面，像 App 一樣使用"
 
@@ -262,8 +316,20 @@ msgstr "在您踩下煞車踏板或按下車上的取消鍵之前，轉向與前
 msgid "Bottom"
 msgstr "下方"
 
+msgid "Brake Hold Active"
+msgstr "煞車保持作動中"
+
 msgid "Braking or pressing cancel disengages speed control."
 msgstr "踩煞車或按取消鍵會解除速度控制。"
+
+msgid "CAN Bus Disconnected"
+msgstr "CAN Bus 已斷線"
+
+msgid "CAN Bus Disconnected: Check Connections"
+msgstr "CAN Bus 已斷線：請檢查接線"
+
+msgid "CAN Bus Disconnected: Likely Faulty Cable"
+msgstr "CAN Bus 已斷線：線材可能故障"
 
 msgid "CHANGE"
 msgstr "變更"
@@ -283,14 +349,50 @@ msgstr "連線"
 msgid "CONNECTING..."
 msgstr "連線中..."
 
+msgid "Calibrating"
+msgstr "校正中"
+
+msgid "Calibrating: {}%"
+msgstr "校正中：{}%"
+
+msgid "Calibration Incomplete"
+msgstr "校正未完成"
+
+msgid "Calibration Invalid"
+msgstr "校正無效"
+
+msgid "Calibration Invalid: Remount Device & Recalibrate"
+msgstr "校正無效：請重新安裝裝置並重新校正"
+
+msgid "Calibration in Progress"
+msgstr "校正進行中"
+
+msgid "Camera Frame Rate Low"
+msgstr "相機幀率過低"
+
+msgid "Camera Frame Rate Low: Reboot Your Device"
+msgstr "相機幀率過低：請重新啟動裝置"
+
+msgid "Camera Malfunction"
+msgstr "相機故障"
+
+msgid "Camera Malfunction: Reboot Your Device"
+msgstr "相機故障：請重新啟動裝置"
+
 msgid "Cancel"
 msgstr "取消"
 
 msgid "Cancel Download"
 msgstr "取消下載"
 
+msgid "Cancel Pressed"
+msgstr "已按下取消鍵"
+
 msgid "Cancel Verification"
 msgstr "取消驗證"
+
+msgid "Car Detected in Blindspot"
+msgstr "盲點偵測到車輛"
 
 msgid "Car First"
 msgstr "車輛優先"
@@ -298,11 +400,23 @@ msgstr "車輛優先"
 msgid "Car First: Use Speed Limit data from Car if available, else use from OpenStreetMaps"
 msgstr "車輛優先：優先使用車輛提供的速限資料，沒有時改用 OpenStreetMap"
 
+msgid "Car Not Ready"
+msgstr "車輛尚未就緒"
+
 msgid "Car Only"
 msgstr "僅車輛"
 
 msgid "Car Only: Use Speed Limit data only from Car"
 msgstr "僅車輛：只使用車輛提供的速限資料"
+
+msgid "Car Unrecognized"
+msgstr "無法辨識車輛"
+
+msgid "Car in Blindspot"
+msgstr "盲點有車"
+
+msgid "Car not recognized. sunnypilot was unable to identify your car. It's either unsupported or its ECUs are not recognized. Please select your vehicle manually at https://www.sunnylink.ai/. Need help? Visit https://community.sunnypilot.ai/"
+msgstr "無法辨識車輛。sunnypilot 無法識別您的車輛，可能是不支援的車款，或其 ECU 無法辨識。請到 https://www.sunnylink.ai/ 手動選取車輛。需要協助嗎？請造訪 https://community.sunnypilot.ai/"
 
 msgid "Cellular Metered"
 msgstr "行動網路計量"
@@ -313,11 +427,35 @@ msgstr "變更語言"
 msgid "Change lanes with driver assistance."
 msgstr "在駕駛人的協助下變換車道。"
 
+msgid "Changing Lanes"
+msgstr "變換車道中"
+
 msgid "Changing this setting will restart sunnypilot if the car is powered on."
 msgstr "若車輛已發動，變更此設定會重新啟動 sunnypilot。"
 
 msgid "Check that both screens show the same code, then tap Allow"
 msgstr "確認兩邊螢幕顯示相同的驗證碼，再點選「允許」"
+
+msgid "Check tires, pressure, or alignment (Factor: {})"
+msgstr "請檢查輪胎、胎壓或四輪定位（係數：{}）"
+
+msgid "Chestnut USB link is slow. Check the USB cable. The current speed is %1."
+msgstr "Chestnut 的 USB 連線速度過慢。請檢查 USB 線。目前速度為 %1。"
+
+msgid "Chestnut detected! Switch to the %1 branch to use chestnut-class models."
+msgstr "偵測到 Chestnut！請切換至 %1 分支，以使用 chestnut 等級的模型。"
+
+msgid "Chestnut model error. Restart the car to retry."
+msgstr "Chestnut 模型錯誤。請重新發動車輛再試一次。"
+
+msgid "Chestnut not detected. Check USB and 12V connections, then restart the car."
+msgstr "未偵測到 Chestnut。請檢查 USB 與 12V 接線，然後重新發動車輛。"
+
+msgid "Chestnut overheated. Ensure good airflow."
+msgstr "Chestnut 過熱。請確保通風良好。"
+
+msgid "Chestnut update failed. Check the USB cable."
+msgstr "Chestnut 更新失敗。請檢查 USB 線。"
 
 msgid "Choose how Automatic Lane Centering (ALC) behaves after the brake pedal is manually pressed in sunnypilot."
 msgstr "選擇在 sunnypilot 中手動踩下煞車踏板後，自動車道置中 (ALC) 的行為。"
@@ -356,8 +494,14 @@ msgstr "綜合"
 msgid "Combined: Use combined Speed Limit data from Car & OpenStreetMaps"
 msgstr "綜合：結合車輛與 OpenStreetMap 的速限資料"
 
+msgid "Communication Issue Between Processes"
+msgstr "程序之間通訊異常"
+
 msgid "Confirm"
 msgstr "確認"
+
+msgid "Confirm Lane Change"
+msgstr "確認變換車道"
 
 msgid "Congratulations! You have completed openpilot training."
 msgstr "恭喜！您已完成 openpilot 的訓練。"
@@ -368,11 +512,26 @@ msgstr "恭喜！您已完成 sunnypilot 的訓練。"
 msgid "Connect a phone to {}"
 msgstr "將手機連接到 {}"
 
+msgid "Connect it to a good USB-C adapter and Wi-Fi."
+msgstr "並接上品質良好的 USB-C 變壓器與 Wi‑Fi。"
+
 msgid "Connect phone"
 msgstr "連接手機"
 
+msgid "Connect to the internet. sunnypilot won't automatically start until it connects to the internet to check for updates."
+msgstr "請連上網際網路。在連線檢查更新之前，sunnypilot 不會自動啟動。"
+
 msgid "Connecting phone"
 msgstr "正在連接手機"
+
+msgid "Contact comma.ai/support"
+msgstr "請聯絡 comma.ai/support"
+
+msgid "Controls Mismatch"
+msgstr "控制不一致"
+
+msgid "Controls Mismatch: Lateral"
+msgstr "控制不一致：橫向"
 
 msgid "Controls state of the device after boot/sleep."
 msgstr "設定裝置開機／休眠後的狀態。"
@@ -385,6 +544,21 @@ msgstr "國家"
 
 msgid "Cruise"
 msgstr "巡航"
+
+msgid "Cruise Canceled"
+msgstr "定速巡航已取消"
+
+msgid "Cruise Fault: Restart the Car"
+msgstr "定速巡航故障：請重新發動車輛"
+
+msgid "Cruise Fault: Restart the car to engage"
+msgstr "定速巡航故障：重新發動車輛後才能啟動"
+
+msgid "Cruise Is Off"
+msgstr "定速巡航已關閉"
+
+msgid "Cruise was on at startup"
+msgstr "開機時定速巡航已開啟"
 
 msgid "Current Version"
 msgstr "目前版本"
@@ -416,8 +590,20 @@ msgstr "刪除"
 msgid "DISABLED"
 msgstr "已停用"
 
+msgid "DISENGAGE IMMEDIATELY"
+msgstr "請立刻解除控制"
+
 msgid "DOWNLOAD"
 msgstr "下載"
+
+msgid "Dashcam Mode"
+msgstr "行車記錄器模式"
+
+msgid "Dashcam mode"
+msgstr "行車記錄器模式"
+
+msgid "Dashcam mode for unsupported car"
+msgstr "不支援的車輛：行車記錄器模式"
 
 msgid "Database Update"
 msgstr "資料庫更新"
@@ -455,6 +641,18 @@ msgstr "開發人員介面"
 msgid "Device"
 msgstr "裝置"
 
+msgid "Device Remount Detected: Recalibrating"
+msgstr "偵測到裝置重新安裝：重新校正中"
+
+msgid "Device mount changed. sunnypilot detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield."
+msgstr "裝置安裝位置已變動。sunnypilot 偵測到裝置的安裝位置有變化。請確認裝置已完全卡入支架，且支架牢固地黏在擋風玻璃上。"
+
+msgid "Device not registered. This device failed to register with comma.ai, so it won't connect or upload to comma.ai servers and receives no support. If you purchased it at comma.ai/shop, open a ticket at comma.ai/support."
+msgstr "裝置未註冊。此裝置未能向 comma.ai 註冊，因此不會連線或上傳至 comma.ai 伺服器，也無法獲得支援。若您是在 comma.ai/shop 購買，請到 comma.ai/support 開立支援單。"
+
+msgid "Device overheated. The system is cooling down before starting. Current internal component temperature: %1."
+msgstr "裝置過熱。系統會先降溫再啟動。目前內部元件溫度：%1。"
+
 msgid ""
 "Device will automatically shutdown after set time once the engine is turned off.\n"
 "(30h is the default)"
@@ -470,6 +668,9 @@ msgstr "停用更新"
 
 msgid "Disable the sunnypilot Longitudinal Control (alpha) toggle to allow Intelligent Cruise Button Management."
 msgstr "請關閉「sunnypilot 縱向控制 (Alpha)」開關，才能使用智慧定速按鍵管理。"
+
+msgid "Disable your car's stock LKAS to engage"
+msgstr "請關閉車輛的原廠 LKAS 以啟動"
 
 msgid "Disengage"
 msgstr "解除"
@@ -534,6 +735,9 @@ msgstr "分心駕駛"
 msgid "Dongle ID"
 msgstr "裝置 ID"
 
+msgid "Door Open"
+msgstr "車門未關"
+
 msgid "Download"
 msgstr "下載"
 
@@ -545,6 +749,15 @@ msgstr "正在下載地圖"
 
 msgid "Downloading Maps..."
 msgstr "正在下載地圖..."
+
+msgid "Drive Above {}"
+msgstr "請以高於 {} 的車速行駛"
+
+msgid "Drive above {} to engage"
+msgstr "車速高於 {} 才能啟動"
+
+msgid "Drive to Calibrate"
+msgstr "請行駛以進行校正"
 
 msgid "Driver Camera"
 msgstr "車內鏡頭"
@@ -558,11 +771,20 @@ msgstr "駕駛人分心"
 msgid "Driver Monitoring"
 msgstr "駕駛監控"
 
+msgid "Driver Unresponsive"
+msgstr "駕駛人無回應"
+
 msgid "Drives"
 msgstr "行駛次數"
 
+msgid "Driving Model Lagging"
+msgstr "駕駛模型延遲"
+
 msgid "Driving Personality"
 msgstr "駕駛風格"
+
+msgid "Driving Personality: {}"
+msgstr "駕駛風格：{}"
 
 msgid "Dynamic"
 msgstr "動態"
@@ -579,6 +801,15 @@ msgstr "ETH"
 msgid "Early Access: Become a sunnypilot Sponsor"
 msgstr "搶先體驗：成為 sunnypilot 贊助者"
 
+msgid "Electronic Stability Control Active"
+msgstr "電子穩定控制作動中"
+
+msgid "Electronic Stability Control Disabled"
+msgstr "電子穩定控制已停用"
+
+msgid "Emergency Braking: Risk of Collision"
+msgstr "緊急煞車：有碰撞風險"
+
 msgid "Enable"
 msgstr "啟用"
 
@@ -591,6 +822,9 @@ msgstr "請在「裝置」頁面啟用「強制待機」，或將車輛熄火後
 msgid "Enable ADB"
 msgstr "啟用 ADB"
 
+msgid "Enable Adaptive Cruise to Engage"
+msgstr "請開啟主動式定速巡航以啟動"
+
 msgid "Enable Always Offroad"
 msgstr "啟用強制待機"
 
@@ -599,6 +833,9 @@ msgstr "啟用自訂調校"
 
 msgid "Enable Lane Departure Warnings"
 msgstr "啟用偏離車道警示"
+
+msgid "Enable Main Switch to Engage"
+msgstr "請開啟主開關以啟動"
 
 msgid "Enable Roaming"
 msgstr "啟用漫遊"
@@ -645,6 +882,9 @@ msgstr "啟用後，車輛會學習並調整轉向反應時間。停用則使用
 msgid "Enable this to enforce sunnypilot to steer with Torque lateral control."
 msgstr "啟用後，強制 sunnypilot 以扭矩橫向控制來轉向。"
 
+msgid "Enable your car's LKAS to engage"
+msgstr "請開啟車輛的 LKAS 以啟動"
+
 msgid "Enables custom tuning for Torque lateral control. Modifying Lateral Acceleration Factor and Friction below will override the offline values indicated in the YAML files within \"opendbc/car/torque_data\". The values will also be used live when \"Manual Real-Time Tuning\" toggle is enabled."
 msgstr "啟用扭矩橫向控制的自訂調校。修改下方的橫向加速度係數與摩擦力，會覆蓋「opendbc/car/torque_data」內 YAML 檔所列的離線數值。開啟「手動即時調校」時，這些數值也會即時套用。"
 
@@ -681,6 +921,9 @@ msgstr "啟動與操作 sunnypilot"
 msgid "Enhanced Blind Spot Monitoring (Alpha)"
 msgstr "強化盲點偵測 (Alpha)"
 
+msgid "Ensure road ahead is clear"
+msgstr "請確認前方道路淨空"
+
 msgid "Enter APN"
 msgstr "輸入 APN"
 
@@ -711,6 +954,12 @@ msgstr "錯誤記錄"
 msgid "Error: Invalid download. Retry."
 msgstr "錯誤：下載無效，請重試。"
 
+msgid "Excessive %1 actuation. This was detected on your last drive. Please visit https://community.sunnypilot.ai/ and share your device's Dongle ID for troubleshooting."
+msgstr "偵測到過度的%1作動。這是在您上次行駛時偵測到的。請造訪 https://community.sunnypilot.ai/ 並提供裝置的 Dongle ID 以便排查問題。"
+
+msgid "Excessive Actuation"
+msgstr "過度作動"
+
 msgid "Exit Always Offroad"
 msgstr "退出強制待機"
 
@@ -729,6 +978,9 @@ msgstr "取得中..."
 msgid "FORGETTING..."
 msgstr "正在遺忘..."
 
+msgid "Fan Malfunction"
+msgstr "風扇故障"
+
 msgid "Favorites"
 msgstr "我的最愛"
 
@@ -741,11 +993,20 @@ msgstr "完成設定"
 msgid "Finish Training"
 msgstr "完成訓練"
 
+msgid "Finish setup. Pair your device with comma connect to view recent drives and bookmarked routes."
+msgstr "完成設定。將裝置與 comma connect 配對，即可查看最近的行駛紀錄與加上書籤的路段。"
+
 msgid "Firehose"
 msgstr "資料洪流"
 
 msgid "Firehose Mode"
 msgstr "Firehose 模式"
+
+msgid "Firehose Mode can also work while you're driving if connected to a hotspot or unlimited SIM card."
+msgstr "若連線至熱點或使用不限流量的 SIM 卡，Firehose 模式在行駛中也能運作。"
+
+msgid "Firehose Mode maximizes your training data uploads to improve openpilot."
+msgstr "Firehose 模式會盡量上傳您的訓練資料，以改進 openpilot。"
 
 msgid "Fixed"
 msgstr "固定"
@@ -790,6 +1051,9 @@ msgstr ""
 "\n"
 "我執行的軟體有差別嗎？有，只有上游的 openpilot（以及特定分支）可用於訓練。"
 
+msgid "For maximum effectiveness, bring your device inside weekly."
+msgstr "為達最佳效果，請每週將裝置帶進室內一次。"
+
 msgid "For secure backup, restore, and remote configuration"
 msgstr "用於安全備份、還原與遠端設定"
 
@@ -804,6 +1068,12 @@ msgstr "摩擦力"
 
 msgid "GOOD"
 msgstr "良好"
+
+msgid "Gas: {}%, Steer: {}%"
+msgstr "油門：{}%，轉向：{}%"
+
+msgid "Gear not D"
+msgstr "排檔不在 D 檔"
 
 msgid "Getting the big model ready."
 msgstr "正在準備大模型。"
@@ -822,6 +1092,9 @@ msgstr "綠色：轉向＋速度"
 
 msgid "HIGH"
 msgstr "高"
+
+msgid "Harness Relay Malfunction"
+msgstr "線束繼電器故障"
 
 msgid "Help improve driver monitoring by including your driving data in the training data set."
 msgstr "將您的行車資料納入訓練資料，協助改善駕駛監控。"
@@ -864,6 +1137,9 @@ msgstr "我會隨時準備好接手。"
 
 msgid "I will keep my eyes on the road."
 msgstr "我會注視前方道路。"
+
+msgid "INACTIVE: connect to an unmetered network"
+msgstr "未運作：請連線至不限流量的網路"
 
 msgid "INSTALL"
 msgstr "安裝"
@@ -934,6 +1210,9 @@ msgstr "此車型目前無法使用智慧定速按鍵管理。"
 msgid "Interactivity Timeout"
 msgstr "操作逾時"
 
+msgid "Invalid LKAS setting"
+msgstr "LKAS 設定無效"
+
 msgid "It may slow for red lights and stop signs, but it may not stop."
 msgstr "它可能會在紅燈與停止標誌前減速，但不一定會停下來。"
 
@@ -946,6 +1225,9 @@ msgstr "若有問題，請加入社群論壇 https://community.sunnypilot.ai 並
 msgid "Joystick Debug Mode"
 msgstr "搖桿除錯模式"
 
+msgid "Joystick Mode"
+msgstr "搖桿模式"
+
 msgid "KM"
 msgstr "公里"
 
@@ -955,11 +1237,23 @@ msgstr "請記住，它無法判斷變換車道是否安全，這是您的責任
 msgid "Keep in mind that openpilot will not recognize certain scenarios including construction zones, close cut-ins, or pedestrians."
 msgstr "請記住，openpilot 無法辨識某些情況，包括施工區域、近距離切入或行人。"
 
+msgid "LKAS Fault: Restart the Car"
+msgstr "LKAS 故障：請重新發動車輛"
+
+msgid "LKAS Fault: Restart the car to engage"
+msgstr "LKAS 故障：重新發動車輛後才能啟動"
+
 msgid "LOADING"
 msgstr "載入中"
 
 msgid "LTE"
 msgstr "LTE"
+
+msgid "Lane Change Unavailable: Road Edge"
+msgstr "無法變換車道：道路邊緣"
+
+msgid "Lane Departure Detected"
+msgstr "偵測到偏離車道"
 
 msgid "Last checked {}"
 msgstr "上次檢查：{}"
@@ -1021,6 +1315,15 @@ msgstr "縱向操作模式"
 msgid "Looks ahead at planned steering to reduce sudden corrections, so the wheel moves more smoothly through turns. Works with Self-Tune and custom tuning. Thanks to @twilsonco for the implementation."
 msgstr "預先參考規劃中的轉向以減少突然的修正，讓方向盤在過彎時更平順。可搭配自動調校與自訂調校使用。感謝 @twilsonco 的實作。"
 
+msgid "Low Communication Rate Between Processes"
+msgstr "程序之間通訊頻率過低"
+
+msgid "Low Memory"
+msgstr "記憶體不足"
+
+msgid "Low Memory: Reboot Your Device"
+msgstr "記憶體不足：請重新啟動裝置"
+
 msgid "MADS Screen Activation"
 msgstr "以車機螢幕切換 MADS"
 
@@ -1047,6 +1350,12 @@ msgstr "與前車保持安全距離。"
 
 msgid "Manual Real-Time Tuning"
 msgstr "手動即時調校"
+
+msgid "Manual Speed Control Required"
+msgstr "需手動控制車速"
+
+msgid "Manual Steering Required"
+msgstr "需手動轉向"
 
 msgid "Manually selected fingerprint"
 msgstr "手動選取的車型"
@@ -1084,6 +1393,9 @@ msgstr "暫停橫向控制的速度門檻"
 msgid "Model Status"
 msgstr "模型狀態"
 
+msgid "Model uncertain at this speed"
+msgstr "模型在此車速下不確定"
+
 msgid "Models"
 msgstr "模型"
 
@@ -1093,11 +1405,17 @@ msgstr "模組化輔助駕駛系統 (MADS)"
 msgid "Modular Assistive Driving System (MADS) is enabled by default in sunnypilot."
 msgstr "sunnypilot 預設啟用模組化輔助駕駛系統 (MADS)。"
 
+msgid "More data means bigger models, which means better driving."
+msgstr "資料越多，模型越大，駕駛表現也越好。"
+
 msgid "N/A"
 msgstr "無"
 
 msgid "NO"
 msgstr "否"
+
+msgid "NVMe drive not mounted."
+msgstr "NVMe 硬碟未掛載。"
 
 msgid "Near"
 msgstr "接近"
@@ -1216,6 +1534,18 @@ msgstr "開啟"
 msgid "Open the sunnylink app and tap Connect phone"
 msgstr "開啟 sunnylink App 並點選「Connect phone」"
 
+msgid ""
+"OpenStreetMap database is out of date. New maps must be downloaded if you wish to continue using OpenStreetMap data for Enhanced Speed Control and road name display.\n"
+"\n"
+"%1"
+msgstr ""
+"OpenStreetMap 資料庫已過期。若要繼續將 OpenStreetMap 資料用於強化速度控制與路名顯示，必須下載新地圖。\n"
+"\n"
+"%1"
+
+msgid "Out of Storage"
+msgstr "儲存空間不足"
+
 msgid "PAIR"
 msgstr "配對"
 
@@ -1224,6 +1554,9 @@ msgstr "PANDA"
 
 msgid "PAST WEEK"
 msgstr "過去一週"
+
+msgid "PAY ATTENTION"
+msgstr "請保持專注"
 
 msgid "PREVIEW"
 msgstr "預覽"
@@ -1255,6 +1588,9 @@ msgstr "將裝置與 comma connect（connect.comma.ai）配對，領取您的 co
 msgid "Paired"
 msgstr "已配對"
 
+msgid "Parking Brake Engaged"
+msgstr "駐車煞車已拉起"
+
 msgid "Pause"
 msgstr "暫停"
 
@@ -1269,6 +1605,12 @@ msgstr "暫停：踩下煞車踏板時，ALC 會暫停。"
 
 msgid "Pay Attention"
 msgstr "請保持專注"
+
+msgid "Pay Attention to Engage"
+msgstr "請保持專注才能啟動"
+
+msgid "Pedal Pressed"
+msgstr "踏板已踩下"
 
 msgid "Percent: Adds a percent offset [Speed Limit + (Offset % Speed Limit)]"
 msgstr "百分比：加上百分比偏移量［速限 +（速限 × 偏移量 %）］"
@@ -1309,6 +1651,12 @@ msgstr "請啟用「強制待機」模式或將車輛熄火，才能調整這些
 msgid "Please reboot and try again."
 msgstr "請重新啟動後再試一次。"
 
+msgid "Poor driver visibility. Ensure the device has a clear view of the driver, which can be checked in the device settings. Extreme lighting conditions or unconventional mounting positions may also trigger this alert."
+msgstr "駕駛人辨識不良。請確認裝置能清楚看見駕駛人，可在裝置設定中檢查。極端的光線條件或非常規的安裝位置也可能觸發此警示。"
+
+msgid "Posenet Speed Invalid"
+msgstr "Posenet 速度無效"
+
 msgid "Post-Blinker Delay"
 msgstr "方向燈結束後的延遲"
 
@@ -1324,6 +1672,18 @@ msgstr "預測"
 msgid "Press + or - on your cruise control inputs to adjust the max speed shown in the upper left corner."
 msgstr "按下定速巡航的 + 或 - 鍵，調整左上角顯示的最高速度。"
 
+msgid "Press Resume"
+msgstr "請按恢復鍵 (RES)"
+
+msgid "Press Resume to Exit Brake Hold"
+msgstr "請按恢復鍵 (RES) 以解除煞車保持"
+
+msgid "Press Resume to Exit Standstill"
+msgstr "請按恢復鍵 (RES) 以起步"
+
+msgid "Press Set to Engage"
+msgstr "請按設定鍵 (SET) 以啟動"
+
 msgid "Press the brake pedal or your car's cancel button to disengage speed control."
 msgstr "踩下煞車踏板或按下車上的取消鍵，即可解除速度控制。"
 
@@ -1338,6 +1698,9 @@ msgstr "在計量制行動網路時避免大量上傳"
 
 msgid "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
 msgstr "預覽車內鏡頭以確保駕駛監控視野良好。（車輛須熄火）"
+
+msgid "Process Not Running"
+msgstr "程序未執行"
 
 msgid "Purple: Speed Only"
 msgstr "紫色：僅速度"
@@ -1369,6 +1732,12 @@ msgstr "重設"
 msgid "REVIEW"
 msgstr "檢視"
 
+msgid "Radar Error: Restart the Car"
+msgstr "雷達錯誤：請重新發動車輛"
+
+msgid "Radar Temporarily Unavailable"
+msgstr "雷達暫時無法使用"
+
 msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
 msgstr "重新進入「sunnylink」頁面以確認贊助狀態"
 
@@ -1396,6 +1765,12 @@ msgstr "重新啟動裝置"
 msgid "Reboot and Update"
 msgstr "重新啟動並更新"
 
+msgid "Reboot your Device"
+msgstr "請重新啟動裝置"
+
+msgid "Recalibrating: {}%"
+msgstr "重新校正中：{}%"
+
 msgid "Receive alerts to steer back into the lane when your vehicle drifts over a detected lane line without a turn signal activated while driving over 31 mph (50 km/h)."
 msgstr "車速超過 50 km/h (31 mph) 時，若未打方向燈而車輛偏移越過偵測到的車道線，會發出警示提醒您轉回車道。"
 
@@ -1417,6 +1792,9 @@ msgstr "法規"
 msgid "Relaxed"
 msgstr "從容"
 
+msgid "Release Brake to Engage"
+msgstr "放開煞車以啟動"
+
 msgid "Remain Active"
 msgstr "維持作用"
 
@@ -1428,6 +1806,12 @@ msgstr "遠端存取"
 
 msgid "Remote snapshots"
 msgstr "遠端擷圖"
+
+msgid "Remount Detected: Recalibrating"
+msgstr "偵測到重新安裝：重新校正中"
+
+msgid "Remount Device (Pitch: {}°, Yaw: {}°)"
+msgstr "請重新安裝裝置（俯仰：{}°，偏擺：{}°）"
 
 msgid "Remove"
 msgstr "移除"
@@ -1450,6 +1834,13 @@ msgstr "重設設定"
 msgid "Restart"
 msgstr "重新啟動"
 
+msgid ""
+"Restart the car to retry,\n"
+"small model is still available"
+msgstr ""
+"重新發動車輛可再試一次，\n"
+"小模型仍可使用"
+
 msgid "Restore"
 msgstr "還原"
 
@@ -1462,6 +1853,20 @@ msgstr "還原設定"
 msgid "Restoring {}%"
 msgstr "還原中 {}%"
 
+msgid "Resume Driving Manually"
+msgstr "請恢復手動駕駛"
+
+msgid "Reverse"
+msgstr "倒車"
+
+msgid ""
+"Reverse\n"
+"Gear"
+msgstr "倒車檔"
+
+msgid "Reverse Gear"
+msgstr "倒車檔"
+
 msgid "Review Training Guide"
 msgstr "檢視訓練指南"
 
@@ -1473,6 +1878,9 @@ msgstr "右側"
 
 msgid "Right & Bottom"
 msgstr "右側與下方"
+
+msgid "Risk of Collision"
+msgstr "有碰撞風險"
 
 msgid "SELECT"
 msgstr "選取"
@@ -1525,6 +1933,12 @@ msgstr "搜尋"
 msgid "Search your vehicle"
 msgstr "搜尋您的車輛"
 
+msgid "Seatbelt Unlatched"
+msgstr "安全帶未繫"
+
+msgid "Security Key Not Available"
+msgstr "無法取得安全金鑰"
+
 msgid "See other cars during a lane change."
 msgstr "在變換車道時看見其他車輛。"
 
@@ -1567,11 +1981,20 @@ msgstr "選擇較多的手指數可減少誤觸。"
 msgid "Self-Tune"
 msgstr "自動調校"
 
+msgid "Selfdrive Process Lagging: Reboot Your Device"
+msgstr "自駕程序延遲：請重新啟動裝置"
+
+msgid "Sensor Data Invalid"
+msgstr "感測器資料無效"
+
 msgid "Serial"
 msgstr "序號"
 
 msgid "Set a timer to delay the auto lane change operation when the blinker is used. No nudge on the steering wheel is required to auto lane change if a timer is set. Default is Nudge.<br>Please use caution when using this feature. Only use the blinker when traffic and road conditions permit."
 msgstr "設定打方向燈後延遲多久才自動變換車道。設定計時後，不需輕推方向盤即可自動變換車道。預設為「輕推方向盤」。<br>使用此功能時請特別小心，僅在交通與路況許可時才打方向燈。"
+
+msgid "Set speed changed"
+msgstr "設定速度已變更"
 
 msgid "Set the maximum speed for lane turn desires. Default is 19 mph."
 msgstr "設定車道轉彎意圖的最高速度。預設為 19 mph。"
@@ -1600,6 +2023,12 @@ msgstr "車輛靜止時，在 HUD 上顯示計時器。"
 msgid "Show an indicator on the left side of the screen to display real-time vehicle acceleration and deceleration. This displays what the car is currently doing, not what the planner is requesting."
 msgstr "在螢幕左側顯示指示條，呈現車輛的即時加速與減速。顯示的是車輛目前的實際狀態，而不是規劃器的要求。"
 
+msgid "Sleep Detected"
+msgstr "偵測到打瞌睡"
+
+msgid "Slow down to engage"
+msgstr "請減速後再啟動"
+
 msgid "Small Model"
 msgstr "小模型"
 
@@ -1608,6 +2037,9 @@ msgstr "智慧巡航控制－地圖"
 
 msgid "Smart Cruise Control - Vision"
 msgstr "智慧巡航控制－視覺"
+
+msgid "Smart/Adaptive Cruise Control: OFF"
+msgstr "智慧／主動式定速巡航：關閉"
 
 msgid "Snooze Update"
 msgstr "延後更新"
@@ -1624,14 +2056,26 @@ msgstr "速度"
 msgid "Speed Control"
 msgstr "速度控制"
 
+msgid "Speed Error: {} m/s"
+msgstr "速度誤差：{} m/s"
+
 msgid "Speed Limit"
 msgstr "速限"
+
+msgid "Speed Limit Assist: set to {} to engage"
+msgstr "速限輔助：請將設定速度調為 {} 以啟動"
 
 msgid "Speed Limit Offset"
 msgstr "速限偏移量"
 
 msgid "Speed Limit Source"
 msgstr "速限來源"
+
+msgid "Speed Too High"
+msgstr "車速過高"
+
+msgid "Speed too low"
+msgstr "車速過低"
 
 msgid "Speedometer: Always Display True Speed"
 msgstr "時速表：一律顯示實際車速"
@@ -1666,17 +2110,56 @@ msgstr "州"
 msgid "Stay engaged while the driver is distracted."
 msgstr "在駕駛人分心時維持啟動。"
 
+msgid "Steer Assist Unavailable Below {}"
+msgstr "車速低於 {} 時無法輔助轉向"
+
+msgid "Steer Left"
+msgstr "請向左輕轉方向盤"
+
+msgid "Steer Left to Start Lane Change Once Safe"
+msgstr "確認安全後，向左輕轉方向盤以變換車道"
+
+msgid "Steer Right"
+msgstr "請向右輕轉方向盤"
+
+msgid "Steer Right to Start Lane Change Once Safe"
+msgstr "確認安全後，向右輕轉方向盤以變換車道"
+
+msgid "Steer ratio mismatch"
+msgstr "轉向比不符"
+
 msgid "Steering"
 msgstr "轉向"
 
 msgid "Steering Arc"
 msgstr "轉向弧線"
 
+msgid "Steering Assist Temporarily Unavailable"
+msgstr "轉向輔助暫時無法使用"
+
 msgid "Steering Mode on Brake Pedal"
 msgstr "踩煞車時的轉向模式"
 
+msgid "Steering Pressed"
+msgstr "方向盤有施力"
+
+msgid "Steering Temporarily Unavailable"
+msgstr "轉向暫時無法使用"
+
 msgid "Steering may stay on, depending on your car and MADS settings."
 msgstr "轉向控制可能維持作用，視您的車輛與 MADS 設定而定。"
+
+msgid "Steering misalignment detected"
+msgstr "偵測到方向盤未對正"
+
+msgid "Steering rack geometry may be off (Ratio: {})"
+msgstr "轉向機構的幾何可能有偏差（轉向比：{}）"
+
+msgid "Stock AEB: Risk of Collision"
+msgstr "原廠 AEB：有碰撞風險"
+
+msgid "Stock LKAS: Lane Departure Detected"
+msgstr "原廠 LKAS：偵測到偏離車道"
 
 msgid "Stop and Go (Beta)"
 msgstr "跟車停走 (Beta)"
@@ -1690,11 +2173,26 @@ msgstr "手煞車車型的跟車停走 (Beta)"
 msgid "Stop reliably for red lights and stop signs."
 msgstr "在紅燈與停止標誌前可靠地停車。"
 
+msgid "Switch to Traffic-Aware Cruise Control to engage"
+msgstr "請切換至主動式巡航控制 (TACC) 以啟動"
+
+msgid "System Initializing"
+msgstr "系統初始化中"
+
+msgid "System Lagging"
+msgstr "系統延遲"
+
+msgid "System Overheated"
+msgstr "系統過熱"
+
 msgid "System Unresponsive"
 msgstr "系統無回應"
 
 msgid "System reboot required for changes to take effect. Reboot now?"
 msgstr "須重新啟動系統，變更才會生效。要立即重新啟動嗎？"
+
+msgid "TAKE CONTROL"
+msgstr "請接手控制"
 
 msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "請立刻接手控制"
@@ -1707,6 +2205,9 @@ msgstr "感謝 ♥"
 
 msgid "TSS2 Smooth Longitudinal (Alpha)"
 msgstr "TSS2 平順縱向控制 (Alpha)"
+
+msgid "Take Control"
+msgstr "請接手控制"
 
 msgid "Tap the alert to continue"
 msgstr "點選警示以繼續"
@@ -1861,6 +2362,9 @@ msgstr "剩餘時間 {}:{:02d}"
 msgid "To read more about openpilot, visit github.com/commaai/openpilot and join the community at discord.comma.ai."
 msgstr "想進一步瞭解 openpilot，請前往 github.com/commaai/openpilot，並加入 discord.comma.ai 社群。"
 
+msgid "Toggle stock LKAS on or off to engage"
+msgstr "請切換原廠 LKAS 的開關以啟動"
+
 msgid "Toggle to enable a delay timer for seamless lane changes when blind spot monitoring (BSM) detects a obstructing vehicle, ensuring safe maneuvering."
 msgstr "開啟後，盲點偵測 (BSM) 偵測到有車阻擋時，會延後變換車道，確保安全。"
 
@@ -1873,17 +2377,35 @@ msgstr "隨定速主開關切換"
 msgid "Toggles"
 msgstr "功能開關"
 
+msgid "Too Distracted"
+msgstr "過度分心"
+
 msgid "Torque Control Tune Version"
 msgstr "扭矩控制調校版本"
 
 msgid "Total Delay:"
 msgstr "總延遲："
 
+msgid "Touch Steering Wheel"
+msgstr "請握住方向盤"
+
+msgid "Touch Steering Wheel: No Face Detected"
+msgstr "請握住方向盤：未偵測到臉部"
+
 msgid "Training Guide"
 msgstr "訓練指南"
 
 msgid "Trips"
 msgstr "行程"
+
+msgid "Turn Exceeds Steering Limit"
+msgstr "彎道超出轉向極限"
+
+msgid "Turning Left"
+msgstr "左轉中"
+
+msgid "Turning Right"
+msgstr "右轉中"
 
 msgid "UI Debug Mode"
 msgstr "介面除錯模式"
@@ -1897,6 +2419,9 @@ msgstr "更新"
 msgid "Unable to restore the settings, try again later."
 msgstr "無法還原設定，請稍後再試。"
 
+msgid "Unavailable Until Restart"
+msgstr "重新發動車輛前無法使用"
+
 msgid "Unified Engagement Mode (UEM)"
 msgstr "統一啟動模式 (UEM)"
 
@@ -1906,8 +2431,17 @@ msgstr "解除安裝"
 msgid "Unknown"
 msgstr "未知"
 
+msgid "Unknown Vehicle Variant"
+msgstr "未知的車型版本"
+
 msgid "Unrecognized Vehicle"
 msgstr "無法辨識的車輛"
+
+msgid "Update check needed. Connect to the internet to check for updates. If you don't connect, sunnypilot won't engage in %1."
+msgstr "需要檢查更新。請連上網際網路以檢查更新。若未連線，sunnypilot 將在 %1後無法啟動。"
+
+msgid "Update failed. Ensure the software is correctly installed. Uninstall and re-install if this error persists, or reflash the device at flash.comma.ai."
+msgstr "更新失敗。請確認軟體已正確安裝。若此錯誤持續發生，請解除安裝後重新安裝，或到 flash.comma.ai 重新刷寫裝置。"
 
 msgid "Updates are only downloaded while the car is off."
 msgstr "僅在車輛熄火時下載更新。"
@@ -1917,6 +2451,9 @@ msgstr "立即升級"
 
 msgid "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
 msgstr "上傳車內鏡頭資料，協助改善駕駛監控演算法。"
+
+msgid "Uploads ignored. Uploads are being ignored due to a potential safety policy violation. Contact comma.ai/support if you believe this was made in error."
+msgstr "上傳已被忽略。由於可能違反安全政策，上傳的資料目前被忽略。若您認為這是誤判，請聯絡 comma.ai/support。"
 
 msgid "Use Lane Turn Desires"
 msgstr "使用車道轉彎意圖"
@@ -1945,6 +2482,15 @@ msgstr "檢視"
 msgid "Vehicle"
 msgstr "車輛"
 
+msgid "Vehicle Sensors Calibrating"
+msgstr "車輛感測器校正中"
+
+msgid "Vehicle Sensors Invalid"
+msgstr "車輛感測器無效"
+
+msgid "Vehicle Steering Time Limit"
+msgstr "車輛轉向時間已達上限"
+
 msgid "View the error log for sunnypilot crashes."
 msgstr "檢視 sunnypilot 當機的錯誤記錄。"
 
@@ -1953,6 +2499,9 @@ msgstr "虛擬平移鏡頭視角，讓模型的中心偏左（正值）或偏右
 
 msgid "Visuals"
 msgstr "視覺"
+
+msgid "WARNING: This branch is not tested"
+msgstr "警告：此分支未經測試"
 
 msgid "Waiting to start"
 msgstr "等待開始"
@@ -2074,6 +2623,9 @@ msgstr "您的車輛將使用動態縱向調校。"
 msgid "Your vehicle will use the Predictive longitudinal tuning."
 msgstr "您的車輛將使用預測縱向調校。"
 
+msgid "active"
+msgstr "運作中"
+
 msgid "big"
 msgstr "大"
 
@@ -2088,6 +2640,13 @@ msgstr "檢查中..."
 
 msgid "comma prime"
 msgstr "comma prime"
+
+msgid ""
+"connect to an\n"
+"unmetered network"
+msgstr ""
+"請連線至\n"
+"不限流量的網路"
 
 msgid "copyparty Service"
 msgstr "copyparty 服務"
@@ -2122,11 +2681,20 @@ msgstr " 小時"
 msgid "km/h"
 msgstr "km/h"
 
+msgid "lateral"
+msgstr "橫向"
+
 msgid "leave blank for automatic configuration"
 msgstr "留空以自動設定"
 
 msgid "left"
 msgstr "左"
+
+msgid "locationd Temporary Error"
+msgstr "locationd 暫時性錯誤"
+
+msgid "longitudinal"
+msgstr "縱向"
 
 msgid "m"
 msgstr " 分鐘"
@@ -2142,6 +2710,12 @@ msgstr "從不"
 
 msgid "now"
 msgstr "現在"
+
+msgid "openpilot Canceled"
+msgstr "openpilot 已取消"
+
+msgid "openpilot Unavailable"
+msgstr "openpilot 無法使用"
 
 msgid "openpilot can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."
 msgstr "openpilot 可同時偵測 2 輛車。偵測到有車切入時，會出現第二個三角形。"
@@ -2160,6 +2734,19 @@ msgstr "openpilot 透過裝置的車內鏡頭監控您的專注程度。"
 
 msgid "openpilot uses the road-facing camera to plan the best path to drive."
 msgstr "openpilot 利用前方道路鏡頭規劃最佳行駛路徑。"
+
+msgid "openpilot will disengage"
+msgstr "openpilot 即將解除"
+
+msgid ""
+"pair to connect\n"
+"to view"
+msgstr ""
+"與 connect 配對\n"
+"即可查看"
+
+msgid "paramsd Temporary Error"
+msgstr "paramsd 暫時性錯誤"
 
 msgid "queued"
 msgstr "排隊中"
@@ -2215,6 +2802,9 @@ msgstr "sunnypilot 會持續校正，很少需要重設。若車輛已發動，�
 msgid "sunnypilot is controlled using your car's cruise control and lane-keep inputs."
 msgstr "sunnypilot 透過車上的定速巡航與車道維持按鍵來操作。"
 
+msgid "sunnypilot learns to drive by watching humans, like you, drive."
+msgstr "sunnypilot 透過觀察像您這樣的人類駕駛來學習開車。"
+
 msgid ""
 "sunnypilot learns to drive by watching humans, like you, drive.\n"
 "\n"
@@ -2245,6 +2835,12 @@ msgstr "sunnypilot 不會接管油門與煞車，改用 Toyota 原廠的縱向�
 msgid "sunnypilot will read blind spot status directly from the blind spot sensors, for vehicles that don't report it otherwise. Works above 7 mph (11 km/h). This is an alpha feature. Use at your own risk."
 msgstr "對於不會以其他方式回報盲點狀態的車輛，sunnypilot 會直接從盲點感測器讀取。車速高於 11 km/h (7 mph) 時作用。此為 Alpha 功能，使用風險請自行承擔。"
 
+msgid "take control"
+msgstr "請接手控制"
+
+msgid "turn exceeds limit"
+msgstr "彎道超出極限"
+
 msgid "unmetered"
 msgstr "不限流量"
 
@@ -2259,6 +2855,9 @@ msgstr "已為最新，最後檢查：{}"
 
 msgid "update available"
 msgstr "有可用更新"
+
+msgid "uploaded segments:"
+msgstr "已上傳片段："
 
 msgid "verifying"
 msgstr "驗證中"
@@ -2276,15 +2875,27 @@ msgstr[1] "{} 天前"
 msgid "{} drives until the big model is ready."
 msgstr "大模型就緒前由 {} 駕駛。"
 
+msgid "{} hour"
+msgstr "{} 小時"
+
 msgid "{} hour ago"
 msgid_plural "{} hours ago"
 msgstr[0] "{} 小時前"
 msgstr[1] "{} 小時前"
 
+msgid "{} hours"
+msgstr "{} 小時"
+
+msgid "{} minute Left"
+msgstr "剩餘 {} 分鐘"
+
 msgid "{} minute ago"
 msgid_plural "{} minutes ago"
 msgstr[0] "{} 分鐘前"
 msgstr[1] "{} 分鐘前"
+
+msgid "{} minutes Left"
+msgstr "剩餘 {} 分鐘"
 
 msgid "{} will drive when the chestnut is ready."
 msgstr "chestnut 就緒後將由 {} 駕駛。"
@@ -2294,6 +2905,15 @@ msgstr "將由 {} 駕駛。若行駛中失效，{} 會接手直到下次行駛�
 
 msgid "{}% - Downloading Maps"
 msgstr "{}% - 正在下載地圖"
+
+msgid "{}% frames dropped"
+msgstr "掉幀 {}%"
+
+msgid "{}% full"
+msgstr "已使用 {}%"
+
+msgid "{}% used"
+msgstr "已使用 {}%"
 
 msgid "✓ SUBSCRIBED"
 msgstr "✓ 已訂閱"
