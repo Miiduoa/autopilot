@@ -169,6 +169,7 @@ class ClosedLoop:
     self.safety.init_tests()
     self.safety.set_alternative_experience(ALTERNATIVE_EXPERIENCE.DEFAULT)
 
+    self.can_log: list[tuple[int, list[CanData]]] | None = None   # set to [] to keep every CAN packet, as the device's log would
     self.track_ids: dict[Target, int] = {}
     self.radar_since: dict[Target, float] = {}
     self.vision_since: dict[Target, float] = {}
@@ -370,6 +371,8 @@ class ClosedLoop:
         else:
           blocked_tx += 1
       self.car.receive(allowed, now_nanos)
+      if self.can_log is not None:
+        self.can_log.append((now_nanos, frames + [CanData(f.address, f.dat, f.src + 128) for f in allowed]))
 
       rec["vEgo"][i], rec["aEgo"][i] = CS.vEgo, CS.aEgo
       rec["a_true"][i], rec["v_true"][i] = self.car.plant.a, self.car.plant.v
