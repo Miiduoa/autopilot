@@ -5,6 +5,7 @@ implementations for extracting, creating, and updating .po files.
 """
 
 import ast
+import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -263,6 +264,71 @@ def extract_strings(files: list[str], basedir: str) -> list[POEntry]:
           )
 
   return list(seen.values())
+
+
+def _add(seen: dict[str, POEntry], msgid: str, ref: str) -> None:
+  if msgid in seen:
+    if ref not in seen[msgid].source_refs:
+      seen[msgid].source_refs.append(ref)
+  else:
+    seen[msgid] = POEntry(msgid=msgid, source_refs=[ref])
+
+
+def extract_alert_strings(files: list[str], basedir: str) -> list[POEntry]:
+  """The texts of the alerts that selfdrived makes: the literal strings given to an alert class or to a function that
+  makes alerts, and the texts an alert class sets itself. A text with a value in it (an f-string) is not found here."""
+  seen: dict[str, POEntry] = {}
+
+  for filepath in files:
+    with open(os.path.join(basedir, filepath), encoding='utf-8') as f:
+      tree = ast.parse(f.read(), filename=filepath)
+
+    for node in ast.walk(tree):
+      values: list[ast.expr | None] = []
+      if isinstance(node, ast.Call):
+        func = node.func
+        name = func.id if isinstance(func, ast.Name) else func.attr if isinstance(func, ast.Attribute) else ""
+        if name.lower().endswith("alert") or name == "__init__":
+          values = [*node.args, *(keyword.value for keyword in node.keywords)]
+      elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        args = node.args
+        positional = [*args.posonlyargs, *args.args]
+        defaults = [*zip(positional[len(positional) - len(args.defaults):], args.defaults, strict=True),
+                    *zip(args.kwonlyargs, args.kw_defaults, strict=True)]
+        values = [default for arg, default in defaults if arg.arg.startswith("alert_text")]
+      elif isinstance(node, ast.Assign):
+        if any(isinstance(target, ast.Attribute) and target.attr.startswith("alert_text") for target in node.targets):
+          values = [node.value]
+
+      for value in values:
+        msgid = _literal_str(value) if value is not None else None
+        if msgid and msgid.strip():
+          _add(seen, msgid, f'{filepath}:{getattr(node, "lineno", 0)}')
+
+  return list(seen.values())
+
+
+def extract_json_strings(filepath: str, basedir: str, key: str) -> list[POEntry]:
+  """The texts under a key of the objects in a JSON file, e.g. the texts of the offroad alerts."""
+  seen: dict[str, POEntry] = {}
+  with open(os.path.join(basedir, filepath), encoding='utf-8') as f:
+    for item in json.load(f).values():
+      # a text of letters, not just the place of a value
+      if isinstance(item, dict) and any(char.isalpha() for char in re.sub(r"%\d", "", item.get(key, ""))):
+        _add(seen, item[key], filepath)
+  return list(seen.values())
+
+
+def merge_entries(*groups: list[POEntry]) -> list[POEntry]:
+  """One list of entries, a text that is in several of them once."""
+  merged: dict[str, POEntry] = {}
+  for entries in groups:
+    for entry in entries:
+      if entry.msgid in merged:
+        merged[entry.msgid].source_refs += [ref for ref in entry.source_refs if ref not in merged[entry.msgid].source_refs]
+      else:
+        merged[entry.msgid] = entry
+  return list(merged.values())
 
 
 # ──── POT generation ────
