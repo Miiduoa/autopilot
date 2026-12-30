@@ -3,8 +3,8 @@ import numpy as np
 from openpilot.common.parameterized import parameterized
 from openpilot.common.test import OpenpilotTestCase
 from openpilot.tools.corolla_sim.plant import NOMINAL, PESSIMISTIC
-from openpilot.tools.corolla_sim.scenarios import Case, all_cases
-from openpilot.tools.corolla_sim.sim import run
+from openpilot.tools.corolla_sim.scenarios import Case, all_cases, core
+from openpilot.tools.corolla_sim.sim import ClosedLoop, run
 
 PLANTS = {"nominal": NOMINAL, "pessimistic": PESSIMISTIC}
 
@@ -39,3 +39,17 @@ class TestCorollaSim(OpenpilotTestCase):
       assert v_there <= limit, f"{r.summary()}, {v_there:.1f} km/h at {position:.0f} m"
     if case.stops is not None:
       assert (v_end < 0.1) == case.stops, f"{r.summary()}, ends at {v_end:.1f} km/h"
+
+  # ACC_TYPE is what the forward camera says about the car's ACC: 1 with full speed range ACC, 2 without. A car that was
+  # converted may report either. openpilot only passes the value on, so stopping, holding and pulling away must not depend on it.
+  @parameterized.expand([c for c in core() if c.stops or "stop and go" in c.scenario.name or "red light" in c.scenario.name],
+                        ids=lambda case: case.scenario.name)
+  def test_acc_type_makes_no_difference(self, case: Case):
+    runs = {}
+    for acc_type in (1, 2):
+      loop = ClosedLoop(case.scenario, acc_type=acc_type)
+      runs[acc_type] = loop.run()
+      assert loop.CI.CS.acc_type == acc_type
+      assert runs[acc_type].blocked_tx == 0 and not runs[acc_type].disengagements, runs[acc_type].summary()
+    np.testing.assert_array_equal(runs[1].cols["pcm_cmd"], runs[2].cols["pcm_cmd"])
+    np.testing.assert_array_equal(runs[1].cols["v_true"], runs[2].cols["v_true"])
