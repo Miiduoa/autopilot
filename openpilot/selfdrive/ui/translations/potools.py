@@ -162,7 +162,7 @@ def _quote(s: str) -> str:
   return f'"{s}"'.replace('\n', '\\n')
 
 
-def write_po(path: str | Path, header: POEntry | None, entries: list[POEntry]) -> None:
+def write_po(path: str | Path, header: POEntry | None, entries: list[POEntry], source_refs: bool = True) -> None:
   """Write a .po/.pot file."""
   with open(path, 'w', encoding='utf-8') as f:
     if header:
@@ -176,7 +176,7 @@ def write_po(path: str | Path, header: POEntry | None, entries: list[POEntry]) -
         f.write(c + '\n')
       # Keep file-level context for translators, but drop line numbers to
       # avoid churning PO diffs on unrelated code edits.
-      source_files = sorted({ref.rsplit(':', 1)[0] for ref in entry.source_refs})
+      source_files = sorted({ref.rsplit(':', 1)[0] for ref in entry.source_refs}) if source_refs else []
       for ref in source_files:
         f.write(f'#: {ref}\n')
       # Runtime loading ignores gettext flags; omit them to reduce noise.
@@ -191,6 +191,17 @@ def write_po(path: str | Path, header: POEntry | None, entries: list[POEntry]) -
 
 
 # ──── String extraction (replaces xgettext) ────
+
+def _literal_str(node: ast.expr) -> str | None:
+  """The string a literal stands for, also when it is written as "a" + "b"."""
+  if isinstance(node, ast.Constant) and isinstance(node.value, str):
+    return node.value
+  if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+    left, right = _literal_str(node.left), _literal_str(node.right)
+    if left is not None and right is not None:
+      return left + right
+  return None
+
 
 def extract_strings(files: list[str], basedir: str) -> list[POEntry]:
   """Extract tr/trn/tr_noop calls from Python source files."""
@@ -224,9 +235,9 @@ def extract_strings(files: list[str], basedir: str) -> list[POEntry]:
       is_flagged = name in ('tr', 'trn')
 
       if name in ('tr', 'tr_noop'):
-        if not node.args or not isinstance(node.args[0], ast.Constant) or not isinstance(node.args[0].value, str):
+        msgid = _literal_str(node.args[0]) if node.args else None
+        if msgid is None:
           continue
-        msgid = node.args[0].value
         if msgid in seen:
           if ref not in seen[msgid].source_refs:
             seen[msgid].source_refs.append(ref)
@@ -237,12 +248,9 @@ def extract_strings(files: list[str], basedir: str) -> list[POEntry]:
       elif name == 'trn':
         if len(node.args) < 2:
           continue
-        a1, a2 = node.args[0], node.args[1]
-        if not (isinstance(a1, ast.Constant) and isinstance(a1.value, str)):
+        msgid, msgid_plural = _literal_str(node.args[0]), _literal_str(node.args[1])
+        if msgid is None or msgid_plural is None:
           continue
-        if not (isinstance(a2, ast.Constant) and isinstance(a2.value, str)):
-          continue
-        msgid, msgid_plural = a1.value, a2.value
         if msgid in seen:
           if ref not in seen[msgid].source_refs:
             seen[msgid].source_refs.append(ref)
@@ -335,4 +343,5 @@ def merge_po(po_path: str | Path, pot_path: str | Path) -> None:
       merged.append(pot_e)
 
   merged.sort(key=lambda e: e.msgid)
-  write_po(po_path, _build_po_header(language), merged)
+  # The source files are in the template only: with them, a complete translation is over the size limit for a file in this repo.
+  write_po(po_path, _build_po_header(language), merged, source_refs=False)
