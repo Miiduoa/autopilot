@@ -272,7 +272,7 @@ class CarController(CarControllerBase, GasInterceptorCarController):
           self.long_pid.reset()
 
         if self.CP_SP.flags & ToyotaFlagsSP.LIGHT_STANDSTILL_HOLD:
-          pcm_accel_cmd = self.standstill_hold.limit(pcm_accel_cmd)
+          pcm_accel_cmd = self.standstill_hold.limit(pcm_accel_cmd, self.prev_accel)
 
         # Along with rate limiting positive jerk above, this greatly improves gas response time
         # Consider the net acceleration request that the PCM should be applying (pitch included)

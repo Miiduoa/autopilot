@@ -40,11 +40,34 @@ class TestStandstillHold(unittest.TestCase):
   def test_apply_only_relaxes_and_limit_only_tightens(self):
     hold = settle(StandstillHold())
     assert hold.apply(-0.2) == -0.2
-    assert hold.limit(-0.2) == HOLD_ACCEL
-    assert hold.limit(-1.0) == -1.0
+    assert hold.limit(-0.2, HOLD_ACCEL) == HOLD_ACCEL
+    assert hold.limit(-1.0, HOLD_ACCEL) == -1.0
     fresh = StandstillHold()
     assert fresh.apply(-2.0) == -2.0
-    assert fresh.limit(0.5) == 0.5
+    assert fresh.limit(0.5, 0.3) == 0.5
+
+  def test_limit_after_a_slip(self):
+    hold = settle(StandstillHold())
+    hold.update(stopping=True, standstill=False, long_active=True, pitch=0.0)
+    assert hold.slipped and not hold.relaxed
+    assert hold.apply(-2.0) == -2.0
+    # the request is ramping from the light hold to the full one, the compensation asks for less brake: neither eases it
+    assert hold.limit(0.1, -0.62) == -0.62
+    assert hold.limit(-1.2, -2.0) == -2.0
+    # compensation that asks for more brake is kept
+    assert hold.limit(-2.4, -2.0) == -2.4
+    # until the next launch
+    settle(hold)
+    assert hold.limit(-1.2, -2.0) == -2.0
+    hold.update(stopping=False, standstill=True, long_active=True, pitch=0.0)
+    assert hold.limit(0.5, 0.3) == 0.5
+
+  def test_limit_after_leaving_the_light_hold_on_a_grade(self):
+    hold = settle(StandstillHold())
+    hold.update(stopping=True, standstill=True, long_active=True, pitch=math.radians(6.0))
+    assert not hold.relaxed and not hold.slipped
+    assert hold.limit(0.1, -0.62) == HOLD_ACCEL
+    assert hold.limit(-1.2, -2.0) == -1.2
 
   def test_not_while_moving(self):
     hold = StandstillHold()
@@ -138,6 +161,49 @@ class TestCarControllerStandstill(unittest.TestCase):
       if cc.accel > 0.0:
         return accels, i / 100
     return accels, None
+
+  def run_slip(self, pid_i, pitch_after=0.0):
+    """a car held lightly for 4 s, then the wheels turn for 0.3 s (or the grade estimate changes) while still stopping"""
+    platform = CAR.TOYOTA_COROLLA_TSS2
+    CP = CarInterface.get_non_essential_params(platform)
+    CP_SP = CarInterface.get_non_essential_params_sp(CP, platform)
+    CP_SP.flags |= ToyotaFlagsSP.LIGHT_STANDSTILL_HOLD.value
+    cc = CarController(DBC[platform], CP, CP_SP)
+    cc.long_pid.i = pid_i
+
+    CS = SimpleNamespace(out=structs.CarState(vEgo=0.0, aEgo=0.0, standstill=True), gvc=0.0, pcm_acc_status=8, acc_type=1, pcm_follow_distance=2,
+                         lkas_hud={}, secoc_synchronization=None)
+    CS.out.cruiseState.enabled = True
+    CC = structs.CarControl(enabled=True, longActive=True)
+    CC.actuators.accel = CP.stopAccel
+    CC.actuators.longControlState = LongCtrlState.stopping
+    CC.orientationNED = [0.0, 0.0, 0.0]
+
+    before, after = [], []
+    for i in range(400):
+      cc.update(CC.as_reader(), structs.CarControlSP(), CS, i * 10_000_000)
+      before.append(cc.accel)
+    CC.orientationNED = [0.0, pitch_after, 0.0]
+    for i in range(400, 700):
+      CS.out.standstill = pitch_after != 0.0 or i >= 430
+      cc.update(CC.as_reader(), structs.CarControlSP(), CS, i * 10_000_000)
+      after.append(cc.accel)
+    return before, after
+
+  def test_slip_never_eases_the_request(self):
+    for pid_i in (0.8, 0.3, 0.0, -0.4):
+      before, after = self.run_slip(pid_i)
+      assert -1.0 < before[-1] <= HOLD_ACCEL + 1e-6  # held lightly, the compensation unwinds slowly while standing
+      # from the first frame on, never less brake than the light hold was asking for
+      assert max(after) <= before[-1] + 1e-6, (pid_i, max(after))
+      # and the full request within half a second, which the compensation may add brake to but not take from
+      assert max(after[50:]) <= -2.0 + 1e-6, (pid_i, max(after[50:]))
+      # the car stands again, but it is not held lightly a second time during this stop
+      assert max(after[-100:]) <= -2.0 + 1e-6
+
+  def test_leaving_the_light_hold_on_a_grade_never_eases_the_request(self):
+    before, after = self.run_slip(0.8, pitch_after=math.radians(6.0))
+    assert max(after) <= before[-1] + 1e-6, max(after)
 
   def test_stock_holds_with_stop_accel(self):
     accels, t_positive = self.run_stop(0)

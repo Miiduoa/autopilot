@@ -26,7 +26,8 @@ class StandstillHold:
 
   def __init__(self):
     self.frames = 0
-    self.slipped = False
+    self.used = False     # the car was held lightly during this stop
+    self.slipped = False  # and its wheels turned while it was
 
   @property
   def relaxed(self) -> bool:
@@ -36,6 +37,7 @@ class StandstillHold:
     """Call once per ACC_CONTROL frame. Returns True when the light hold request may be used."""
     if not (stopping and long_active):
       self.frames = 0
+      self.used = False
       self.slipped = False
       return False
 
@@ -52,12 +54,21 @@ class StandstillHold:
       return False
 
     self.frames += 1
+    self.used = self.used or self.relaxed
     return self.relaxed
 
   def apply(self, accel: float) -> float:
     """relaxes the stopping request to the light hold request"""
     return max(accel, HOLD_ACCEL) if self.relaxed else accel
 
-  def limit(self, pcm_accel_cmd: float) -> float:
-    """keeps the PCM compensation from easing the request further than the light hold"""
-    return min(pcm_accel_cmd, HOLD_ACCEL) if self.relaxed else pcm_accel_cmd
+  def limit(self, pcm_accel_cmd: float, request: float) -> float:
+    """Bounds what the PCM compensation may make of the rate limited request.
+
+    Once the car was held lightly, the command is never lighter than the light hold for the rest of the stop, also while
+    the request ramps back to the full one. After a slip the compensation may add brake to the request, but take none away.
+    """
+    if self.slipped:
+      return min(pcm_accel_cmd, request, HOLD_ACCEL)
+    if self.used:
+      return min(pcm_accel_cmd, HOLD_ACCEL)
+    return pcm_accel_cmd
