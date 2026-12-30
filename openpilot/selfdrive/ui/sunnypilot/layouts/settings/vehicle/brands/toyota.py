@@ -39,7 +39,8 @@ DESCRIPTIONS = {
   'light_standstill_hold': tr_noop(
     'Holds the stopped car on level ground with the light brake request Toyota\'s own cruise control uses, ' +
     'so it pulls away about 0.4 s sooner when traffic moves. On grades, or if the car creeps, the full request is kept. ' +
-    'Gasoline Corolla / Corolla Altis (TSS2) only.'
+    'Gasoline Corolla / Corolla Altis (TSS2) only. ' +
+    'Checked in simulation, not yet in a car. Turn it off if the car does not stay put when stopped.'
   ),
 }
 
@@ -81,7 +82,7 @@ class ToyotaSettings(BrandSettings):
     )
 
     self.light_standstill_hold = toggle_item_sp(
-      lambda: tr("Light Standstill Hold"),
+      lambda: tr("Light Standstill Hold (Alpha)"),
       description=lambda: tr(DESCRIPTIONS["light_standstill_hold"]),
       initial_state=ui_state.params.get_bool("ToyotaLightStandstillHold"),
       callback=self._on_enable_light_standstill_hold,
