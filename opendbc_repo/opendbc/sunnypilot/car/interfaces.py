@@ -18,7 +18,7 @@ from opendbc.car.gm.values import GMFlags
 from opendbc.car.honda.values import HondaFlags
 from opendbc.car.hyundai.values import HyundaiFlags
 from opendbc.car.subaru.values import SubaruFlags
-from opendbc.car.toyota.values import ToyotaFlags, ToyotaSafetyFlags
+from opendbc.car.toyota.values import CAR as TOYOTA_CAR, ToyotaFlags, ToyotaSafetyFlags
 from opendbc.car.volkswagen.values import VolkswagenFlags
 from opendbc.sunnypilot.car.hyundai.enable_radar_tracks import enable_radar_tracks as hyundai_enable_radar_tracks
 from opendbc.sunnypilot.car.hyundai.longitudinal.helpers import LongitudinalTuningType
@@ -204,3 +204,9 @@ def _initialize_toyota(CP: structs.CarParams, CP_SP: structs.CarParamsSP, params
 
     if toyota_tss2_smooth and CP.flags & ToyotaFlags.TSS2 and CP.openpilotLongitudinalControl:
       CP_SP.flags |= ToyotaFlagsSP.TSS2_SMOOTH.value
+
+    # only where it was measured: gasoline TSS2 Corolla / Corolla Altis
+    toyota_light_standstill_hold = int(params_dict.get("ToyotaLightStandstillHold", 0)) == 1
+    if toyota_light_standstill_hold and CP.openpilotLongitudinalControl and \
+       CP.carFingerprint == TOYOTA_CAR.TOYOTA_COROLLA_TSS2 and not CP.flags & ToyotaFlags.HYBRID:
+      CP_SP.flags |= ToyotaFlagsSP.LIGHT_STANDSTILL_HOLD.value

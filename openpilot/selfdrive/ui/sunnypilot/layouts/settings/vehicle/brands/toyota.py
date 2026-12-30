@@ -11,7 +11,7 @@ from openpilot.system.ui.lib.multilang import tr, tr_noop
 from openpilot.system.ui.widgets import DialogResult
 from openpilot.system.ui.widgets.confirm_dialog import ConfirmDialog
 from openpilot.system.ui.sunnypilot.widgets.list_view import toggle_item_sp
-from opendbc.car.toyota.values import ToyotaFlags
+from opendbc.car.toyota.values import CAR, ToyotaFlags
 
 
 ONROAD_ONLY_DESCRIPTION = tr_noop("Start the vehicle to check vehicle compatibility.")
@@ -35,6 +35,11 @@ DESCRIPTIONS = {
   'tss2_smooth': tr_noop(
     'Enable smoother longitudinal control for TSS2 vehicles. ' +
     'Uses a custom speed-dependent integral gain curve for smoother traffic driving.'
+  ),
+  'light_standstill_hold': tr_noop(
+    'Holds the stopped car on level ground with the light brake request Toyota\'s own cruise control uses, ' +
+    'so it pulls away about 0.4 s sooner when traffic moves. On grades, or if the car creeps, the full request is kept. ' +
+    'Gasoline Corolla / Corolla Altis (TSS2) only.'
   ),
 }
 
@@ -75,6 +80,14 @@ class ToyotaSettings(BrandSettings):
       enabled=lambda: not ui_state.engaged,
     )
 
+    self.light_standstill_hold = toggle_item_sp(
+      lambda: tr("Light Standstill Hold"),
+      description=lambda: tr(DESCRIPTIONS["light_standstill_hold"]),
+      initial_state=ui_state.params.get_bool("ToyotaLightStandstillHold"),
+      callback=self._on_enable_light_standstill_hold,
+      enabled=lambda: not ui_state.engaged,
+    )
+
     self._available: dict[str, bool] = {}
 
     self.items = [
@@ -82,6 +95,7 @@ class ToyotaSettings(BrandSettings):
       self.stop_and_go_hack,
       self.enhanced_bsm,
       self.tss2_smooth,
+      self.light_standstill_hold,
     ]
 
   def _on_enable_enforce_stock_longitudinal(self, state: bool):
@@ -127,6 +141,10 @@ class ToyotaSettings(BrandSettings):
     else:
       ui_state.params.put_bool("ToyotaTSS2Smooth", False)
       ui_state.params.put_bool("OnroadCycleRequested", True)
+
+  def _on_enable_light_standstill_hold(self, state: bool):
+    ui_state.params.put_bool("ToyotaLightStandstillHold", state)
+    ui_state.params.put_bool("OnroadCycleRequested", True)
 
   def _on_enable_stop_and_go_hack(self, state: bool):
     if state:
@@ -227,6 +245,17 @@ class ToyotaSettings(BrandSettings):
         self.tss2_smooth.set_description(new_desc)
         if show_desc:
           self.tss2_smooth.show_description(True)
+
+      # shown as off where it does not apply, the stored choice is kept
+      corolla_gas = ui_state.CP.carFingerprint == CAR.TOYOTA_COROLLA_TSS2 and not ui_state.CP.flags & ToyotaFlags.HYBRID
+      light_hold_available = bool(longitudinal and not enforce_stock and corolla_gas)
+      self.light_standstill_hold.action_item.set_enabled(light_hold_available and not ui_state.engaged)
+      self._sync_state(self.light_standstill_hold, "ToyotaLightStandstillHold", light_hold_available)
+      new_desc = tr(DESCRIPTIONS["light_standstill_hold"])
+      if not light_hold_available:
+        new_desc = "<b>" + tr(SNG_HACK_UNAVAILABLE if corolla_gas else PLATFORM_UNAVAILABLE) + "</b>\n\n" + new_desc
+      if self.light_standstill_hold.description != new_desc:
+        self.light_standstill_hold.set_description(new_desc)
     else:
       self.stop_and_go_hack.action_item.set_enabled(False)
       new_desc = "<b>" + tr(ONROAD_ONLY_DESCRIPTION) + "</b>\n\n" + tr(DESCRIPTIONS["stop_and_go_hack"])

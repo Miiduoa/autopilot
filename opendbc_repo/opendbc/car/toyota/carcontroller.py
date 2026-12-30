@@ -14,6 +14,7 @@ from opendbc.can import CANPacker
 
 from opendbc.sunnypilot.car.toyota.enhanced_bsm import EnhancedBsmCarController
 from opendbc.sunnypilot.car.toyota.gas_interceptor import GasInterceptorCarController
+from opendbc.sunnypilot.car.toyota.standstill_hold import StandstillHold
 from opendbc.sunnypilot.car.toyota.values import ToyotaFlagsSP, TSS2_SMOOTH_KI
 
 Ecu = structs.CarParams.Ecu
@@ -76,6 +77,7 @@ class CarController(CarControllerBase, GasInterceptorCarController):
 
     self.accel = 0
     self.prev_accel = 0
+    self.standstill_hold = StandstillHold()
     # *** end long control state ***
 
     self.packer = CANPacker(dbc_names[Bus.pt])
@@ -219,6 +221,12 @@ class CarController(CarControllerBase, GasInterceptorCarController):
 
         # internal PCM gas command can get stuck unwinding from negative accel so we apply a generous rate limit
         pcm_accel_cmd = actuators.accel
+
+        # once the car has settled at a standstill on level ground, hold it with a light request like Toyota's own ACC does
+        if self.CP_SP.flags & ToyotaFlagsSP.LIGHT_STANDSTILL_HOLD:
+          self.standstill_hold.update(stopping, CS.out.standstill, CC.longActive, self.pitch.x)
+          pcm_accel_cmd = self.standstill_hold.apply(pcm_accel_cmd)
+
         if CC.longActive:
           pcm_accel_cmd = rate_limit(pcm_accel_cmd, self.prev_accel, ACCEL_WINDDOWN_LIMIT, ACCEL_WINDUP_LIMIT)
         self.prev_accel = pcm_accel_cmd
@@ -262,6 +270,9 @@ class CarController(CarControllerBase, GasInterceptorCarController):
                                                freeze_integrator=actuators.longControlState != LongCtrlState.pid)
         else:
           self.long_pid.reset()
+
+        if self.CP_SP.flags & ToyotaFlagsSP.LIGHT_STANDSTILL_HOLD:
+          pcm_accel_cmd = self.standstill_hold.limit(pcm_accel_cmd)
 
         # Along with rate limiting positive jerk above, this greatly improves gas response time
         # Consider the net acceleration request that the PCM should be applying (pitch included)

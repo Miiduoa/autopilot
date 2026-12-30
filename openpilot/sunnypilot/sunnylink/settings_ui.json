@@ -2377,6 +2377,33 @@
               "equals": true
             }
           ]
+        },
+        {
+          "key": "ToyotaLightStandstillHold",
+          "widget": "toggle",
+          "needs_onroad_cycle": true,
+          "title": "Light Standstill Hold",
+          "description": "Holds the stopped car on level ground with the light brake request Toyota's own cruise control uses, so it pulls away about 0.4 s sooner when traffic moves. On grades, or if the car creeps, the full request is kept. Gasoline Corolla / Corolla Altis (TSS2) only.",
+          "enablement": [
+            {
+              "type": "not_engaged"
+            },
+            {
+              "type": "capability",
+              "field": "has_longitudinal_control",
+              "equals": true
+            },
+            {
+              "type": "param",
+              "key": "ToyotaEnforceStockLongitudinal",
+              "equals": false
+            },
+            {
+              "type": "capability",
+              "field": "toyota_tss2",
+              "equals": true
+            }
+          ]
         }
       ]
     }
