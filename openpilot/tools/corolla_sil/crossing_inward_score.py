@@ -112,6 +112,22 @@ def previous(root):
   return saved
 
 
+def check_previous(trace, frames, delay, stats, saved):
+  """Verify the selected spread positions and every prior output without requiring a fixed-only trajectory."""
+  result, choices = trace
+  end = stats["contact_s"] if stats["contact_s"] is not None else float(result.t[-1])
+  active = prev.lines(choices, end)
+  fixed = [time for time, z in active if z == sim.old.rays.LINE]
+  extra = [(time, z) for time, z in active if z > sim.old.rays.LINE]
+  camera = first([None]*delay+[f.original.optical for f in frames[:-delay]], end)
+  common = {k: stats[k] for k in ("result", "probe_s", "decel", "stop2_s", "go2_s", "tail_s", "contact_s", "impact_kph", "end_m")}
+  record = {**common, "cam_s": camera, "last18_s": fixed[-1] if fixed else None, "next_s": stats["use_s"],
+            "next_m": extra[0][1] if extra else None, "last_s": extra[-1][0] if extra else None,
+            "stop2_m": prev.stopping(result, end)["stop2_m"], "gap2_m": stats["gap_m"],
+            "end_kph": float(np.interp(end, result.t, result.cols["v_true"])*3.6)}
+  moving_trace.verify(record, saved)
+
+
 def table(batch, reference):
   plant, delay, traces, records = batch
   rows = []
@@ -136,11 +152,7 @@ def table(batch, reference):
           raise ValueError("Different response to identical faulty observations")
       stats = measured(mode, delay, gt, edge, trace, frames, sent, control)
       if mode == "spread" and name in sim.old.CASES:
-        old = prev.measure(gt, edge, *trace, *control, [f.original for f in frames], delay)
-        moving_trace.verify(old, reference.pop((plant, delay, name)))
-        own = {k: stats[k] for k in ("result", "probe_s", "decel", "stop2_s", "go2_s", "tail_s", "contact_s", "impact_kph", "end_m")}
-        if own != {k: old[k] for k in own} or stats["gap_m"] != old["gap2_m"] or stats["use_s"] != old["next_s"]:
-          raise ValueError("Scoring changed")
+        check_previous(trace, frames, delay, stats, reference.pop((plant, delay, name)))
       rows.append({"plant": plant, "delay": delay, "scene": name, "mode": mode, "run": idx+1, **stats})
   return rows
 
