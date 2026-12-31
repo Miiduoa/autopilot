@@ -1,0 +1,11 @@
+kind,mode,requests,contact,extra,union,indirect,changed_ego,before,after,added,removed,extended,truncated,late,late_complete
+change,both,713,11,3,14,20,0,0,3,0,1,137,0,6,6
+change,chain,713,11,0,11,21,0,0,0,0,4,140,0,3,3
+change,coupled,713,11,4,15,0,0,0,0,0,0,136,0,10,10
+change,late,713,11,0,11,20,0,0,0,0,4,140,0,3,3
+change,weak,713,11,0,11,21,0,0,0,0,4,140,0,3,3
+steady,both,128,6,0,6,9,0,0,0,0,3,39,0,3,3
+steady,chain,128,6,0,6,13,0,0,0,0,3,39,0,0,0
+steady,coupled,128,6,3,9,0,0,0,0,0,0,36,0,0,0
+steady,late,128,6,0,6,9,0,0,0,0,3,39,0,0,0
+steady,weak,128,6,0,6,13,0,0,0,0,3,39,0,3,3
