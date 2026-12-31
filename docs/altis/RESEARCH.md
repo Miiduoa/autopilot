@@ -4,6 +4,22 @@
 
 基底為 [Miiduoa/autopilot 96643b0](https://github.com/Miiduoa/autopilot/tree/96643b09cc039ea7329463d6b2799f0e6dcffe6a)，已含 sunnypilot。模擬指定非油電的 `TOYOTA_COROLLA_TSS2`。2019 年 11 月的日期不足以確認台灣車型。加裝全速域 ACC 的車還要核對模組、線組位置、韌體辨識與低速退出條件。本文不假定該模組遵守原廠行為。
 
+## 第 40 輪，過線後改用前方觀測位置
+
+**已重現的再起步碰撞有一種條件能停住。其他路況仍會撞人，不能上路。** [位置曲線和整批結果](research/crossing_station.svg)顯示，原本車頭到達 18 m 之後便無法再用舊位置。補入理想雙目相機量到的 23.4 m，模擬車停在 18.654 m，離第二人 4.746 m，保持到第 25 秒。這組試驗未跑實車影像辨識。
+
+[停讓位置對照](CROSSING_STATION.md)共 700 列、191 條閉迴路軌跡。80 組第二人橫穿，原本碰撞 68 次，新增當幀相機位置後 52 次，再加入假設的車角測距後 25 次，其中 11 次車側接觸依舊發生。所有組別都沿用上一輪假設的 12 m 車角視野檢查，尚未證實 C3X 有這些資料。
+
+[感測異常](CROSSING_STATION.md#沒有橫穿與感測異常)另有兩次原本停得住，雙源本幀在收到假淨空後反而以約 19.44 km/h 撞上行人。若持續保留所有雙源位置，16 組路邊和誤報對照全停住。[同樣訊號的兩種真相](research/crossing_station_twins.csv)另有 64 列。只看到一幀時，改成兩次確認才累積，四組中雖少三組誤停，真有人時卻新增三次碰撞。
+
+[後車連續跟車](CROSSING_TAIL_FOLLOW.md)自第零秒計算 256 對。64 對在前車行程產生差異前已追撞。其餘 192 對有 6 對僅在追加位置後追撞，1 對僅原位置追撞，1 對兩者皆追撞。追加後才追撞的後車延遲至少 1.5 秒且僅輕煞。以使用相機位置時的模擬車速重算，結果與理想位置對照相符。
+
+[KITTI 實景位置檢查](PARALLAX_STATION.md)重用九段影像，延遲半秒的 734 個中央有行人的時點中，46 個沒有位置，33 個位置多估超過 3 m。一個行人近緣 3.39 m 的案例估為 12.23 m。這批實景沒有接到閉迴路，不能將幀數換算為碰撞率。
+
+[左轉倒數對調](TURN_PERMUTATION.md)完成 1,056 次導航重播。取兩欄較早截止下界後，24 組對調的兩種基準各從 8、16 次黃燈越線降至 0。但合法左轉綠燈較長的對照中，抵達也從 24、17 次各降至 4。兩欄一起誤報偏長時仍各有 4 次黃燈越線。
+
+本輪新增 47 項回歸檢查。主環境分批 1,687 加 11 項，另有 CPU 環境 100 項，共 1,798 項符合斷言，包含刻意保留的事故與誤停。接續優先檢查車側碰撞的出現時機、假淨空與過遠的位置估計。仍缺台灣道路獨立驗證、C3X 和加裝全速域 ACC 實測、封閉場地與同條件 FSD 比較。
+
 ## 第 39 輪，車尾通過時間和第二名行人
 
 **車頭過線後，行人還在前方，模擬車卻再次起步。** [第二名行人試驗](CROSSING_CORRIDOR.md)中，車子在第 16.43 秒停下，第 17.60 秒重新移動。原本 20 秒結束時車與行人還相距 1.55 m。延長到 25 秒後，第 20.396 秒以 15.50 km/h 撞上。五處和十一處檢查都重現同一條失敗軌跡。車頭過線後已無法再選用原停讓位置，這版不能用於實車起步。
@@ -384,15 +400,15 @@
 
 |能力|證據|仍缺少的證據|
 |---|---|---|
-|偵測行人|公開照片、[七段影片](VIDEO.md)逐框評分、[KITTI 車載影像的偵測、距離估計與煞停重播](RANGE.md)、[偵測框抖動和整幀漏檢](EDGE.md)、[雙目視差與行人位置核對](PIXEL.md)、[移動物體與橫穿預告](PARALLAX.md)、[加寬視野與停讓中斷](PARALLAX_EDGE.md)、[漏報與警示時間](PARALLAX_MISSES.md)、[拍攝錯時與重配](PARALLAX_AUDIT.md)、[警示中斷後再起步](PARALLAX_GUARD.md)、[判定路面是否淨空](PARALLAX_CLEAR.md)、[近場可視限制](PARALLAX_NEAR.md)、[近側行人與遮蔽](PARALLAX_SIDE.md)、[橫向移動速度與誤報](PARALLAX_REACH.md)|C3X 的模型、鏡頭標定、距離與速度估計、台灣路口及雨夜資料|
-|橫穿、停步、遮蔽|合成的行人位置、[隨虛擬車運動的幾何投影](VIEW.md)、[固定視角多人錄影](CROWD.md)、[移動鏡頭的延遲警示](MOVING.md)、[依虛擬車位置重算停讓目標](CAMERA.md)、[追蹤資料晚到](LATENCY.md)、[重查與最近間距](RECHECK.md)、[失去位置後的補速](RELEASE.md)、[行人反應時間分析](RESPONSE.md)、[橫穿預測重播](CROSSING.md)、[額外減速對照](OTHER.md)、[停讓位置補回](BOUNDS.md)、[延長停讓及解除](CROSSING_RESTART.md)、[折返和側面接觸](CROSSING_RAYS.md)、[車角測距](CROSSING_SIDE.md)、[折返時刻掃描](CROSSING_PHASE.md)、[視距和煞車時序](CROSSING_RANGE.md)、[車尾通過時間](CROSSING_BODY.md)與[第二名行人](CROSSING_CORRIDOR.md)，經縱向規劃、控制、Toyota CAN、panda 與模擬車|沒有隨車移動的影像閉迴路或實際 PCS 制動，[後車模型](REBOUND.md#後車影響)僅按延遲車速追隨|
-|跟車與停走|既有虛擬車、錄製前車軌跡、ACC_TYPE 1 和 2、低速退出反例、[靜止後起步](RELEASE.md#新增的重新起步)、[前車漏看與巡航退出](CRUISE_RESTART.md)、[相同訊號與誤起步](LEAD_DEPARTURE.md)、[起步後失效與空路誤停](DEPARTURE_HOLD.md)、[控制輸出與實收命令](BRAKE_CHOICE.md)、[煞車反應與前後車接觸](RESTART_RESERVE.md)、[輪速偏差和靜止回報延遲](RESTART_WHEEL.md)、[停車記憶失效順序](RESTART_ORDER.md)、[後車初速敏感性](CROSSING_TAIL.md)、[起步反應差異](CROSSING_DEPART.md)|模組對 CAN 的實際改寫、坡道溜車、煞車保持所需力量|
+|偵測行人|公開照片、[七段影片](VIDEO.md)逐框評分、[KITTI 車載影像的偵測、距離估計與煞停重播](RANGE.md)、[偵測框抖動和整幀漏檢](EDGE.md)、[雙目視差與行人位置核對](PIXEL.md)、[移動物體與橫穿預告](PARALLAX.md)、[加寬視野與停讓中斷](PARALLAX_EDGE.md)、[漏報與警示時間](PARALLAX_MISSES.md)、[拍攝錯時與重配](PARALLAX_AUDIT.md)、[警示中斷後再起步](PARALLAX_GUARD.md)、[判定路面是否淨空](PARALLAX_CLEAR.md)、[近場可視限制](PARALLAX_NEAR.md)、[近側行人與遮蔽](PARALLAX_SIDE.md)、[橫向移動速度與誤報](PARALLAX_REACH.md)、[實景位置估計](PARALLAX_STATION.md)|C3X 的模型、鏡頭標定、距離與速度估計、台灣路口及雨夜資料|
+|橫穿、停步、遮蔽|合成的行人位置、[隨虛擬車運動的幾何投影](VIEW.md)、[固定視角多人錄影](CROWD.md)、[移動鏡頭的延遲警示](MOVING.md)、[依虛擬車位置重算停讓目標](CAMERA.md)、[追蹤資料晚到](LATENCY.md)、[重查與最近間距](RECHECK.md)、[失去位置後的補速](RELEASE.md)、[行人反應時間分析](RESPONSE.md)、[橫穿預測重播](CROSSING.md)、[額外減速對照](OTHER.md)、[停讓位置補回](BOUNDS.md)、[延長停讓及解除](CROSSING_RESTART.md)、[折返和側面接觸](CROSSING_RAYS.md)、[車角測距](CROSSING_SIDE.md)、[折返時刻掃描](CROSSING_PHASE.md)、[視距和煞車時序](CROSSING_RANGE.md)、[車尾通過時間](CROSSING_BODY.md)、[第二名行人](CROSSING_CORRIDOR.md)與[過線後的停讓位置](CROSSING_STATION.md)，經縱向規劃、控制、Toyota CAN、panda 與模擬車|沒有隨車移動的影像閉迴路或實際 PCS 制動，[後車模型](REBOUND.md#後車影響)僅按延遲車速追隨|
+|跟車與停走|既有虛擬車、錄製前車軌跡、ACC_TYPE 1 和 2、低速退出反例、[靜止後起步](RELEASE.md#新增的重新起步)、[前車漏看與巡航退出](CRUISE_RESTART.md)、[相同訊號與誤起步](LEAD_DEPARTURE.md)、[起步後失效與空路誤停](DEPARTURE_HOLD.md)、[控制輸出與實收命令](BRAKE_CHOICE.md)、[煞車反應與前後車接觸](RESTART_RESERVE.md)、[輪速偏差和靜止回報延遲](RESTART_WHEEL.md)、[停車記憶失效順序](RESTART_ORDER.md)、[後車初速敏感性](CROSSING_TAIL.md)、[起步反應差異](CROSSING_DEPART.md)、[第二次停車的後車風險](CROSSING_TAIL_FOLLOW.md)|模組對 CAN 的實際改寫、坡道溜車、煞車保持所需力量|
 |導航|[錯過轉彎、保留目的地與重算](GUIDANCE.md)、[GPS 失效、來源切換與恢復](ARRIVAL.md)、[連續路口的選路回饋](TURN_FAULT.md)、[路口辨識與接管時機](TURN_LANDMARK.md)、[相似路口誤認](TURN_SEQUENCE.md)、[專用轉彎燈配對](TURN_SIGNAL.md)，另在桌面依提示選用模擬彎道|實機 C3X 介面、線上路徑服務及導航到操控的連接|
 |轉彎|已知道路幾何，縱向閉迴路與離線運動學回授，測試導航距離偏移及轉向延遲|實車橫向回授、路線選擇、多車路權判斷、側向障礙物與輪胎側滑|
 |車道辨識與保持|[車道與靜態車身範圍](LANES.md)，涵蓋投影偏差與單側估計|實車雙鏡頭校正、台灣道路標註、與轉向串接的影像閉迴路|
 |故障降級|[相機中斷](DROPOUT.md)、[局部遮擋](TILES.md)、[雙鏡延遲](STEREO.md)、[訊息監督](TIMING.md)、[失效時機](VIEW_ONSET.md)、[兩路同時漏看](CONTINUITY.md)、[視差與起步](PIXEL_REPLAY.md)、[輪速通報](VIEW_STILL.md)、[PCS](PCS.md)|雙實體感測器同時失效、實機故障與控制降級及駕駛接管的整合驗證|
 |換道意圖|虛擬 Toyota 訊框、路緣判斷、施力及[錄製車流的 482 個情境](TRAFFIC.md)、[警示晚到與丟幀](TRAFFIC_DELAY.md)、[折返後重查退路](TRAFFIC_ROLL.md)、[前後間距與換道回饋](TRAFFIC_GAP.md)、[鄰車反應回傳](TRAFFIC_RESPONSE.md)、[延後換道與原車道風險](TRAFFIC_RESERVE.md)、[放棄換道後的追撞](TRAFFIC_ESCAPE.md)、[前車突煞與後車反應](TRAFFIC_MARGIN.md)、[延遲變動](TRAFFIC_BRACKET.md)|實車盲點訊號、駕駛監控、換道軌跡和實際轉向|
-|號誌與停止線|[裁切燈具辨色](LIGHTS.md)、[號誌更正與停止線偏移](WINDOW.md)、[行進中撤銷轉彎放行](TURN_SIGNAL.md)、[短綠與黃燈](TURN_YELLOW.md)、[撤銷放行後仍越線](TURN_VISIBILITY.md#追加檢查放行後才出現的車)、[最後可停時刻](TURN_COMMIT.md)、[剩餘綠燈時間與再起步](TURN_REMAINING.md)、[兩路倒數一致誤判](TURN_AGREEMENT.md)、[箭頭與行向配對](TURN_DIRECTION.md)、[箭頭與數字影像](TURN_PAIRING.md)、獨立紅綠燈時間表與合成觀測，量測越線及假想橫向交通接觸|全景偵測與追蹤號誌、對應車道、停止線定位、黃燈時的路口淨空與路權|
+|號誌與停止線|[裁切燈具辨色](LIGHTS.md)、[號誌更正與停止線偏移](WINDOW.md)、[行進中撤銷轉彎放行](TURN_SIGNAL.md)、[短綠與黃燈](TURN_YELLOW.md)、[撤銷放行後仍越線](TURN_VISIBILITY.md#追加檢查放行後才出現的車)、[最後可停時刻](TURN_COMMIT.md)、[剩餘綠燈時間與再起步](TURN_REMAINING.md)、[兩路倒數一致誤判](TURN_AGREEMENT.md)、[箭頭與行向配對](TURN_DIRECTION.md)、[箭頭與數字影像](TURN_PAIRING.md)、[兩欄互換與遮蔽](TURN_PERMUTATION.md)、獨立紅綠燈時間表與合成觀測，量測越線及假想橫向交通接觸|全景偵測與追蹤號誌、對應車道、停止線定位、黃燈時的路口淨空與路權|
 |無保護轉彎、圓環、自主換道和停車|[綠燈左轉與對向來車](TURN_CLEARANCE.md)和[遮蔽與視距](TURN_VISIBILITY.md)已有合成幾何及[放行後複核](TURN_COMMIT.md)測試，四項均無整合驗收證據|需逐項建立獨立場景和感知、決策、控制整合測試|
 
 [第一輪整合回歸的 260 項明細](research/regression.csv)均符合斷言。原有 `LIMIT` 與 `WHATIF` 共七個案例在兩種車輛上都預期碰撞，包含漏看行人及低速退出。這 14 項的通過代表重現了碰撞。另跑過 5 項 Corolla PCS 安全測試、1 項請求重疊診斷與 2 項停車保持報表檢查，皆符合程式斷言。沒有同條件的 Tesla 參考輸出。不可把通過率換算成道路安全性或 FSD 達成率。
