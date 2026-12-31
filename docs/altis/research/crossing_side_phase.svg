@@ -3,8 +3,8 @@
 <desc>紅色為車頭碰撞，橘色為側面接觸。延後起步能避開部分原有碰撞，也會新增碰撞。</desc>
 <rect width="1320" height="950" fill="white"/>
 <g font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif" fill="#162c43">
-<text x="34" y="51" font-size="32" font-weight="700" text-anchor="start">晚一秒起步，哪些折返時間仍會發生碰撞？</text>
-<text x="34" y="88" font-size="18" font-weight="400" text-anchor="start">每格改變行人開始折返的時間 0.1 秒。各次獨立計至首次接觸，未接觸則計至第 15 秒。</text>
+<text x="34" y="51" font-size="32" font-weight="700" text-anchor="start">多等一秒再放行，哪些折返時間仍會發生碰撞？</text>
+<text x="34" y="88" font-size="18" font-weight="400" text-anchor="start">每格改變折返時間 0.1 秒。相同輸入共用車輛軌跡，各格計至首次接觸或第 15 秒。</text>
 <rect x="35" y="111" width="24" height="17" fill="#b63543"/>
 <text x="68" y="126" font-size="16" font-weight="400" text-anchor="start">車頭接觸</text>
 <rect x="193" y="111" width="24" height="17" fill="#f2a441"/>

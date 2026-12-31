@@ -25,8 +25,8 @@ def svg(rows):
   def fill(x, y, w, h, color):
     result.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>')
 
-  label(34, 51, "晚一秒起步，哪些折返時間仍會發生碰撞？", 32, weight=700)
-  label(34, 88, "每格改變行人開始折返的時間 0.1 秒。各次獨立計至首次接觸，未接觸則計至第 15 秒。", 18)
+  label(34, 51, "多等一秒再放行，哪些折返時間仍會發生碰撞？", 32, weight=700)
+  label(34, 88, "每格改變折返時間 0.1 秒。相同輸入共用車輛軌跡，各格計至首次接觸或第 15 秒。", 18)
   for i, (code, title) in enumerate(zip(COLORS, ("車頭接觸", "車側接觸", "車尾通過", "最後停住"), strict=True)):
     fill(35+i*158, 111, 24, 17, COLORS[code])
     label(68+i*158, 126, title)
