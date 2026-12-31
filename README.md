@@ -17,6 +17,7 @@
 | 停車輕保持、`altis_sim` 模擬工具、繁體中文介面 | 輕保持，預設開啟 | 這份 README |
 | 轉向極限彎道限速、`corolla_sim` 模擬工具 | 彎道限速，預設開啟 | [ALTIS.md](ALTIS.md) |
 | 地圖速限的修正、`corolla_sil` 模擬工具（包含面板安全層）、行車紀錄檢查工具、加裝模組的車第一次上路的分階段程序 | 速限修正；速限控制車速預設關閉，只顯示 | [docs/altis/README.md](docs/altis/README.md) |
+| `corolla_cil` 模擬工具：從鏡頭畫面開始、含轉向的完整閉迴路，量測對行人、腳踏車、路上物體與彎道的實際反應 | 彎道限速會依這台車學到的轉向能力往下修 | [openpilot/tools/corolla_cil/README.md](openpilot/tools/corolla_cil/README.md) |
 
 合併時怎麼處理衝突、合併後重跑了哪些檢查，見最後的「合併紀錄」。
 
@@ -43,6 +44,7 @@
 | 地圖速限的修正 | 修正 sunnypilot 速限模組的時鐘錯誤：地圖資料過期的檢查原本永遠不成立，「前方速限變低時提前減速」原本永遠不觸發。只有在你把速限模式設成控制車速時才影響行車。見 [docs/altis/README.md](docs/altis/README.md) |
 | `corolla_sim` 模擬工具 | `openpilot/tools/corolla_sim/`，405 段實車前車重播與 170 條彎道，彎道限速的依據 |
 | `corolla_sil` 模擬工具與行車紀錄檢查工具 | `openpilot/tools/corolla_sil/`。模擬在 CAN 訊號層級進行，每個送出的訊框都經過真正的面板安全程式檢查；`drive_check.py` 讀裝置錄下的行車紀錄，判斷加裝的模組有沒有干擾 |
+| `corolla_cil` 模擬工具 | `openpilot/tools/corolla_cil/`。3D 世界的鏡頭畫面 → 真正的駕駛模型 → 真正的規劃與縱橫向控制 → 真正的面板安全程式 → 虛擬 Altis。不上車，裝置上不會安裝它需要的東西 |
 
 除此之外的程式與 sunnypilot 完全相同。面板（panda）安全限制沒有動：加速度指令範圍仍是 −3.5 到 +2.0 m/s²。
 

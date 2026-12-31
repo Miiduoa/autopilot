@@ -31,6 +31,11 @@
 新功能讀取行駛模型預測的路徑曲率，算出每一段彎道 EPS 撐得住的最高車速（留 10% 餘裕），然後限制加速度，讓車在進彎前就降到那個速度。直線和緩彎完全不受影響。
 
 - 最大煞車 2 m/s²，煞車建立速度 1.5 m/s³，不會把車速壓到 11 km/h 以下
+- **會跟著這台車自己的轉向能力往下修。** 上表是車隊的量測值。裝置上的 `torqued` 會在行駛中學習「這台車的轉向扭力能換到多少橫向加速度」，
+  橫向控制器本來就用這個學習值。現在彎道限速也用：學到的能力比車隊值弱多少，上表的極限就等比例降多少（最多降 30 %，
+  也就是 `torqued` 自己接受的範圍）。學到的能力比車隊值強時不會調高。`torqued` 還沒學到東西時回報的就是車隊值，極限不變。
+  做這項修改的原因見 [`openpilot/tools/corolla_cil/README.md`](openpilot/tools/corolla_cil/README.md)：模擬一台轉向弱 20 % 的車時，
+  用車隊值限速會讓方向盤扭力在彎中打到上限
 - 只在「sunnypilot 控制縱向」時作用
 - 車機設定 → Cruise → **Steering Limit Curve Speed**（中文介面：設定 → 巡航 → 轉向極限彎道限速）可關閉，預設開啟
 - 程式：`openpilot/sunnypilot/selfdrive/controls/lib/steer_limit_speed.py`

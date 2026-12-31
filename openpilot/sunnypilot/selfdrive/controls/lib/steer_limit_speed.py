@@ -24,6 +24,7 @@ PARAM = "SteerLimitSpeed"
 PARAM_UPDATE_PERIOD = 3.0  # s
 
 MARGIN = 0.9             # plan for 90% of the limit: torque is also needed for bank, wind and corrections
+MIN_SCALE = 0.7          # torqued accepts a learned factor down to 30% below the fleet value, the limit follows it that far
 COMFORT_LAT_ACCEL = 2.8  # same ceiling as CurveSpeed, never plan for more than this
 MIN_ACCEL = -2.0         # m/s^2, the most this will brake for a curve
 MAX_JERK_DOWN = 1.5      # m/s^3, how fast the braking builds
@@ -53,6 +54,11 @@ class SteerLimitSpeed:
   def __init__(self, CP: structs.CarParams, dt: float = DT_MDL):
     self.limit = get_limit(CP)
     self.dt = dt
+    # what the fleet gets out of full steering torque, by the numbers the lateral controller starts from
+    self.fleet_authority = 0.0
+    if self.limit is not None and CP.lateralTuning.which() == 'torque':
+      self.fleet_authority = CP.lateralTuning.torque.latAccelFactor - CP.lateralTuning.torque.friction
+    self.scale = 1.0
     self.params = Params()
     self.frame = -1
     self.enabled = True
@@ -63,9 +69,21 @@ class SteerLimitSpeed:
     self.accel = NO_LIMIT
     self.active = False
 
+  def set_learned_steering(self, torque_params) -> None:
+    """torqued learns how much lateral acceleration this car gets out of its steering torque, and the lateral controller
+    steers by it. The table above is the fleet's: a car that gets less out of the same torque holds less in a curve too,
+    so the limit comes down with it. A car that gets more keeps the fleet's limit, this only ever lowers it.
+    These are the numbers controlsd hands to the lateral controller, taken under the same condition: until torqued has
+    learned something they are the fleet's, afterwards they are what it learned, on this drive or on earlier ones."""
+    if self.fleet_authority <= 0.0 or not torque_params.useParams:
+      return
+    factor, friction = torque_params.latAccelFactorFiltered, torque_params.frictionCoefficientFiltered
+    if np.isfinite(factor) and np.isfinite(friction) and factor > 0.0:
+      self.scale = float(np.clip((factor - friction) / self.fleet_authority, MIN_SCALE, 1.0))
+
   def max_lat_accel(self, v):
     bp, val = self.limit
-    return np.minimum(MARGIN * np.interp(v, bp, val), COMFORT_LAT_ACCEL)
+    return np.minimum(MARGIN * self.scale * np.interp(v, bp, val), COMFORT_LAT_ACCEL)
 
   def update(self, model, v_ego: float, a_target_prev: float) -> float:
     if self.limit is None:
