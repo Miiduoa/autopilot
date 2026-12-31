@@ -80,6 +80,41 @@ class TestFeed(unittest.TestCase):
     self.assertEqual([ms for ms, seen in feed.deliveries if seen], [8050])
     self.assertEqual(len(feed.deliveries), 80)
 
+  def test_velocity_fit_is_causal_and_restarts_after_miss(self):
+    original, trend = RangeGate(), RangeGate(velocity="trend")
+    for i in range(9):
+      for gate in (original, trend):
+        gate.update(Reading(100 * i, 37.2, -5. + .15 * i, 1.2), 0., 7.)
+        if i:
+          self.assertAlmostEqual(gate.lateral_speed(), 1.5)
+    self.assertEqual((len(original.history), len(trend.history)), (2, 6))
+    for gate in (original, trend):
+      gate.update(Reading(900, 37.2, -3.8, 1.2), 0., 7.)
+    self.assertEqual(original.lateral_speed(), 0.)
+    expected = np.polyfit(np.arange(.4, 1., .1), list(trend.history), 1)[0]
+    self.assertAlmostEqual(trend.lateral_speed(), expected)
+    trend.update(None, 0., 7.)
+    trend.update(Reading(1100, 37.2, 2., 1.2), 0., 7.)
+    with self.assertRaises(ValueError):
+      trend.lateral_speed()
+    trend.update(Reading(1200, 37.2, 1.8, 1.2), 0., 7.)
+    self.assertAlmostEqual(trend.lateral_speed(), -2.)
+
+  def test_combination_preserves_either_conflict(self):
+    with self.assertRaises(ValueError):
+      RangeGate(velocity="guess")
+    # At 5 m the earliest predicted arrival is 0.60 s. A very fast
+    # velocity can place the entire crossing before that time.
+    for ys, expected in (((-3., -3.3, -3.2), [5., None, 5.]), ((-3.8, -3., -3.1), [None, 5., 5.])):
+      results = []
+      for velocity in ("pair", "trend", "both"):
+        gate = RangeGate(velocity=velocity)
+        for i, y in enumerate(ys):
+          self.assertIsNone(gate.hold)
+          gate.update(Reading(100 * i, 5., y, 1.2), 0., 7.)
+        results.append(gate.hold)
+      self.assertEqual(results, expected)
+
   def test_underestimate_can_place_conflict_behind_bumper(self):
     feed = Feed(MOTIONS["walker"], (*IDEAL[:57], (1., .5, 0.), *MISS[58:]))
     before = feed.sample(5600, 36.)

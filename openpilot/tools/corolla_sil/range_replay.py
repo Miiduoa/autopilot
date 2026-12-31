@@ -53,26 +53,46 @@ def load(path: Path) -> dict[str, TRACE]:
 
 class RangeGate:
   """10 Hz counterpart of CrossingGate('predict'). Two consecutive samples span 100 ms."""
-  def __init__(self):
+  def __init__(self, *, velocity: str = "pair"):
+    if velocity not in ("pair", "trend", "both"):
+      raise ValueError("Unknown lateral velocity comparison")
+    self.velocity = velocity
+    self.history: deque[float] = deque(maxlen=2 if velocity == "pair" else 6)
     self.previous: Reading | None = None
     self.clear_since: int | None = None
     self.hold: float | None = None
 
+  def lateral_speed(self) -> float:
+    """Causal least-squares slope over uninterrupted, equally spaced samples."""
+    n = len(self.history)
+    if n < 2:
+      raise ValueError("At least two observations required")
+    if n == 2:
+      return (self.history[1] - self.history[0]) * 1000. / PERIOD
+    weights = [i - (n - 1) / 2. for i in range(n)]
+    slope = sum(w * y for w, y in zip(weights, self.history, strict=True)) / sum(w * w for w in weights)
+    return slope * 1000. / PERIOD
+
   def update(self, obs: Reading | None, x: float, speed: float) -> None:
     prev, self.previous = self.previous, obs
     if obs is None:
+      self.history.clear()
       self.clear_since = None
       return
+    self.history.append(obs.y)
     conflict = abs(obs.y) <= obs.bound
     if prev is not None:
       if obs.ms != prev.ms + PERIOD:
         raise ValueError("Missing captures must be explicit")
-      vy = (obs.y - prev.y) * 1000. / PERIOD
-      if not conflict and obs.y * vy < 0.:
-        enter = (abs(obs.y) - obs.bound) / abs(vy)
-        leave = (abs(obs.y) + obs.bound) / abs(vy)
-        earliest = max(0., obs.near - x) / max(speed, 30. / 3.6)
-        conflict = enter <= 4. and leave >= earliest
+      velocities = [self.lateral_speed()]
+      if self.velocity == "both" and len(self.history) > 2:
+        velocities.append((obs.y - prev.y) * 1000. / PERIOD)
+      for vy in velocities:
+        if not conflict and obs.y * vy < 0.:
+          enter = (abs(obs.y) - obs.bound) / abs(vy)
+          leave = (abs(obs.y) + obs.bound) / abs(vy)
+          earliest = max(0., obs.near - x) / max(speed, 30. / 3.6)
+          conflict = enter <= 4. and leave >= earliest
     if conflict:
       self.hold = obs.near
     if conflict or abs(obs.y) < obs.bound + .25 or prev is None:
@@ -85,12 +105,12 @@ class RangeGate:
 
 class Feed:
   """Sample in the simulated camera frame. Preserve capture-time pose through the delay."""
-  def __init__(self, motion: Motion | None, trace: TRACE):
+  def __init__(self, motion: Motion | None, trace: TRACE, *, velocity: str = "pair"):
     if len(trace) != COUNT or PERIOD % FRAME or DELAY % FRAME:
       raise ValueError("Inconsistent sensor or model timing")
     self.camera = Camera(motion, delay_ms=DELAY)
     self.trace = trace
-    self.gate = RangeGate()
+    self.gate = RangeGate(velocity=velocity)
     self.pending: deque[tuple[int, Reading | None, float, float]] = deque()
     self.deliveries: list[tuple[int, bool]] = []
     self.next_ms = 0
@@ -147,9 +167,9 @@ class RangeLoop(JunctionLoop):
     return decision
 
 
-def evaluate(scene: str, plant: str, trace: TRACE) -> dict:
+def evaluate(scene: str, plant: str, trace: TRACE, *, velocity: str = "pair") -> dict:
   motion = MOTIONS[scene]
-  feed = Feed(motion, trace)
+  feed = Feed(motion, trace, velocity=velocity)
   with isolated_params(), JunctionNav(APPROACH.route, TURN) as nav:
     Params().put_bool(PARAM, True, block=True)
     loop = RangeLoop(plant, nav, feed)

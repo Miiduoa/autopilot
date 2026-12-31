@@ -1,0 +1,11 @@
+scope,source,threshold,seq,frames,labels,hits,misses,outputs,unmatched,empty_frames,empty_outputs
+sample,faster,0.5,13,32,100,79,21,246,167,6,38
+sample,faster,0.5,16,209,2027,1241,786,1735,494,0,0
+sample,faster,0.5,17,145,782,605,177,925,320,0,0
+sample,faster,0.5,18,32,0,0,0,5,5,32,5
+sample,faster,0.5,19,32,196,117,79,216,99,0,0
+sample,faster,0.25,13,32,100,83,17,517,434,6,97
+sample,faster,0.25,16,209,2027,1328,699,2433,1105,0,0
+sample,faster,0.25,17,145,782,624,158,1463,839,0,0
+sample,faster,0.25,18,32,0,0,0,15,15,32,15
+sample,faster,0.25,19,32,196,128,68,406,278,0,0

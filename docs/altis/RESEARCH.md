@@ -4,12 +4,40 @@
 
 基底為 [Miiduoa/autopilot 96643b0](https://github.com/Miiduoa/autopilot/tree/96643b09cc039ea7329463d6b2799f0e6dcffe6a)，已含 sunnypilot。模擬指定非油電的 `TOYOTA_COROLLA_TSS2`。2019 年 11 月的日期不足以確認台灣車型。加裝全速域 ACC 的車還要核對模組、線組位置、韌體辨識與低速退出條件。本文不假定該模組遵守原廠行為。
 
+## 最近兩項實測
+
+- [行人距離與煞停](RANGE.md)使用 KITTI 450 張車載影像。Faster R-CNN 在門檻 0.50 配對 2,042／3,105 個行人框。取兩段連續影片中 17 名行人的漏檢與定位誤差，分別移植到兩種車輛模型的合成路口，34 次橫越有 12 次接觸、8 次停到結束、14 次駛離。另選已知反例比較兩種行人速度估計，合併判斷仍有 2／20 次橫越接觸、18／20 次路邊停到結束。測試沒有涵蓋未配對輸出對實際煞車的影響。
+- [相鄰車道車流](TRAFFIC.md)使用 US-101 482 組事件，各比較五種假設。即使使用其他車輛在錄影中的座標和身分做短期預測，仍有警示太晚和額外阻擋。沒有讓轉向控制器執行換道。
+
+兩項研究共實際執行 480 場行人閉迴路模擬及 1,601 次虛擬換道訊號重播。兩種實驗分開進行，資料相同的輸入會共用運算。下列 204 項針對性回歸測試均符合斷言，包含預期重現接觸、誤停及延遲警示的測試。這組和第一輪的回歸範圍有重疊，不加總為功能通過數。
+
+<details>
+<summary>重跑這 204 項測試</summary>
+
+使用下方已完成編譯的獨立開發環境，以 Bash 從儲存庫根目錄執行。需要本機 IPC 與導航測試用的本機伺服器。
+
+```bash
+(
+  unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
+  export OPENBLAS_NUM_THREADS=1
+  python -m unittest \
+  openpilot.tools.corolla_sil.{test_kitti_detect,test_kitti_labels,test_kitti_range,test_kitti_regionlets,test_range_replay,test_pedestrian_eval} \
+  openpilot.tools.corolla_sil.{test_video_alignment,test_video_eval,test_video_evidence,test_video_labels,test_video_masks,test_video_public,test_video_recovery,test_video_tracker} \
+  openpilot.tools.corolla_sil.{test_group_evidence,test_group_score,test_junction_evidence,test_yield_evidence,test_isolation,test_kitti_unmatched,test_range_evidence} \
+  openpilot.tools.corolla_sil.{test_ngsim,test_lane_intent,test_lane_change,test_traffic,test_traffic_intrusion,test_traffic_evidence} \
+  openpilot.tools.corolla_sil.{test_navigation,test_junction_nav,test_signals,test_route_turns,test_pcs_overlap,test_pcs_events} \
+  opendbc.safety.tests.test_corolla_pcs openpilot.selfdrive.navigation.tests.test_navigation
+)
+```
+
+</details>
+
 ## 實際執行的範圍
 
 |能力|證據|仍缺少的證據|
 |---|---|---|
-|偵測行人|獨立 COCO 偵測器對公開照片及[七段真實影片](VIDEO.md)的逐框評分、軌跡錯配及漏訊測試|C3X 的模型、鏡頭標定、距離與速度估計、台灣路口及雨夜資料|
-|橫穿、停步、遮蔽|假設有合成的行人位置，再經實際 RadarD、縱向規劃、控制、Toyota CAN、panda 與模擬車|僅影片的漏檢時序接入此迴路，沒有影像定位、實際 PCS 制動或後車追撞模型|
+|偵測行人|公開照片、[七段影片](VIDEO.md)逐框評分、[KITTI 車載影像的偵測、距離估計與煞停重播](RANGE.md)|C3X 的模型、鏡頭標定、距離與速度估計、台灣路口及雨夜資料|
+|橫穿、停步、遮蔽|假設有合成的行人位置，再經實際 RadarD、縱向規劃、控制、Toyota CAN、panda 與模擬車|僅將錄影中的漏檢和位置誤差移植到合成行人，沒有實車影像閉迴路、實際 PCS 制動或後車追撞模型|
 |跟車與停走|既有虛擬車、錄製前車軌跡、ACC_TYPE 1 和 2、低速退出反例|模組對 CAN 的實際改寫、坡道溜車、煞車保持所需力量|
 |導航|離線路線和 GPS 重播，檢查轉彎提示、抵達、失效與恢復，另在桌面依提示選用模擬彎道|實機 C3X 介面、線上路徑服務及導航到操控的連接|
 |轉彎|已知道路幾何，縱向閉迴路與離線運動學回授，測試導航距離偏移及轉向延遲|實車橫向回授、路線選擇、多車路權判斷、側向障礙物與輪胎側滑|
