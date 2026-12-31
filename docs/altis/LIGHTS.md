@@ -35,6 +35,20 @@
 
 [逐張結果](research/light_predictions.csv)包含照片編號、真值、三種輸出、最多票數、最高色差分數和分差。[完整交叉表](research/light_confusion.csv)保留黃燈和未知。一般條件下近鄰法把紅燈判為綠燈的四張編號以 `1bf3b8f8`、`5e7aee41`、`6eeed927`、`8ad8f60f` 開頭。最後一張色差法判紅，近鄰法有 3 票判綠，一致檢查回報未知。上部遮蔽時，近鄰法另把 36 張紅燈判為黃燈，一致檢查將 181 張紅燈全數列為未知。
 
+## 排除背景相似的訓練照片
+
+為了檢查原本的切分是否可能高估辨色能力，追加一組[外觀相近照片分群](research/light_similarity_groups.csv)實驗。固定原本的三種分類規則，保留同一批 297 張一般測試照。對每張照片取左右各六分之一寬的直條，寬度向下取整。兩條各用雙線性縮放至 2 × 24 像素，按 RGB 值計算兩張照片的 288 個通道值之均方根差。把差異不超過指定值的照片相連，經其他照片間接相連的也算同群。分群採用兩個切分的影像，不使用紅黃綠標籤。
+
+對每張測試照，單獨剔除與該張同群的訓練照後重新做近鄰投票，再檢查原本的一致性規則。下表列出兩組門檻。色差法不用訓練集，輸出不受影響。
+
+|門檻（RGB 0 至 255）|直接相連／297|僅間接相連／297|單次最多移除訓練照|近鄰紅判綠／181|近鄰綠判紅／107|一致法紅燈未知／181|
+|---|---:|---:|---:|---:|---:|---:|
+|未移除|—|—|0|4|1|8|
+|8|73|1|137|3|1|8|
+|16|171|4|325|4|0|15|
+
+[逐張對照](research/light_similarity.csv)顯示，門檻 8 時編號以 `5e7aee41` 開頭的紅燈由綠改判為紅，但另三張仍判綠。[全部分類結果](research/light_similarity_confusion.csv)包含各群和零樣本的類別。較寬的門檻把更多類似天空、燈殼或光線連在一起，移除訓練照的數量也會變多。缺少路口與拍攝時間資料，無法確定這些照片是否實際拍到同一盞燈，也無法把這些結果視為獨立場景驗證。沒有把兩輪加總為 594 張新照片，也沒有為這項敏感度檢查重跑車輛模擬。
+
 ## 煞停與越線
 
 沿用[停止線模擬](RESEARCH.md#號誌遺失與停止線)的兩種虛擬車，初速 30 km/h，起點到停止線 36 公尺，觀察 16 秒。假設線位完全準確。從第 0.2 秒開始將單張照片的輸出持續送入相同情境。真實紅燈於第 10 秒轉綠，假設第 10.2 秒正確看見綠燈。真實綠燈維持不變，錯誤辨識也持續到片尾。兩種情境的恢復假設不同。
@@ -75,8 +89,9 @@
   python -m openpilot.tools.corolla_sil.light_data "$dir/lights.zip" --csv "$dir/light_data.csv"
   python -m openpilot.tools.corolla_sil.light_color "$dir/lights.zip" --out "$dir"
   python -m openpilot.tools.corolla_sil.light_replay "$dir/light_confusion.csv" --out "$dir"
+  python -m openpilot.tools.corolla_sil.light_similarity "$dir/lights.zip" --out "$dir"
   for f in "$dir"/*.csv; do diff -q "docs/altis/research/$(basename "$f")" "$f"; done
-  python -m unittest openpilot.tools.corolla_sil.{test_light_data,test_light_color,test_light_replay,test_signals}
+  python -m unittest openpilot.tools.corolla_sil.{test_light_data,test_light_color,test_light_replay,test_signals,test_light_similarity}
 )
 ```
 
