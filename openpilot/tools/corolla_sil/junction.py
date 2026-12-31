@@ -151,12 +151,15 @@ class JunctionLoop(ClosedLoop):
         self.waits.append(t)
     # Capture decisions only until the observed line. Thereafter this
     # benchmark freezes the selected path, including a missing/wrong one.
-    paced = self.evidence.last if self.evidence.policy == "pace" else None
-    acceleration, stop = forecast(x, v_ego, a_ego, obs.line, waiting, paced)
+    acceleration, stop = self._forecast(t, v_ego, a_ego, waiting)
     self.sc.e2e_accel = ([t], [acceleration])
     radar, model = super()._perceive(t, v_ego, a_ego, states)
     model.action.shouldStop = stop
     return radar, model
+
+  def _forecast(self, t: float, v: float, a: float, waiting: bool) -> tuple[float, bool]:
+    paced = self.evidence.last if self.evidence.policy == "pace" else None
+    return forecast(self.car.plant.x, v, a, self.obs.line, waiting, paced)
 
   def _set_alerts(self, cs, cc) -> None:
     self.limited |= bool(self.planner.steer_limit_speed.active)
@@ -168,6 +171,12 @@ def replay(obs: Inputs, plant: str, policy: str, *, duration: float = DURATION) 
     loop = JunctionLoop(obs, plant, policy, nav)
     loop.sc.duration = duration
     result = loop.run()
+  validate_replay(loop, result)
+  return loop, result
+
+
+def validate_replay(loop: JunctionLoop, result: Result) -> None:
+  obs = loop.obs
   c = result.cols
   limiter = loop.planner.steer_limit_speed
   if result.blocked_tx or result.can_invalid or result.safety_invalid or result.disengagements or result.collided:
@@ -183,7 +192,6 @@ def replay(obs: Inputs, plant: str, policy: str, *, duration: float = DURATION) 
         raise RuntimeError("Stale location used as fresh guidance")
     elif route != obs.route or distance is None or not math.isclose(distance, TURN - np.interp(t, result.t, c["x"]), abs_tol=.1):
       raise RuntimeError("Unexpected route output on synthetic straight")
-  return loop, result
 
 
 def at_station(t: np.ndarray, x: np.ndarray, v: np.ndarray, station: float) -> tuple[float | None, float | None]:
