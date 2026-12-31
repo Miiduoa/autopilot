@@ -10,10 +10,11 @@ from openpilot.common.params import Params
 from openpilot.common.realtime import Ratekeeper
 from openpilot.common.swaglog import cloudlog
 from openpilot.selfdrive.navigation.helpers import latest_gps_source, valid_coordinates
-from openpilot.selfdrive.navigation.route import along_path, local_meters
+from openpilot.selfdrive.navigation.route import along_path, local_meters, nearest_segment
 
 REROUTE_DISTANCE = 25
 MANEUVER_TRANSITION_THRESHOLD = 10
+ARRIVAL_TOLERANCE = 5.0  # meters to the requested destination, tighter than the reroute radius
 REROUTE_COUNTER_MIN = 3
 ROUTE_RESEND_PERIOD = 10  # updates (seconds); a restarted mapsd gets the route within this
 RECOMPUTE_HOLD = 10  # updates (seconds) between route requests
@@ -56,6 +57,9 @@ class RouteEngine:
     self.last_bearing = None
 
     self.nav_destination = None
+    self.visited_destination = False
+    self.previous_fix = None
+    self.outgoing_start: float | None = None
     self.step_idx = None
     self.route = None
     self.route_geometry = None  # an (n, 2) array of (longitude, latitude) per step
@@ -155,6 +159,9 @@ class RouteEngine:
         geometry = [step_geometry(step) for step in route]
         self.route, self.route_geometry = route, geometry
         self.step_idx = 0
+        self.visited_destination = False
+        self.previous_fix = None
+        self.outgoing_start = None
       else:
         cloudlog.warning("Got empty route response")
         self.clear_route()
@@ -163,18 +170,81 @@ class RouteEngine:
       cloudlog.exception("failed to get route")
       self.clear_route()
 
+  def step_projection(self) -> tuple[int, float, float, float | None]:
+    """Return step, along-track progress, deviation and optional unconfirmed outgoing progress."""
+    assert self.route is not None and self.route_geometry is not None and self.last_position is not None and self.step_idx is not None
+    progress, deviation = along_path(self.route_geometry[self.step_idx], self.last_position)
+    current = self.step_idx, progress, deviation
+    following = next((i for i in range(self.step_idx + 1, len(self.route)) if self.route[i]['distance'] > 0.), None)
+    if following is None:
+      return *current, None
+
+    # Moving away from a turn does not establish that the turn was taken.
+    outgoing = self.route_geometry[following]
+    along, lateral = along_path(outgoing, self.last_position)
+    threshold = min(MANEUVER_TRANSITION_THRESHOLD, self.route[following]['distance'] / 2.)
+    if lateral >= deviation or lateral > threshold or along < threshold:
+      return *current, None
+    if self.route[self.step_idx]['distance'] - progress > REROUTE_DISTANCE:
+      # A hairpin can put us back beside the previous leg after GPS recovery.
+      # Accumulate forward travel across fixes so a slow vehicle can also
+      # confirm the leg. Suppress stale guidance while the match is ambiguous.
+      start = along if self.outgoing_start is None else min(self.outgoing_start, along)
+      if along - start < threshold - 1e-6:
+        return *current, start
+    return following, along, lateral, None
+
   def send_instruction(self, *, gps_ok: bool = True):
     msg = messaging.new_message('navInstruction', valid=True)
 
     if not gps_ok or self.step_idx is None:
+      self.previous_fix = None
+      self.outgoing_start = None
       msg.valid = False
       self.pm.send('navInstruction', msg)
       return
 
-    assert self.route is not None and self.route_geometry is not None and self.last_position is not None
+    assert self.route is not None and self.last_position is not None and self.nav_destination is not None
+    index, along_geometry, deviation, self.outgoing_start = self.step_projection()
+    if self.outgoing_start is not None:
+      self.previous_fix = None
+      msg.valid = False
+      self.pm.send('navInstruction', msg)
+      return
+    if index != self.step_idx:
+      self.step_idx = index
+      self.recompute_hold = self.reroute_counter = 0
+
+    previous = self.previous_fix
+    self.previous_fix = self.last_position if deviation <= REROUTE_DISTANCE else None
     step = self.route[self.step_idx]
-    along_geometry, _ = along_path(self.route_geometry[self.step_idx], self.last_position)
-    distance_to_maneuver_along_geometry = step['distance'] - along_geometry
+    distance_to_maneuver_along_geometry = max(0., step['distance'] - along_geometry)
+    future = self.route[self.step_idx + 1:]
+    if not any(s['distance'] for s in future):
+      # Some route responses end with an extra zero-distance arrival marker.
+      # Only a fresh observation near the requested destination on the final
+      # leg permits clearing it later. A missed turn must preserve the request.
+      position = local_meters(self.last_position, self.nav_destination)
+      if (deviation <= REROUTE_DISTANCE and distance_to_maneuver_along_geometry <= MANEUVER_TRANSITION_THRESHOLD and
+          np.linalg.norm(position) <= REROUTE_DISTANCE):
+        # At 1 Hz the vehicle may cross the destination between two fixes.
+        # Do not interpolate across a reported GPS outage or off-route fix.
+        start = local_meters(previous, self.nav_destination) if previous is not None else position
+        _, _, closest = nearest_segment(start[None], position[None], np.zeros(2))
+        if closest <= ARRIVAL_TOLERANCE:
+          self.visited_destination = True
+      elif self.visited_destination and np.linalg.norm(position) > REROUTE_DISTANCE:
+        if self.requested_destination() == self.nav_destination:
+          self.params.remove("NavDestination")
+        self.clear_route()
+        msg.valid = False
+        self.pm.send('navInstruction', msg)
+        return
+
+    if deviation > REROUTE_DISTANCE:
+      msg.valid = False
+      self.pm.send('navInstruction', msg)
+      return
 
     # Banner instructions are for the following maneuver step, don't use empty last step
     banner_step = step
@@ -186,25 +256,11 @@ class RouteEngine:
     set_banner(msg.navInstruction, banner_step['bannerInstructions'], distance_to_maneuver_along_geometry)
 
     # Total remaining distance and time: the rest of this step, then every step after it
-    remaining = 1.0 - along_geometry / max(step['distance'], 1)
-    future = self.route[self.step_idx + 1:]
-    msg.navInstruction.distanceRemaining = step['distance'] * remaining + sum(s['distance'] for s in future)
+    remaining = distance_to_maneuver_along_geometry / step['distance'] if step['distance'] else 0.
+    msg.navInstruction.distanceRemaining = distance_to_maneuver_along_geometry + sum(s['distance'] for s in future)
     msg.navInstruction.timeRemaining = step['duration'] * remaining + sum(s['duration'] for s in future)
 
     self.pm.send('navInstruction', msg)
-
-    # Transition to next route segment
-    if distance_to_maneuver_along_geometry < -MANEUVER_TRANSITION_THRESHOLD:
-      if self.step_idx + 1 < len(self.route):
-        self.step_idx += 1
-        self.recompute_hold = 0
-      else:
-        cloudlog.warning("Destination reached")
-
-        # Clear route if driving away from destination
-        if np.linalg.norm(local_meters(self.last_position, self.nav_destination)) > REROUTE_DISTANCE:
-          self.params.remove("NavDestination")
-          self.clear_route()
 
   def send_route(self):
     coords = np.concatenate(self.route_geometry) if self.route_geometry is not None else np.empty((0, 2))
@@ -217,18 +273,18 @@ class RouteEngine:
     self.route_geometry = None
     self.step_idx = None
     self.nav_destination = None
+    self.visited_destination = False
+    self.previous_fix = None
+    self.outgoing_start = None
+    self.reroute_counter = 0
 
   def should_recompute(self):
     if self.step_idx is None:
       return True
 
     assert self.route is not None and self.route_geometry is not None and self.last_position is not None
-    # Don't recompute in last segment, assume destination is reached
-    if self.step_idx == len(self.route) - 1:
-      return False
-
     # TODO: Check for going wrong way in segment
-    if along_path(self.route_geometry[self.step_idx], self.last_position)[1] > REROUTE_DISTANCE:
+    if self.step_projection()[2] > REROUTE_DISTANCE:
       self.reroute_counter += 1
     else:
       self.reroute_counter = 0

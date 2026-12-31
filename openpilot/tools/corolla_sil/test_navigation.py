@@ -169,3 +169,119 @@ class TestNavigationReplay(unittest.TestCase):
     self.engine.recompute_hold = 0
     response.json.return_value = good
     self.assertTrue(self.step(20).valid)
+
+  def test_recover_to_same_destination_after_missed_turn(self):
+    # Drive east past the requested right turn. The service then offers a
+    # different approach south and west to the original destination.
+    self.assertTrue(self.step(0.).valid)
+    for east in range(10, 151, 10):
+      msg = self.step(east)
+      if east == 150:
+        self.assertFalse(msg.valid)
+      else:
+        self.assertTrue(msg.valid)
+        self.assertEqual(msg.navInstruction.maneuverType, "turn")
+        self.assertGreaterEqual(msg.navInstruction.maneuverDistance, 0.)
+    for east in (160, 170):
+      self.assertFalse(self.step(east).valid)
+    self.get.assert_called_once()
+    saved = self.params["NavDestination"].copy()
+    replacement = [
+      {"geometry": {"coordinates": [point(180), point(180, 100)]}, "distance": 100., "duration": 10.,
+       "bannerInstructions": [{"distanceAlongGeometry": 100., "primary": {"type": "turn", "modifier": "right"}}]},
+      {"geometry": {"coordinates": [point(180, 100), point(120, 100)]}, "distance": 60., "duration": 6.,
+       "bannerInstructions": [{"distanceAlongGeometry": 60., "primary": {"type": "arrive"}}]},
+    ]
+    self.get.return_value.json.return_value = {"routes": [{"legs": [{"steps": replacement}]}]}
+    rerouted = self.step(180)
+    self.assertTrue(rerouted.valid)
+    self.assertAlmostEqual(rerouted.navInstruction.distanceRemaining, 160., delta=.01)
+    self.assertIn(f";{saved['longitude']},{saved['latitude']}", self.get.call_args.args[0])
+    distances = []
+    for x, y in [(180, s) for s in range(10, 101, 10)] + [(e, 100) for e in range(170, 119, -10)]:
+      message = self.step(x, y)
+      self.assertTrue(message.valid)
+      distances.append(message.navInstruction.distanceRemaining)
+    self.assertAlmostEqual(distances[-1], 0., delta=.01)
+    self.assertEqual(distances, sorted(distances, reverse=True))
+    self.assertEqual(self.params["NavDestination"], saved)
+    self.assertTrue(self.engine.visited_destination)
+    self.assertEqual(self.get.call_count, 2)
+
+  def test_off_route_position_cannot_record_a_visit(self):
+    saved = self.params["NavDestination"].copy()
+    self.get.return_value.json.return_value["routes"][0]["legs"][0]["steps"] = [
+      {"geometry": {"coordinates": [point(20, 85), point(120, 85)]}, "distance": 100., "duration": 10., "bannerInstructions": []},
+    ]
+    self.assertTrue(self.step(20, 85).valid)
+    for east in (120, 140):
+      self.assertFalse(self.step(east, 120).valid)
+      self.assertFalse(self.engine.visited_destination)
+    self.assertEqual(self.params['NavDestination'], saved)
+
+  def test_diagonal_fork_does_not_count_as_a_visit(self):
+    self.params["NavDestination"] = dict(zip(("longitude", "latitude"), point(110, 10), strict=True))
+    self.get.return_value.json.return_value["routes"][0]["legs"][0]["steps"] = [
+      {"geometry": {"coordinates": [point(0), point(100)]}, "distance": 100., "duration": 10., "bannerInstructions": []},
+      {"geometry": {"coordinates": [point(100), point(110, 10)]}, "distance": 200. ** .5, "duration": 2., "bannerInstructions": []},
+    ]
+    for east in (95, 115, 135):
+      self.step(east)
+      self.assertFalse(self.engine.visited_destination)
+      self.assertEqual(self.engine.step_idx, 0)
+    self.assertIn("NavDestination", self.params)
+
+  def test_parallel_return_after_gps_recovery(self):
+    self.params["NavDestination"] = dict(zip(("longitude", "latitude"), point(0, 5), strict=True))
+    self.get.return_value.json.return_value["routes"][0]["legs"][0]["steps"] = [
+      {"geometry": {"coordinates": [point(0), point(100)]}, "distance": 100., "duration": 10., "bannerInstructions": []},
+      {"geometry": {"coordinates": [point(100), point(100, 5), point(0, 5)]}, "distance": 105., "duration": 11.,
+       "bannerInstructions": [{"distanceAlongGeometry": 100., "primary": {"type": "arrive"}}]},
+    ]
+    self.assertTrue(self.step(95).valid)
+    self.assertFalse(self.step(95, age=4.).valid)
+    for east in (70, 68, 66, 64, 62):
+      self.assertFalse(self.step(east, 5).valid)
+      self.assertEqual(self.engine.step_idx, 0)
+    self.assertTrue(self.step(55, 5).valid)
+    self.assertEqual(self.engine.step_idx, 1)
+    self.assertAlmostEqual(self.step(0, 5).navInstruction.distanceRemaining, 0., delta=.01)
+    self.assertTrue(self.engine.visited_destination)
+
+  def test_missed_destination_across_gps_gap_is_not_a_visit(self):
+    self.step(0.)
+    self.step(120, 65)
+    self.assertFalse(self.step(120, 100, age=3.).valid)
+    self.assertTrue(self.step(120, 117).valid)
+    self.assertFalse(self.engine.visited_destination)
+    for south in (130, 140, 150):
+      self.assertFalse(self.step(120, south).valid)
+      self.assertIn("NavDestination", self.params)
+    self.assertFalse(self.engine.visited_destination)
+
+  def test_final_step_can_request_a_new_route(self):
+    self.assertTrue(self.step(0.).valid)
+    self.assertTrue(self.step(120, 25).valid)
+    self.assertEqual(self.engine.step_idx, 1)
+    self.get.return_value.json.return_value = {"routes": []}
+    for east in (150, 160, 170, 180):
+      self.assertFalse(self.step(east, 30).valid)
+    self.assertEqual(self.get.call_count, 2)
+    self.assertIn("NavDestination", self.params)
+    self.assertIsNone(self.engine.route)
+
+  def test_deletion_not_authorized_for_a_replaced_destination(self):
+    class FakeParams(dict):
+      def remove(self, key):
+        del self[key]
+
+    self.engine.params = FakeParams(self.params)
+    self.step(0.)
+    self.step(120, 100)
+    self.assertTrue(self.engine.visited_destination)
+    self.engine.params["NavDestination"] = {"longitude": 120., "latitude": 20.}
+    self.engine.last_position = point(120, 150)
+    self.engine.send_instruction()
+    self.assertIsNone(self.engine.route)
+    self.assertFalse(self.engine.visited_destination)
+    self.assertEqual(self.engine.params["NavDestination"]["longitude"], 120.)

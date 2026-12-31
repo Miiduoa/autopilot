@@ -4,6 +4,38 @@
 
 基底為 [Miiduoa/autopilot 96643b0](https://github.com/Miiduoa/autopilot/tree/96643b09cc039ea7329463d6b2799f0e6dcffe6a)，已含 sunnypilot。模擬指定非油電的 `TOYOTA_COROLLA_TSS2`。2019 年 11 月的日期不足以確認台灣車型。加裝全速域 ACC 的車還要核對模組、線組位置、韌體辨識與低速退出條件。本文不假定該模組遵守原廠行為。
 
+## 錯過轉彎與導航重算
+
+[導航提示修正](GUIDANCE.md)使用 KITTI 21 段真實定位搭配假想左右轉路線，修正前後各執行 168 次重播和 24 次合成對照。兩步路線每 42 組原有 25 組從未進入終點 25 m 就移除目的地，修正後未重現。重算從 2 組增加至 30 組，提示空窗也增加。沒有連接自動轉向，尚缺真實道路、路線服務及車機驗證。
+
+本輪跑過 413 項回歸測試，全部符合斷言，其中包含要求保留碰撞、漏檢及誤判的測試。下方各節保留歷次測試組合與當輪數量，部分模組後續有增加測試。
+
+<details>
+<summary>重現本輪 413 項回歸測試</summary>
+
+使用[已編譯的主開發環境](#重新執行)，需要本機 IPC 和測試用的本機伺服器。
+
+```bash
+(
+  unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
+  export OPENBLAS_NUM_THREADS=1
+  python -m unittest \
+    openpilot.tools.corolla_sil.{test_kitti_detect,test_kitti_labels,test_kitti_range,test_kitti_regionlets,test_range_replay,test_pedestrian_eval,test_video_alignment,test_video_eval,test_video_evidence,test_video_labels,test_video_masks,test_video_public,test_video_recovery,test_video_tracker,test_group_evidence,test_group_score,test_junction_evidence,test_yield_evidence,test_isolation,test_kitti_unmatched,test_range_evidence,test_ngsim,test_lane_intent,test_lane_change,test_traffic,test_traffic_intrusion,test_traffic_evidence} \
+    openpilot.tools.corolla_sil.{test_navigation,test_junction_nav,test_signals,test_route_turns,test_pcs_overlap,test_pcs_events} \
+    opendbc.safety.tests.test_corolla_pcs \
+    openpilot.selfdrive.navigation.tests.test_navigation \
+    openpilot.tools.corolla_sil.{test_kitti_stationary,test_kitti_tracks,test_kitti_occupancy,test_kitti_tracking_evidence,test_crowd,test_crowd_score,test_crowd_health,test_crowd_evidence} \
+    openpilot.tools.corolla_sil.{test_kitti_band,test_kitti_motion,test_kitti_moving,test_moving_projection,test_moving_eval,test_moving_events,test_moving_extra,test_moving_evidence,test_moving_replay,test_moving_controls,test_moving_replay_evidence} \
+    openpilot.tools.corolla_sil.{test_moving_gate,test_moving_attribution,test_light_data,test_light_color} \
+    openpilot.tools.corolla_sil.{test_light_replay,test_moving_virtual_evidence,test_moving_camera_evidence} \
+    openpilot.tools.corolla_sil.{test_light_similarity,test_moving_trace} \
+    openpilot.tools.corolla_sil.test_moving_trace_evidence \
+    openpilot.tools.corolla_sil.test_nav_missed
+)
+```
+
+</details>
+
 ## 追查行人停讓位置與控制反應
 
 [260 組逐步回查](TRACE.md)共核對 37,819 次判斷。延伸預測的 36 組有 20 組接觸行人，全部曾採用正確行人的界線。某次重啟後有 85 個 10 ms 樣本的規劃目標為負，虛擬車仍持續加速直至接觸。另跑 128 組擴大橫向篩選實驗，同一項調整在一個偵測器減少兩組接觸，在另一個新增一組。沒有改動實車煞車或重新起步。另以[相似背景分群](LIGHTS.md#排除背景相似的訓練照片)重評號誌照片，排除同群訓練照後，近鄰法仍有 3 至 4 張紅燈判綠。
@@ -65,7 +97,7 @@
 |偵測行人|公開照片、[七段影片](VIDEO.md)逐框評分、[KITTI 車載影像的偵測、距離估計與煞停重播](RANGE.md)|C3X 的模型、鏡頭標定、距離與速度估計、台灣路口及雨夜資料|
 |橫穿、停步、遮蔽|合成的行人位置、[固定視角多人錄影](CROWD.md)、[移動鏡頭的延遲警示](MOVING.md)、[依虛擬車位置重算停讓目標](CAMERA.md)，經縱向規劃、控制、Toyota CAN、panda 與模擬車|沒有隨車移動的影像閉迴路、實際 PCS 制動或後車追撞模型|
 |跟車與停走|既有虛擬車、錄製前車軌跡、ACC_TYPE 1 和 2、低速退出反例|模組對 CAN 的實際改寫、坡道溜車、煞車保持所需力量|
-|導航|離線路線和 GPS 重播，檢查轉彎提示、抵達、失效與恢復，另在桌面依提示選用模擬彎道|實機 C3X 介面、線上路徑服務及導航到操控的連接|
+|導航|[錯過轉彎、保留目的地與重算](GUIDANCE.md)、GPS 失效與恢復，另在桌面依提示選用模擬彎道|實機 C3X 介面、線上路徑服務及導航到操控的連接|
 |轉彎|已知道路幾何，縱向閉迴路與離線運動學回授，測試導航距離偏移及轉向延遲|實車橫向回授、路線選擇、多車路權判斷、側向障礙物與輪胎側滑|
 |換道意圖|虛擬 Toyota 訊框、路緣判斷、施力及[錄製車流的 482 個情境](TRAFFIC.md)|實車盲點訊號、駕駛監控、換道軌跡和實際轉向|
 |號誌與停止線|[裁切燈具辨色](LIGHTS.md)、獨立紅綠燈時間表與合成觀測，量測越線及假想橫向交通接觸|全景偵測與追蹤號誌、對應車道、停止線定位、黃燈和路權|

@@ -1,10 +1,13 @@
 """Navigation replay fixtures and independent scoring, without external data or a network."""
+import csv
 import itertools
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 
+from openpilot.selfdrive.navigation.route import METERS_PER_DEGREE, along_path
 from openpilot.tools.corolla_sil.nav_missed import APPROACH, EXIT, RADIUS, SCALE, closest, control, replay, route
 
 
@@ -85,13 +88,14 @@ class TestMissedRoute(unittest.TestCase):
     self.assertEqual(replay(track, "left", True, False), r)
 
   def test_driving_straight_never_visits_either_destination(self):
-    # Different RouteEngine versions may request a reroute or remove the
-    # destination. Only an actual deletion counts toward removed_without_visit.
     for direction, marker, dense in scenarios():
       r = replay(control("straight", direction), direction, marker, dense)
       self.assertAlmostEqual(r["min_goal_m"], EXIT)
       self.assertGreater(r["end_off_m"], RADIUS)
-      self.assertEqual(r["removed_without_visit"], r["removed_s"] is not None)
+      self.assertIsNone(r["removed_s"])
+      self.assertIsNone(r["arrive_banner_s"])
+      self.assertIsNone(r["first_negative_far_s"])
+      self.assertIsNotNone(r["reroute_s"])
       self.assertIsNotNone(r["first_off_s"])
 
   def test_only_full_seconds_and_past_samples_count(self):
@@ -108,3 +112,59 @@ class TestMissedRoute(unittest.TestCase):
         replay(track, "left", True, False)
     with self.assertRaises(ValueError):
       replay(np.zeros((1, 3)), "other", True, False)
+
+
+class TestRouteProgress(unittest.TestCase):
+  def test_projection_is_clamped_and_invariant_to_extra_points(self):
+    for xs in ([0, 100], [0, 0, 30, 60, 100, 100]):
+      path = np.column_stack((xs, np.zeros(len(xs)))) / METERS_PER_DEGREE
+      for x, y, progress, offset in ((-20, 0, 0, 20), (45, 20, 45, 20), (110, 0, 100, 10), (100, 40, 100, 40)):
+        self.assertTrue(np.allclose(along_path(path, np.array([x, y]) / METERS_PER_DEGREE), (progress, offset)))
+    self.assertEqual(along_path(np.zeros((2, 2)), [0., 0.]), (0., 0.))
+
+
+class TestMissedEvidence(unittest.TestCase):
+  @staticmethod
+  def table(suffix):
+    with (Path(__file__).resolve().parents[3] / f"docs/altis/research/nav_{suffix}.csv").open(newline="") as stream:
+      rows = list(csv.DictReader(stream))
+    assert len(rows) == 192
+    return {tuple(r[k] for k in ("source", "seq", "direction", "marker", "dense")): r for r in rows}
+
+  def test_complete_grid_and_cutoffs(self):
+    inputs = [("kitti", str(i)) for i in range(21)] + [(kind, "") for kind in ("stop", "past", "straight")]
+    for name in ("before", "after"):
+      data = self.table(name)
+      self.assertEqual(set(data), {(*case, direction, str(marker), str(dense))
+                                   for case in inputs for direction, marker, dense in scenarios()})
+      for row in data.values():
+        self.assertFalse(row["reroute_s"] and row["removed_s"])
+        if row["reroute_s"] or row["removed_s"]:
+          self.assertEqual(row["end_s"], row["reroute_s"] or row["removed_s"])
+        self.assertLessEqual(float(row["min_goal_m"]), float(row["end_goal_m"]))
+        self.assertEqual(row["removed_without_visit"] == "True", bool(row["removed_s"]) and float(row["min_goal_m"]) > RADIUS)
+        self.assertEqual(bool(row["first_negative_far_s"]), int(row["negative_far_ticks"]) > 0)
+
+  def test_earlier_failures_and_reroute_tradeoff(self):
+    before, after = self.table("before"), self.table("after")
+    for marker, dense in itertools.product(("False", "True"), repeat=2):
+      old, new = ([r for k, r in table.items() if k[0] == "kitti" and k[3:] == (marker, dense)] for table in (before, after))
+      self.assertEqual(sum(r["removed_without_visit"] == "True" for r in old), 25 if marker == "False" else 2)
+      self.assertEqual(sum(bool(r["reroute_s"]) for r in old), 2 if marker == "False" else 27)
+      self.assertFalse(any(r["removed_s"] or r["first_negative_far_s"] for r in new))
+      self.assertEqual(sum(bool(r["reroute_s"]) for r in new), 30)
+      self.assertEqual([(r["seq"], r["direction"]) for r in new if r["reroute_s"] and float(r["end_off_m"]) <= RADIUS],
+                       [("4", "right")])
+    a = before["kitti", "1", "left", "False", "False"]
+    b = after["kitti", "1", "left", "False", "False"]
+    self.assertEqual((a["removed_s"], b["reroute_s"], a["end_goal_m"], b["end_goal_m"]), ("10", "10", "95.18672", "95.18672"))
+
+  def test_normal_arrivals_and_missed_turns(self):
+    for key, row in self.table("after").items():
+      if key[0] == "stop":
+        self.assertEqual((row["end_banner"], row["removed_s"], row["reroute_s"]), ("arrive", "", ""))
+        self.assertLessEqual(float(row["end_remaining_m"]), .01)
+      elif key[0] == "past":
+        self.assertEqual((row["removed_s"], row["reroute_s"], float(row["min_goal_m"])), ("13", "", 0.))
+      elif key[0] == "straight":
+        self.assertEqual((row["removed_s"], row["arrive_banner_s"], row["reroute_s"]), ("", "", "10"))
