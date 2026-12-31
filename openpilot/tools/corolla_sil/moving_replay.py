@@ -122,10 +122,10 @@ def evaluate(scene: Window, lines: Schedule | Virtual, plant: str) -> dict:
   return execute(scene, lines, plant)[0]
 
 
-def execute(scene: Window, lines: Schedule | Virtual, plant: str) -> tuple[dict, Result, list[Decision]]:
+def execute(scene: Window, lines: Schedule | Virtual, plant: str, *, loop_factory=Replay) -> tuple[dict, Result, list[Decision]]:
   """Retain the unrounded trajectory and actual anonymous 20 Hz decisions for offline audits."""
   with isolated_params():
-    loop = Replay(lines, scene.speed, plant)
+    loop = loop_factory(lines, scene.speed, plant)
     result = loop.run()
   validate(result)
   n = scene.end - scene.start
