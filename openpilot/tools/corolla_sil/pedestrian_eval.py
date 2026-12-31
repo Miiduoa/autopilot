@@ -61,6 +61,12 @@ def tiles(width: int, height: int) -> list[tuple[int, int, int, int]]:
 def detect(model, frame, tiled: bool, torch, vision, small_only: bool = False) -> tuple[np.ndarray, np.ndarray]:
   height, width = frame.shape[-2:]
   windows = tiles(width, height) if tiled or small_only else [(0, 0, width, height)]
+  return detect_windows(model, frame, windows, torch, vision, small_only)
+
+
+def detect_windows(model, frame, windows: list[tuple[int, int, int, int]], torch, vision, small_only: bool = False) -> tuple[np.ndarray, np.ndarray]:
+  """Detect in native pixel windows, drop fragments at artificial edges, then merge."""
+  height, width = frame.shape[-2:]
   boxes, scores = [], []
   for index, (x0, y0, x1, y1) in enumerate(windows):
     result = model([frame[:, y0:y1, x0:x1]])[0]
