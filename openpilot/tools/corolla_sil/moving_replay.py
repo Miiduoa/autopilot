@@ -191,12 +191,12 @@ def cases(directory: Path, cache: Path | None, source: str, *, early=False):
           yield scene, lines, plant, names
 
 
-def run(tasks: list, jobs: int, output: Path) -> None:
+def run(tasks: list, jobs: int, output: Path, *, evaluator=evaluate) -> None:
   print(f"{len(tasks)} distinct simulations", flush=True)
   with ProcessPoolExecutor(jobs) as pool, output.open("w", newline="") as f:
     writer = None
     inputs = zip(*(task[:3] for task in tasks), strict=True)
-    for i, (task, metrics) in enumerate(zip(tasks, pool.map(evaluate, *inputs), strict=True)):
+    for i, (task, metrics) in enumerate(zip(tasks, pool.map(evaluator, *inputs), strict=True)):
       for name, method, hold in task[3]:
         row = {"run": i, "source": name, "method": method, "hold": hold, **metrics}
         if writer is None:
