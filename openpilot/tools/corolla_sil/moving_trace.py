@@ -138,6 +138,8 @@ class Tick:
 def tag(boxes: list[list[Box]], plan: Schedule | Virtual, hold: int, travel: np.ndarray,
         decisions: list[Decision], end_s: float) -> list[Tick]:
   """Independently rebuild tagged history. Check the actual pre-forecast inputs every 50 ms."""
+  if isinstance(plan, Virtual) and plan.recheck:
+    raise ValueError("Use moving_recheck.audit for deferred candidates without capture-time attribution")
   if (len(boxes) != len(plan) or len(decisions) != 2 * len(boxes) - 1 or len(travel) != 5 * (len(decisions) - 1) + 1 or
       not 0. <= end_s <= (len(boxes) - 1) / 10. + 1e-10):
     raise ValueError("Inconsistent trajectory")

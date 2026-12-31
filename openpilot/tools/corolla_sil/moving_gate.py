@@ -57,6 +57,7 @@ class Virtual:
   hold: int = 3
   reference: Schedule | None = None  # diagnostic only, inspected after the replay
   stopped_hold: int | None = None
+  recheck: bool = False
 
   def __post_init__(self):
     if self.reference is not None and len(self.reference) != len(self.depths):
@@ -65,6 +66,8 @@ class Virtual:
       raise ValueError("Expected a nonempty timeline of finite absolute depths")
     if not isinstance(self.hold, int) or isinstance(self.hold, bool) or self.hold < 0:
       raise ValueError("Invalid hold duration")
+    if type(self.recheck) is not bool or (self.recheck and (self.combine or self.hold > 3)):
+      raise ValueError("Recheck requires replacement and at most three frames of history")
     if self.stopped_hold is not None and (self.combine or type(self.stopped_hold) is not int or self.stopped_hold < self.hold):
       raise ValueError("Stationary extension requires replacement and at least the normal hold duration")
 
@@ -78,6 +81,7 @@ class Selection:
     self.plan = plan
     self.recent: deque[tuple[int, tuple[float, ...]]] = deque()
     self.current: tuple[float, ...] = ()
+    self.pending: deque[tuple[int, tuple[float, ...]]] = deque()
     self.tick = 0
     self.last_distance: float | None = None
 
@@ -105,7 +109,23 @@ class Selection:
           self.recent.clear()
         self.recent.append((frame, new))
       self.current = tuple(sorted({line for _, lines in self.recent for line in lines}))
+      if self.plan.recheck:
+        self._recheck(frame, distance)
     return self.current
+
+  def _recheck(self, frame: int, distance: float) -> None:
+    """Revisit a previously distant report only in a gap. Never renew it or enter stationary retention."""
+    while self.pending and frame - self.pending[0][0] > self.plan.hold:
+      self.pending.popleft()
+    if not self.current:
+      for _, row in reversed(self.pending):
+        lines = {z - BUMPER - .30 for z in row if 0. < z - distance <= 35.}
+        if lines:
+          self.current = tuple(sorted(lines))
+          break
+    distant = tuple(z for z in self.plan.depths[frame] if z - distance > 35.)
+    if distant:
+      self.pending.append((frame, distant))
 
 
 def compare(plan: Virtual, travel: np.ndarray, poses: np.ndarray, end: float) -> dict:
