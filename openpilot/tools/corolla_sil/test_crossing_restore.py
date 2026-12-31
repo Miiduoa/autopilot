@@ -24,6 +24,10 @@ class TestRecovery(unittest.TestCase):
     for invalid in (-1, False, 1.5):
       with self.assertRaises(ValueError):
         sim.Status(source, invalid)
+      with self.assertRaises(ValueError):
+        sim.Status(source, 1, cut=invalid)
+    shifted = sim.Status(source, 10, cut=191)
+    self.assertEqual([i for i in range(351) if not shifted.capture(i, 0.).valid], list(range(191, 201)))
 
   def test_valid_empty_is_distinct_from_unavailable(self):
     # The same payload is transmitted in all slots. Only the freshness status changes.

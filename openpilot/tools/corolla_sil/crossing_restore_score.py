@@ -10,16 +10,16 @@ from openpilot.tools.corolla_sil.crossing_passage_response import first
 from openpilot.tools.corolla_sil import crossing_passage_score as score, crossing_restore as sim, moving_trace, recovery_single
 
 
-def audit(trace, pair, frames, sent, source, length, guarded):
+def audit(trace, pair, frames, sent, source, length, guarded, *, cut=sim.CUT, monitor=False):
   """Check the raw observations against a separate projection, then the receipt and action histories."""
   result, steps = trace
   delay = pair[1]
-  live_after = sim.CUT+length if length is not None else len(frames)
+  live_after = cut+length if length is not None else len(frames)
   _, towards = close.compare.check(trace, pair, "margin", frames, sent)
   for i, frame in enumerate(frames):
     original = source.capture(i, result.cols["x"][10*i])
-    ok = i < sim.CUT or i >= live_after
-    if guarded and (not isinstance(frame, sim.Packet) or frame.valid != ok):
+    ok = i < cut or i >= live_after
+    if (guarded or monitor) and (not isinstance(frame, sim.Packet) or frame.valid != ok):
       raise ValueError("Incorrect availability flag")
     if not ok:
       original = sim.loss.remove(original)
@@ -29,12 +29,12 @@ def audit(trace, pair, frames, sent, source, length, guarded):
   for j, item in enumerate(steps):
     x, v, a = (result.cols[k][5*j] for k in ("x", "vEgo", "aEgo"))
     n = j//2-delay
-    lost = guarded and length != 0 and sim.CUT <= n <= live_after
+    lost = (guarded or monitor) and length != 0 and cut <= n <= live_after
     if getattr(item, "degraded", False) != lost:
       raise ValueError("Unexpected degradation interval")
     before, stop = close.combined(item, x, v, a)
     after, flag = (sim.cautious if guarded else close.combined)(item, x, v, a)
-    if flag != stop or after != (min(before, -1.) if lost else before):
+    if flag != stop or after != (min(before, -1.) if lost and guarded else before):
       raise ValueError("Unexpected change of control inputs")
     if before != after:
       changes.append(j)

@@ -11,16 +11,19 @@ LENGTHS = (0, 5, 10, 15, 20, 25, 30, None)
 
 class Interrupted:
   """Drop all corner channels together. Neither the camera nor any pre-fault observations are discarded."""
-  def __init__(self, source, length):
+  def __init__(self, source, length, *, cut=CUT):
+    if type(cut) is not int or cut < 0:
+      raise ValueError("Expected a non-negative exposure index")
+    self.cut = cut
     if length is not None and (type(length) is not int or length < 0):
       raise ValueError("Expected a non-negative frame count or permanent loss")
     self.source = source
     self.scene = source.scene
-    self.until = CUT+length if length is not None else self.scene.end+1
+    self.until = cut+length if length is not None else self.scene.end+1
 
   def capture(self, i, travel):
     frame = self.source.capture(i, travel)
-    return loss.remove(frame) if CUT <= i < self.until else frame
+    return loss.remove(frame) if self.cut <= i < self.until else frame
 
 
 @dataclass(frozen=True)
@@ -32,7 +35,7 @@ class Status(Interrupted):
   """An explicit simulated freshness indicator. An empty but fresh observation remains valid."""
   def capture(self, i, travel):
     reading = super().capture(i, travel)
-    return Packet(reading.original, reading.patches, not CUT <= i < self.until)
+    return Packet(reading.original, reading.patches, not self.cut <= i < self.until)
 
 
 @dataclass(frozen=True)
