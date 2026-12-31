@@ -101,10 +101,11 @@ class Track:
 class GroupGate:
   """Compare one history for the nearest lateral target vs gated nearest-neighbour tracks."""
   def __init__(self, method: str):
-    if method not in METHODS:
+    if method not in (*METHODS, "refit"):
       raise ValueError(method)
     self.method = method
-    self.max_gap_ms = PROJECTED_GAP_MS if method == "projected" else MAX_GAP_MS
+    self.projected = method in ("projected", "refit")
+    self.max_gap_ms = PROJECTED_GAP_MS if self.projected else MAX_GAP_MS
     self.single = CrossingGate("predict")
     self.tracks: list[Track] = []
     self.next_ms = 0
@@ -128,7 +129,7 @@ class GroupGate:
         continue
       for j, r in enumerate(obs):
         dx, dy = r.near - p.near, r.y - p.y
-        if self.method == "projected" and dt > FRAME:
+        if self.projected and dt > FRAME:
           # After a gap, require consistency with the last measured velocity.
           if track.vy is None or abs(dy - track.vy * dt / 1000.) > .15:
             continue
@@ -149,7 +150,14 @@ class GroupGate:
       point = matches.get(i)
       if point is not None:
         dt = point.ms - track.last.ms
-        track.vy = (point.y - track.last.y) * 1000. / FRAME if dt == FRAME else None
+        vy = (point.y - track.last.y) * 1000. / FRAME if dt == FRAME else None
+        # Experimental refit after one or two missing frames. Association
+        # must already have succeeded with the projected position check.
+        if self.method == "refit" and FRAME < dt <= 3 * FRAME and track.vy is not None:
+          estimate = (point.y - track.last.y) * 1000. / dt
+          if abs(estimate - track.vy) <= .2 and abs(point.near - track.last.near) <= .05:
+            vy = estimate
+        track.vy = vy
         track.last = point
       hold = track.gate.update(point, x, v)
       if hold is not None:
