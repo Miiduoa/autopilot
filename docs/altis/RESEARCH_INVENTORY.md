@@ -44,6 +44,32 @@
 )
 ```
 
+## 第 42 輪實際執行範圍
+
+|分組|模組數|符合斷言的項目|
+|---|---:|---:|
+|core|237|1,852|
+|extended|21|160|
+|vision|17|100|
+|long|3|145|
+|合計|278|2,257|
+
+先執行上一輪 228 個核心模組的 1,762 項，另有本輪 9 個核心模組共 90 項。把兩份實際執行清單與本輪 `core` 模組集合比對，無重複或遺漏。新測試涵蓋[再起步與延後橫穿](CROSSING_PACE.md)、[後車延伸追蹤](INWARD_TAIL.md)、[雙目估距分歧](PARALLAX_CONFLICT.md)、[地圖失訊](MAP_EXPIRY.md)與[圓環出口](NAV_CIRCLE.md)。這些模組也查驗已存檔的數字。部分測試會故意要求重現車側接觸或漏報，重跑的個別模組未再累計。
+
+`extended` 及 `vision` 各跑全組。`long` 本輪使用儲存庫的測試執行器分給兩個工作程序，包含[車輛情境](../../openpilot/tools/corolla_sil/test_corolla_sil.py) 109 項、[行車日誌](../../openpilot/tools/corolla_sil/test_drive_check.py) 32 項與[地圖失訊](../../openpilot/tools/corolla_sil/test_map_dropout.py) 4 項。共 145 項符合斷言，包含上一輪未重跑的 135 項。
+
+```bash
+(
+  set -e
+  source .venv/bin/activate
+  unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+  python -u tools/test_runner.py -j2 -v openpilot/tools/corolla_sil/test_{corolla_sil,drive_check,map_dropout}.py
+)
+```
+
+符合斷言的總數不能當作已驗證的道路情境數。本輪另有圓環提示重播、限速變化的閉迴路重播、車尾通過時間分析與實景像素重算，各自的分母及資料重用方式見上方報告。
+
 ## 第 41 輪實際執行範圍
 
 這輪長時間組別先執行全套地圖失訊及下列六項。保留原有速限、煞車、巡航退出和安全限制。第二個 ACC 測試依照合成情境在前車輸入裡提供行人位置，不測試影像辨識。測試全速域旗標相同或巡航退出後的日誌，不能代替加裝模組在接線上的量測。
