@@ -20,6 +20,7 @@ START = 3.0  # seconds of free driving before the pedestrian appears
 HALF_WIDTH = 1.78 / 2  # virtual car, m, excluding mirrors
 RADIUS = 0.30  # pedestrian represented by a 0.6 m square
 EDGE = HALF_WIDTH + RADIUS
+CONTACT_EPS_M = 1e-9  # floating point comparisons at a closed body boundary, not a safety margin
 MODES = ("in_path", "projected", "retained")
 PLANTS = {"nominal": NOMINAL, "slow": PESSIMISTIC}
 
@@ -134,25 +135,28 @@ def contact_time(case: Crossing, t: np.ndarray, front: np.ndarray, crossing_x: f
   The car moves forwards, the pedestrian moves at constant lateral speed then stops.
   Interpolate between 100 Hz car positions. Touching an edge counts as contact.
   """
-  start, end = 0., float(t[-1])
-  if case.vy == 0.:
-    if abs(case.y0) > EDGE:
-      return None
-  else:
+  start, end = max(0., float(t[0])), float(t[-1])
+  if start > end:
+    return None
+  # The lateral trajectory is monotone, then constant. Compare positions at
+  # both endpoints so a stop exactly on either closed edge remains occupied.
+  left, right = case.y(start), case.y(end)
+  if min(left, right) > EDGE + CONTACT_EPS_M or max(left, right) < -EDGE - CONTACT_EPS_M:
+    return None
+  if case.vy != 0.:
     enter, leave = sorted((edge - case.y0) / case.vy for edge in (-EDGE, EDGE))
-    if enter > case.walk_for:
-      return None
-    start = max(0., enter)
-    if leave < case.walk_for:
-      end = min(end, leave)
-  if start > end or np.interp(start, t, front) > crossing_x + CAR_LENGTH + RADIUS:
+    if abs(left) > EDGE + CONTACT_EPS_M:
+      start = min(enter, end, case.walk_for)
+    if abs(right) > EDGE + CONTACT_EPS_M:
+      end = max(start, leave)
+  if np.interp(start, t, front) > crossing_x + CAR_LENGTH + RADIUS + CONTACT_EPS_M:
     return None
   threshold = crossing_x - RADIUS
-  if np.interp(end, t, front) < threshold:
+  if np.interp(end, t, front) < threshold - CONTACT_EPS_M:
     return None
-  i = int(np.searchsorted(front, threshold))
+  i = int(np.searchsorted(front, threshold - CONTACT_EPS_M))
   entry = float(np.interp(threshold, front[i-1:i+1], t[i-1:i+1])) if i else float(t[0])
-  return max(start, entry)
+  return min(end, max(start, entry))
 
 
 @dataclass(frozen=True)
