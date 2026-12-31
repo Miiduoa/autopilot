@@ -1,0 +1,9 @@
+mode,pose,stop_s,status_loss_s,hold_s,last_hold_s,recovery_s,followup_s,lag_s,starts_s,people,travel_m,restarts,terminal_stop,end_s,contact_s,contact_type,contact_ids,impact_kph
+empty,integrated,2.93,,,,,,,5.94|11.88,85|-,4.93016,2,,13.50485,13.50485,front,83,2.20166
+empty,gps,2.93,,,,,,,5.94|11.88,85|-,4.98448,2,,13.59469,13.59469,front,83,2.14646
+flag,integrated,2.93,3.5,4.7,7.45,7.5,8.3,,,,0.0,0,True,15.8,,,,
+flag,gps,2.93,3.5,4.7,7.45,7.5,8.3,,,,0.0,0,True,15.8,,,,
+silent,integrated,2.93,3.5,4.7,7.45,7.5,8.3,1.22,8.72,-,33.32034,1,False,15.8,,,,
+silent,gps,2.93,3.5,4.7,7.45,7.5,4.65694,1.22,8.72,-,6.67834,1,,12.15694,12.15694,side,83,17.41053
+held,integrated,2.93,3.5,4.7,15.8,,,,,,0.0,0,True,15.8,,,,
+held,gps,2.93,3.5,4.7,15.8,,,,,,0.0,0,True,15.8,,,,
