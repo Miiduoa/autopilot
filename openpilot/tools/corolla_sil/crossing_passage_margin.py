@@ -93,8 +93,8 @@ def designs(pair, cm, stationary):
   yield "one", old, "one"
 
 
-def obtain(source, pair, archive, *, forecast=action):
-  live = Live(source, pair[1])
+def obtain(source, pair, archive, *, forecast=action, observer=Live):
+  live = observer(source, pair[1])
   indexes = list(range(len(archive)))
   for j in range(2*source.scene.end+1):
     if not indexes:
@@ -104,7 +104,7 @@ def obtain(source, pair, archive, *, forecast=action):
   if indexes:
     idx = indexes[0]
   else:
-    live, trace = run(source, pair, forecast=forecast)
+    live, trace = run(source, pair, forecast=forecast, observer=observer)
     idx = len(archive)
     archive.append(trace)
   np.testing.assert_array_equal(archive[idx][0].cols["x"][::5], live.x)
