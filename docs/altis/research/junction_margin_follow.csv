@@ -1,0 +1,3 @@
+observation,bias_m,plant,margin_m,horizon_s,gap_at_18_m,kph_at_18,crossing_s,crossing_kph
+red,-4,slow,0,22.0,-5.74524,13.52494,16.32643,10.93394
+red,-4,slow,4.0,22.0,0.31663,11.83448,18.09574,11.97783
