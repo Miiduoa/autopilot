@@ -36,7 +36,7 @@
 
 ## 重現與授權
 
-沿用 [KITTI Tracking 與 ONNX 影像環境](DROPOUT.md#重現與授權)。另以 `pairs` 指向由 `camera_stereo` 產生且通過雜湊核對的雙鏡頭快取。從儲存庫根目錄執行下列 12 項測試。下方第一個程式只需要原有 0015 與 0019 的左相機資料。
+沿用 [KITTI Tracking 與 ONNX 影像環境](DROPOUT.md#重現與授權)。另以 `pairs` 指向由 [camera_stereo](STEREO.md#重現與授權) 產生且通過雜湊核對的雙鏡頭快取。從儲存庫根目錄執行下列 12 項測試。下方第一個程式只需要原有 0015 與 0019 的左相機資料。
 
 ```bash
 (
