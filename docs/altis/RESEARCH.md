@@ -17,11 +17,13 @@
 |號誌與停止線|獨立紅綠燈時間表與合成觀測，量測車頭越線時刻與速度|辨識號誌、對應車道、停止線定位、黃燈和路權|
 |無保護轉彎、圓環、自主換道和停車|本輪無功能驗收證據|需逐項建立獨立場景和感知、決策、控制整合測試|
 
-[最終整合回歸的 260 項明細](research/regression.csv)均符合斷言。原有 `LIMIT` 與 `WHATIF` 共七個案例在兩種車輛上都預期碰撞，包含漏看行人及低速退出。這 14 項的通過代表重現了碰撞。另跑過 5 項 Corolla PCS 安全測試、1 項請求重疊診斷與 2 項停車保持報表檢查，皆符合程式斷言。沒有同條件的 Tesla 參考輸出。不可把通過率換算成道路安全性或 FSD 達成率。
+[第一輪整合回歸的 260 項明細](research/regression.csv)均符合斷言。原有 `LIMIT` 與 `WHATIF` 共七個案例在兩種車輛上都預期碰撞，包含漏看行人及低速退出。這 14 項的通過代表重現了碰撞。另跑過 5 項 Corolla PCS 安全測試、1 項請求重疊診斷與 2 項停車保持報表檢查，皆符合程式斷言。沒有同條件的 Tesla 參考輸出。不可把通過率換算成道路安全性或 FSD 達成率。
 
 ## ACC 與原廠緊急煞車
 
-以 36 km/h 起步、巡航目標 60 km/h，巡航已接合，模型未回報前車。於模擬第 3 秒至第 4 秒前，虛擬原廠相機回報 PCS 緊急煞車。Toyota CarState 解析出 `stockAeb`，兩種 ACC_TYPE 各有 **34/34** 筆新送出的 ACC 請求為正，峰值均為 **+1.997 m/s²**。只計算經過安全層並由虛擬車成功解碼的新訊框。解碼失敗或同一時刻重複傳送會中止測試，避免把沿用的舊指令當作新請求。
+**後續[監督與故障實驗](PCS.md)接入了 `SelfdriveD.step()`，仍重現正加速請求與原廠緊急煞車訊號重疊。** 共 32 組測試，另發現警示延遲、短暫漏訊與繼電器故障時，單看接收端紀錄可能漏判風險。見[原始計分](research/pcs_faults.csv)。
+
+第一輪以 36 km/h 起步、巡航目標 60 km/h，巡航已接合，模型未回報前車。於模擬第 3 秒至第 4 秒前，虛擬原廠相機回報 PCS 緊急煞車。Toyota CarState 解析出 `stockAeb`，兩種 ACC_TYPE 各有 **34/34** 筆新送出的 ACC 請求為正，峰值均為 **+1.997 m/s²**。只計算經過安全層並由虛擬車成功解碼的新訊框。解碼失敗或同一時刻重複傳送會中止測試，避免把沿用的舊指令當作新請求。
 
 這是衝突輸入測試。沒有重現原廠緊急煞車對車速的影響、加裝模組、整個 selfdrived 或 ECU 如何選擇請求。不能推斷實車會加速或原廠 AEB 失效。獨立的 PCS 測試同時確認此組設定可轉送原廠訊框，並拒絕主機自行發送作用中的 PCS 煞車訊框。轉送成功也無法證實制動優先權。
 
@@ -197,6 +199,7 @@ export OPENBLAS_NUM_THREADS=1
 scons -j4 --minimal openpilot/common openpilot/cereal msgq_repo openpilot/selfdrive/controls/lib/longitudinal_mpc_lib
 python tools/test_runner.py -j4 openpilot/tools/corolla_sil openpilot/selfdrive/navigation/tests openpilot/tools/corolla_sim/tests openpilot/sunnypilot/tools/altis_sim openpilot/sunnypilot/selfdrive/controls/lib/tests/test_steer_limit_speed.py
 python -m unittest opendbc.safety.tests.test_corolla_pcs
+python -m openpilot.tools.corolla_sil.pcs_faults > /tmp/pcs_faults.csv
 python -m unittest openpilot.tools.corolla_sil.test_lane_change.TestCorollaLaneChange.probe_coverage_gaps
 python -m openpilot.tools.corolla_sil.crossing --csv /tmp/crossing.csv
 python -m openpilot.tools.corolla_sil.tracking_noise > /tmp/tracks.csv

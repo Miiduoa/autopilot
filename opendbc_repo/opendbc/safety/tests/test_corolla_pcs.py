@@ -105,6 +105,57 @@ class TestCorollaPCS(common.SafetyTestBase):
       for values in ({"PRECOLLISION_ACTIVE": 1}, {"FORCE": -2}, {"PRECOLLISION_ACTIVE": 1, "FORCE": -2000}):
         self.assertFalse(self._tx(self.packer.make_can_msg_safety("PRE_COLLISION", 0, values)))
 
+  def _check_relay(self, fault):
+    self.assertEqual(self.safety.get_relay_malfunction(), fault)
+    for addr in (PRE_COLLISION, PRE_COLLISION_2, PCS_HUD):
+      self.assertEqual(self.safety.safety_fwd_hook(2, addr), -1 if fault else 0, hex(addr))
+    self.assertEqual(self.safety.safety_fwd_hook(0, 0xAA), -1 if fault else 2)  # wheel speeds to camera
+    self.assertEqual(self.safety.safety_fwd_hook(2, ACC_CONTROL), -1)  # always replaced in this configuration
+    cancel = self.packer.make_can_msg_safety("ACC_CONTROL", 0, {"CANCEL_REQ": 1})
+    self.assertEqual(bool(self._tx(cancel)), not fault)
+
+  def _tick_with_camera_pcs(self, cruising=False):
+    for _ in range(100):  # sample() advances the simulated clock by 10 ms
+      self.assertTrue(self.sample(True, -2000, True, cruising=cruising).stockAeb)
+    self.safety.safety_tick()
+    self.assertTrue(self.safety.safety_config_valid())
+
+  def test_car_side_acc_relay_transition(self):
+    for acc_type in (1, 2):
+      with self.subTest(acc_type=acc_type):
+        # init_tests() normally skips the relay transition. Start at the actual mode boundary.
+        self._reset_safety_hooks()
+        for ticks in range(3):
+          if ticks:
+            self._tick_with_camera_pcs()
+          self._check_relay(False)  # previous frames do not trigger a fault retroactively
+          self.assertTrue(self._rx(self.packer.make_can_msg_safety("ACC_CONTROL", 0, {"ACC_TYPE": acc_type})))
+          self._check_relay(ticks == 2)
+
+  def test_relay_fault_survives_clean_traffic_and_cruise_cycle(self):
+    self._check_relay(False)
+    self.assertTrue(self._rx(self.packer.make_can_msg_safety("ACC_CONTROL", 0, {"ACC_TYPE": 1})))
+    self._check_relay(True)
+    for cruising in (False, True, False):
+      self._tick_with_camera_pcs(cruising)
+      self._check_relay(True)  # valid stockAeb reception does not imply forwarding
+
+    # Only the software model is reinitialized here. No assertion about physical relay recovery.
+    self._reset_safety_hooks()
+    self._check_relay(False)
+    for _ in range(2):
+      self._tick_with_camera_pcs()
+      self._check_relay(False)
+    self.assertFalse(self.safety.get_controls_allowed())
+    self.assertTrue(self._rx(self.packer.make_can_msg_safety("ACC_CONTROL", 0, {"ACC_TYPE": 1})))
+    self._check_relay(True)
+
+  def test_car_side_pcs_does_not_trigger_acc_relay_check(self):
+    for addr in (PRE_COLLISION, PRE_COLLISION_2, PCS_HUD):
+      with self.subTest(addr=hex(addr)):
+        self.assertTrue(self._rx(self.packer.make_can_msg_safety(addr, 0, {})))
+        self._check_relay(False)
+
   def test_controller_leaves_pcs_frames_to_camera(self):
     for enabled in (False, True):
       control = structs.CarControl(enabled=enabled, longActive=enabled)

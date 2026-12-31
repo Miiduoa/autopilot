@@ -102,3 +102,75 @@ class TestDriveCheckPCS(unittest.TestCase):
     d = dc.read_drive(self.log)
     np.testing.assert_allclose(d.cmd[-5:], [-1., np.nan, np.nan, np.nan, np.nan])
     self.assertFalse(d.can_valid[-2])
+
+  def test_positive_buckets_and_boundary(self):
+    self.packet(30, True)
+    self.packet(80, None, self.command(.2))  # 50 ms is still within the diagnostic window
+    self.packet(81, None, self.command(.2))
+    self.packet(90, False, self.command(.2))
+    self.packet(100, False, self.command(.2))
+    self.packet(110, False, self.command(.2, cancel=True), self.command(-.2))
+    self.packet(161, None, self.command(.2))
+    d = dc.read_drive(self.log)
+    p = d.pcs_coverage
+    self.assertEqual((p.positives, p.fresh_active, p.fresh_inactive, p.first_clear), (5, 1, 1, 1))
+    self.assertEqual((p.uncertain_after_active, p.uncertain_other), (1, 1))
+    self.assertEqual(dc.check_pcs_coverage(d).level, dc.WARN)
+
+  def test_two_clear_observations_must_be_adjacent_and_fresh(self):
+    self.packet(30, True)
+    self.packet(40, False)
+    self.packet(50, False, self.command(.2), valid=False)
+    self.packet(60, False, self.command(.2))
+    self.packet(120, False, self.command(.2))
+    self.packet(130, False, self.command(.2))
+    d = dc.read_drive(self.log)
+    p = d.pcs_coverage
+    self.assertEqual((p.invalid_tx, p.positives, p.first_clear, p.fresh_inactive), (1, 3, 2, 1))
+    self.assertEqual(dc.check_pcs_coverage(d).level, dc.NOTE)
+
+  def test_same_batch_is_ambiguous(self):
+    clear = CanData(*self.packer.make_can_msg("PRE_COLLISION", 2, {}))
+    self.packet(30, True, clear, self.command(.2))
+    d = dc.read_drive(self.log)
+    p = d.pcs_coverage
+    self.assertEqual((p.ambiguous_batches, p.uncertain_other, p.fresh_inactive, d.aeb.matched), (1, 1, 0, 0))
+    self.assertEqual(dc.check_pcs_coverage(d).level, dc.WARN)
+
+  def test_missing_or_damaged_data_after_active(self):
+    self.assertEqual(dc.check_pcs_coverage(dc.read_drive(self.log)).level, dc.NODATA)
+    self.packet(30, True)
+    clear = CanData(*self.packer.make_can_msg("PRE_COLLISION", 2, {}))
+    self.packet(40, None, clear._replace(dat=clear.dat[:-1] + bytes([clear.dat[-1] ^ 1])), self.command(.2))
+    self.packet(50, None, self.command(.2))
+    d = dc.read_drive(self.log)
+    self.assertEqual((d.pcs_coverage.uncertain_after_active, d.pcs_coverage.fresh_active), (2, 0))
+    self.assertEqual(dc.check_aeb_overlap(d).level, dc.NODATA)
+
+  def test_sparse_car_side_frame_is_never_a_clean_bill_of_health(self):
+    # Toyota mode starts at t=20 ms. An isolated bus-0 frame after the
+    # diagnostic settling time still warrants review, even on a short segment.
+    ps = messaging.new_message("pandaStates", 1)
+    ps.logMonoTime = self.log[-1].logMonoTime
+    ps.pandaStates[0].safetyModel = "toyota"
+    self.log.append(ps.as_reader())
+    self.packet(2040, False, self.command(0., src=0))
+    self.packet(2050, False, self.command(.2))
+    self.packet(9050, False, self.command(.2))
+    d = dc.read_drive(self.log)
+    self.assertAlmostEqual(d.judged, .01)
+    self.assertEqual(d.ids[0][dc.ACC_CONTROL], 1)
+    ref = {"ids": {"0": [], "2": [dc.PRE_COLLISION]}}
+    self.assertEqual(dc.check_second_sender(d, ref).level, dc.WARN)
+    d.ids[0].clear()
+    self.assertEqual(dc.check_second_sender(d, ref).level, dc.NODATA)
+    d.judged = 10.
+    d.ids[0][dc.PRE_COLLISION] = 1
+    self.assertEqual(dc.check_second_sender(d, ref).level, dc.WARN)
+    d.ids[0][dc.PRE_COLLISION] = dc.MIN_FRAMES
+    self.assertEqual(dc.check_second_sender(d, ref).level, dc.FAIL)
+
+  def test_event_only_relay_fault(self):
+    d = dc.Drive()
+    d.events["relayMalfunction"] = 1
+    self.assertEqual(dc.check_panda(d).level, dc.FAIL)

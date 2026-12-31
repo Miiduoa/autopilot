@@ -47,9 +47,9 @@ CMD_MAX_AGE_NS = 100_000_000  # diagnostic limit for interpolating the ~33 Hz TX
 # openpilot's own messages on this car. panda treats anyone else sending them on the car side as a harness relay that failed
 # to switch (opendbc/safety/modes/toyota.h, check_relay)
 OPENPILOT_ONLY = {0x191: "車道維持轉向 LTA", 0x2E4: "車道維持轉向 LKA", ACC_CONTROL: "ACC 加減速指令", 0x412: "車道維持儀表顯示"}
-SETTLE = 2.0          # s after the harness relay switched before frames are judged, twice what panda itself allows
+SETTLE = 2.0          # Log heuristic only. Actual relay checks depend on safety ticks and configuration.
 CAMERA_BOOT = 20.0    # s. One real car's camera sent ACC_TYPE 1 for its first 8 s and 2 from then on
-MIN_FRAMES = 5        # an address seen fewer times than this is not reported
+MIN_FRAMES = 5        # threshold for persistent IDs; rare relay/PCS addresses are still reported
 LOW_SPEED = 50 / 3.6  # the factory non full speed range ACC of this car gave up below 25 km/h; this leaves a wide margin
 
 OK, NOTE, WARN, FAIL, NODATA = "通過", "留意", "警告", "有問題", "沒有資料"
@@ -102,6 +102,51 @@ class AebOverlap:
 
 
 @dataclass
+class PcsCoverage:
+  """Classify positive TX echoes by available camera evidence. No command generation.
+
+  One inactive sample after an active one is recorded separately, never assumed to be
+  a conflict. A missing/ambiguous packet cannot be used as evidence of deactivation.
+  """
+  last_ns: int | None = None
+  last_active: bool = False
+  awaiting_clear: bool = False
+  positives: int = 0
+  fresh_active: int = 0
+  fresh_inactive: int = 0
+  first_clear: int = 0
+  uncertain_after_active: int = 0
+  uncertain_other: int = 0
+  ambiguous_batches: int = 0
+  invalid_tx: int = 0
+
+  def invalidate(self) -> None:
+    self.last_ns = None
+
+  def sample(self, nanos: int, active: bool) -> None:
+    if active:
+      self.awaiting_clear = True
+    elif self.last_ns is not None and not self.last_active and 0 < nanos - self.last_ns <= AEB_MAX_AGE_NS:
+      self.awaiting_clear = False
+    self.last_ns = nanos
+    self.last_active = active
+
+  def observe_positive(self, nanos: int) -> None:
+    self.positives += 1
+    if self.last_ns is None or not 0 <= nanos - self.last_ns <= AEB_MAX_AGE_NS:
+      if self.awaiting_clear:
+        self.uncertain_after_active += 1
+      else:
+        self.uncertain_other += 1
+    elif self.last_active:
+      self.fresh_active += 1
+    elif self.awaiting_clear:
+      self.first_clear += 1
+    else:
+      self.fresh_inactive += 1
+
+
+@dataclass
 class Drive:
   """Everything the checks need from one drive."""
   duration: float = 0.0
@@ -125,6 +170,7 @@ class Drive:
   openpilot_acc_type: Counter = field(default_factory=Counter)    # what openpilot then tells the car
   lockout: Counter = field(default_factory=Counter)               # PCM_CRUISE_2.LOW_SPEED_LOCKOUT
   aeb: AebOverlap = field(default_factory=AebOverlap)
+  pcs_coverage: PcsCoverage = field(default_factory=PcsCoverage)
 
   # one row per CAN packet from the device, about 100 Hz
   t: np.ndarray = field(default_factory=lambda: np.zeros(0))
@@ -173,7 +219,7 @@ def read_drive(msgs: Iterable) -> Drive:
   openpilot_acc = CANParser(DBC, [("ACC_CONTROL", 0)], 128)
   aeb_nanos = previous_nanos = None
   cmd, cmd_nanos = np.nan, None
-  t0 = last_t = None
+  t0 = last_judged = None
   toyota_since = openpilot_since = last_openpilot_tx = None
   blocked_first = blocked_last = None
   active_events: set[str] = set()
@@ -196,11 +242,15 @@ def read_drive(msgs: Iterable) -> Drive:
     if not usable or cmd_nanos is None or nanos - cmd_nanos > CMD_MAX_AGE_NS:
       cmd, cmd_nanos = np.nan, None
     bad_pcs = pcs and (len(pcs) != 1 or len(pcs[0].dat) != 7 or cam_parser.ts_nanos["PRE_COLLISION"]["FORCE"] != nanos)
-    if not (ordered and valid and CS.canValid) or bad_pcs:
+    if len(pcs) > 1:
+      d.pcs_coverage.ambiguous_batches += 1
+    if not usable or bad_pcs:
+      d.pcs_coverage.invalidate()
       if pcs or aeb_nanos is not None:
         d.aeb.invalid += 1
       aeb_nanos = None
     elif pcs:
+      d.pcs_coverage.sample(nanos, bool(CS.stockAeb))
       aeb_nanos = nanos if CS.stockAeb else None
       d.aeb.active += int(CS.stockAeb)
 
@@ -209,6 +259,7 @@ def read_drive(msgs: Iterable) -> Drive:
       if (f.src, f.address) != (128, ACC_CONTROL):
         continue
       if not usable or len(f.dat) != 8 or ACC_CONTROL not in openpilot_acc.update([(nanos, [f])]):
+        d.pcs_coverage.invalid_tx += 1
         cmd, cmd_nanos = np.nan, None
         if aeb_nanos is not None:
           d.aeb.invalid += 1
@@ -217,6 +268,8 @@ def read_drive(msgs: Iterable) -> Drive:
       accel, cancel = float(sent["ACCEL_CMD"]), bool(sent["CANCEL_REQ"])
       cancel_req |= cancel
       cmd, cmd_nanos = (np.nan, None) if cancel else (accel, nanos)
+      if not cancel and accel > 0.:
+        d.pcs_coverage.observe_positive(nanos)
       if aeb_nanos is not None:
         d.aeb.observe(t, nanos - aeb_nanos, accel, cancel)
       if t > CAMERA_BOOT:
@@ -246,13 +299,17 @@ def read_drive(msgs: Iterable) -> Drive:
           last_openpilot_tx = t
       since = toyota_since if d.panda_seen else (openpilot_since if last_openpilot_tx is not None and t - last_openpilot_tx < 0.5 else None)
       if since is not None and t - since > SETTLE:
-        d.judged += (t - last_t) if last_t is not None else 0.0
+        # Do not turn missing segments or timestamp reversals into time observed.
+        if last_judged is not None and 0.0 < t - last_judged <= 0.5:
+          d.judged += t - last_judged
+        last_judged = t
         for f in frames:
           if f.src in d.ids:
             d.ids[f.src][f.address] += 1
             if f.src == 2 and f.address == ACC_CONTROL and (len(f.dat) != 8 or toyota_checksum(f.address, None, bytearray(f.dat)) != f.dat[-1]):
               d.camera_acc_bad_checksum += 1
-      last_t = t
+      else:
+        last_judged = None
       if n_can <= FRAME_FINGERPRINT:
         for f in frames:
           if f.src < 64:
@@ -350,10 +407,10 @@ def check_identity(d: Drive) -> Finding:
 
 def check_panda(d: Drive) -> Finding:
   title = "線組與 panda"
+  if d.faults["relayMalfunction"] or d.events["relayMalfunction"]:
+    return Finding(FAIL, title, "紀錄含線組繼電器故障。此設定下 panda 會阻擋主機指令與鏡頭、車身間的轉送。無法由此確認 PCS 到達車身或故障復原。")
   if not d.panda_seen:
     return Finding(NODATA, title, "紀錄裡沒有 panda 狀態。")
-  if d.faults["relayMalfunction"] or d.events["relayMalfunction"]:
-    return Finding(FAIL, title, "panda 判定線組繼電器故障。它會擋下 openpilot 的所有指令，並停止鏡頭與車身之間的訊息轉送，直到重新發動。")
   if d.harness["notConnected"]:
     return Finding(FAIL, title, "panda 偵測不到線組。")
   problems = []
@@ -370,20 +427,24 @@ def check_panda(d: Drive) -> Finding:
 
 def check_second_sender(d: Drive, ref: dict) -> Finding:
   title = "車身側有沒有別的裝置在送指令"
-  if d.judged < 5.0:
-    return Finding(NODATA, title, "紀錄裡 openpilot 接管線組的時間不到 5 秒。")
   car = d.ids[0]
-  own = {a for a in OPENPILOT_ONLY if car[a] >= MIN_FRAMES}
   camera_only = set(map(int, ref["ids"]["2"])) - set(map(int, ref["ids"]["0"])) - set(OPENPILOT_ONLY)
-  camera = {a for a in camera_only if car[a] >= MIN_FRAMES}
-  if own:
-    what = "、".join(f"{OPENPILOT_ONLY[a]} 0x{a:X}（{car[a]} 個）" for a in sorted(own))
-    return Finding(FAIL, title, f"車身側收到不是 openpilot 送出的{what}。panda 遇到這種情況會判定繼電器故障、擋下 openpilot，" +
-                                "並切斷鏡頭與車身之間的轉送，儀表會出現原廠系統故障訊息。這個模組不能和 comma 線組這樣並存。")
-  if camera:
-    return Finding(FAIL, title, f"車身側收到本來只該由前鏡頭送出的訊息：{_ids(car, camera, d.judged)}。" +
-                                "代表車身側有另一個裝置在冒充鏡頭，車子會同時收到兩個來源。")
-  return Finding(OK, title, f"{d.judged:.0f} 秒內，車身側沒有出現任何 openpilot 或前鏡頭專屬的訊息。")
+  own = {a for a in OPENPILOT_ONLY if car[a]}
+  camera = {a for a in camera_only if car[a]}
+  if own or camera:
+    # A single car-side frame may trigger a relay fault. Its address alone cannot
+    # identify the sender or prove that the relay physically failed.
+    persistent = any(car[a] >= MIN_FRAMES for a in own | camera)
+    what = "、".join(f"0x{a:X}（{car[a]} 筆）" for a in sorted(own | camera))
+    detail = f"車身側收到 {what}。"
+    if own:
+      detail += "在本模擬的 Toyota 縱向控制設定下，切換期後單筆特定位址就可能觸發繼電器故障，阻斷 PCS 轉送。"
+    if camera:
+      detail += "其中有參考車只在鏡頭側出現的位址，須排查重複發送。"
+    return Finding(FAIL if persistent else WARN, title, detail + "無法單靠位址確認來源、實際轉送狀態或故障原因。")
+  if d.judged < 5.0:
+    return Finding(NODATA, title, "可檢查的連續 CAN 資料累計不到 5 秒。")
+  return Finding(OK, title, f"篩選後的 {d.judged:.0f} 秒內，車身側未見參考設定中 openpilot 或前鏡頭專屬的位址。")
 
 
 def check_acc_type(d: Drive) -> Finding:
@@ -391,11 +452,11 @@ def check_acc_type(d: Drive) -> Finding:
   cam = {k for k, n in d.camera_acc_type.items() if n >= MIN_FRAMES}
   lock = {k for k, n in d.lockout.items() if n >= MIN_FRAMES}
   if d.camera_acc_bad_checksum:
-    return Finding(FAIL, title, f"鏡頭側的 ACC 訊息 (0x343) 有 {d.camera_acc_bad_checksum} 個檢查碼錯誤，代表中間有裝置改寫了內容卻沒有重算檢查碼。")
+    return Finding(FAIL, title, f"鏡頭側的 ACC 訊息 (0x343) 有 {d.camera_acc_bad_checksum} 個檢查碼錯誤，無法確認原因或內容。")
   if not cam:
     if d.duration <= CAMERA_BOOT + 5.0:
       return Finding(NODATA, title, f"紀錄不到 {CAMERA_BOOT + 5:.0f} 秒，鏡頭開機的頭 {CAMERA_BOOT:.0f} 秒不列入判斷。")
-    return Finding(FAIL, title, "鏡頭側完全沒有送出 ACC 訊息 (0x343)。前鏡頭沒接上，或被中間的裝置吃掉了。")
+    return Finding(FAIL, title, "鏡頭側沒有送出足夠可解碼的 ACC 訊息 (0x343)。無法區分接線、訊框遺失或其他原因。")
   if not lock:
     return Finding(NODATA, title, "紀錄裡沒有 PCM 的定速狀態訊息。")
   names = {1: "全速域", 2: "非全速域"}
@@ -409,11 +470,11 @@ def check_acc_type(d: Drive) -> Finding:
   if cam == {1} and 2 in lock:
     return Finding(FAIL, title, detail + "鏡頭說是全速域，PCM 卻處於低速鎖定。openpilot 會把這當成定速故障 (Cruise Fault)，無法接合或立刻解除。")
   if cam == {1}:
-    return Finding(OK, title, detail + "和原廠全速域車一樣，這也是模擬與測試用的設定。模組若存在，是在鏡頭與線組之間改寫，或這台車其實是原廠軟體升級。")
+    return Finding(OK, title, detail + "與全速域設定一致。無法判斷模組位置、是否改寫訊息或實際低速能力。")
   if cam == {2}:
     extra = "PCM 回報低速鎖定，openpilot 對這類車會忽略這個旗標；" if 2 in lock else ""
     return Finding(NOTE, title, detail + extra + "openpilot 看到的是非全速域車，它會把這個類型原樣送給車子。" +
-                                 "模組不在鏡頭與線組之間（或沒有改寫這一欄），低速與停車的行為只能靠下面的實際行車結果判斷。")
+                                 "無法判斷模組位置。低速行為還需另查既有的停車紀錄。")
   return Finding(NOTE, title, detail + "這個 ACC 類型在樣本中很少見，低速與停車的行為只能靠下面的實際行車結果判斷。")
 
 
@@ -635,10 +696,25 @@ def check_aeb_overlap(d: Drive) -> Finding:
   return Finding(NOTE, title, detail + f"可比對的 {a.matched} 筆中未見正加速請求。" + caution)
 
 
+def check_pcs_coverage(d: Drive) -> Finding:
+  title = "正加速請求的 PCS 資料完整性"
+  p = d.pcs_coverage
+  detail = (f"有效且非取消的正加速請求 {p.positives} 筆。近 {AEB_MAX_AGE_NS // 1_000_000} ms 內可見 AEB 作用 {p.fresh_active} 筆、" +
+            f"未作用 {p.fresh_inactive} 筆、解除待確認 {p.first_clear} 筆。缺少新鮮資料時，先前曾作用且尚未確認解除 " +
+            f"{p.uncertain_after_active} 筆、其他 {p.uncertain_other} 筆。另有多筆 PCS 同批抵達 {p.ambiguous_batches} 批，" +
+            f"排除無效 ACC 回送 {p.invalid_tx} 筆。")
+  if p.uncertain_after_active or p.uncertain_other or p.ambiguous_batches:
+    return Finding(WARN, title, detail + "有取樣空窗或時序不明，不能判定這些請求是否與 PCS 衝突。")
+  if not p.positives:
+    return Finding(NODATA, title, detail + "沒有正加速樣本可供評分。")
+  level = NOTE if p.first_clear or p.invalid_tx or p.fresh_active else OK
+  return Finding(level, title, detail + "此項只評估接收資料涵蓋，無法排除延遲或短暫漏訊。請另看 AEB 重疊結果。")
+
+
 def analyze(d: Drive, ref: dict | None = None) -> list[Finding]:
   ref = ref or json.loads(REFERENCE.read_text())
   return [check_identity(d), check_panda(d), check_second_sender(d, ref), check_acc_type(d), check_unknown_ids(d, ref), check_speed(d),
-          check_faults(d), check_dropouts(d), check_stops(d), check_tracking(d), check_aeb_overlap(d)]
+          check_faults(d), check_dropouts(d), check_stops(d), check_tracking(d), check_aeb_overlap(d), check_pcs_coverage(d)]
 
 
 def verdict(findings: list[Finding]) -> str:

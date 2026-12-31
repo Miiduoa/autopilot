@@ -104,7 +104,7 @@ class TestDriveCheck(OpenpilotTestCase):
   @parameterized.expand(["PRE_COLLISION", "PCS_HUD"])
   def test_someone_else_sends_the_cameras_messages(self, name: str):
     f = check(RED_LIGHT, tamper=lambda i, frames: frames + [frame(name, 0)] if i % 3 == 0 else frames)
-    assert f["車身側有沒有別的裝置在送指令"].level == dc.FAIL and "冒充鏡頭" in f["車身側有沒有別的裝置在送指令"].detail
+    assert f["車身側有沒有別的裝置在送指令"].level == dc.FAIL and "重複發送" in f["車身側有沒有別的裝置在送指令"].detail
 
   def test_message_no_other_corolla_has(self):
     def module_chatter(i, frames):

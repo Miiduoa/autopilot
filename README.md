@@ -22,13 +22,13 @@
 
 合併時怎麼處理衝突、合併後重跑了哪些檢查，見最後的「合併紀錄」。
 
-**這台車的全速域 ACC 是加裝模組升級的。** 模組與 sunnypilot 並存時的行為沒有資料可查。第一次上路請照 [docs/altis/README.md](docs/altis/README.md) 的「第一次上路」分階段進行，那一節的順序優先於本文的「上路確認」。
+**這輛 Altis 有加裝全速域 ACC 模組。** 尚無模組與 sunnypilot 並存時的實測資料，無法確認原廠緊急煞車優先權。請勿透過上路試車驗證。
 
 ## 先講清楚的事
 
 **這不會讓車子媲美特斯拉 FSD，調校做不到這件事。** sunnypilot 是 Level 2 駕駛輔助：車道維持、全速域跟車、停走、打方向燈後輔助變換車道、依模型判斷減速停車。它不會依導航自己轉彎、不會自己決定變換車道、不會處理路口與圓環。這些差距來自感測器數量、運算量與整套軟體架構，不是參數。駕駛人必須全程注意路況並隨時接手。
 
-**這裡的改動沒有在實車上跑過。** 我手上沒有車，所有驗證都來自模擬與既有測試。模擬裡的車輛模型是用別人車子的紀錄擬合的，24 台 1.8 汽油 Corolla 裡有 16 台是美國組裝（771 段紀錄中占 598 段），另有巴西 3 台、英國 1 台、3 台車身號碼不明；台灣組裝的汽油車只有 1 台、1 分鐘。你的車第一次上路時請照下面「上路確認」那一節做。
+**這裡的改動沒有在實車上跑過。** 我手上沒有車，所有驗證都來自模擬與既有測試。模擬裡的車輛模型是用別人車子的紀錄擬合的，24 台 1.8 汽油 Corolla 裡有 16 台是美國組裝（771 段紀錄中占 598 段），另有巴西 3 台、英國 1 台、3 台車身號碼不明；台灣組裝的汽油車只有 1 台、1 分鐘。
 
 **模擬只涵蓋縱向（油門、煞車）。** 橫向（方向盤）沒有動，也沒有模擬。這個平台的橫向扭矩參數本來就會在車上即時學習。
 
@@ -120,7 +120,7 @@ ACC 最多只能煞到 3.5 m/s²。下面兩個情境在模擬中都會撞上，
 | 以 70 km/h 跟車，前車以 6 m/s² 急煞到停 | 9.3 m/s（約 33 km/h），各變體 9.0 到 9.9 |
 | 80 km/h 時，靜止車陣在前方 85 m 才進入視野 | 3.6 m/s（約 13 km/h），各變體 2.7 到 5.1 |
 
-模擬沒有包含車上原廠的自動緊急煞車（PCS），實車上它仍然有效。這兩列是要說明：這類情況靠的是原廠 AEB 和你自己，不是 sunnypilot。
+原廠 PCS 的制動效果沒有納入此模擬。無法由此判斷真車上 PCS 能否介入或防止碰撞。
 
 ### 試過但沒有採用的調校
 
@@ -152,6 +152,9 @@ ACC 最多只能煞到 3.5 m/s²。下面兩個情境在模擬中都會撞上，
 
 細節見 [`openpilot/sunnypilot/tools/altis_sim/README.md`](openpilot/sunnypilot/tools/altis_sim/README.md)。
 
+<details>
+<summary>舊版安裝或道路測試紀錄，請勿依此操作研究分支</summary>
+
 ## 安裝到 comma 3X
 
 comma 的網址安裝方式要求 repo 名稱是 `openpilot`，這個 repo 不是，所以用 SSH 安裝。裝置上要先有一套已安裝的軟體（官方 openpilot 或 sunnypilot 都可以），才進得了設定畫面。在設定裡開啟 SSH 並填入你的 GitHub 帳號，然後：
@@ -178,6 +181,8 @@ sudo reboot
 - 這個版本指定的系統版本是 AGNOS `20.8-sunnypilot.2`。如果裝置目前不是這個版本，開機時會自動刷新系統，請接著電源等它完成。
 - 換回原本的安裝：`cd /data && mv openpilot openpilot.altis && mv openpilot.bak openpilot && sudo reboot`。
 - 上面的下載步驟（clone、子模組、LFS）我在一台 Linux 機器上照做過，可以完成。但我沒有 comma 3X，裝置上的編譯與開機流程沒有實測過。
+
+</details>
 
 ## 繁體中文介面
 
@@ -229,6 +234,9 @@ sudo reboot
 - 字型（3.2 MB）直接存在 git 裡。sunnypilot 的字型放在它自己的 LFS 儲存空間，這個 repo 沒有寫入權限。repo 的 lint 規定不在 LFS 的檔案不得超過 120 KB，我為這個字型與翻譯範本（`app.pot`，122 KB）加了例外。
 - 之後若修改譯文：執行 `openpilot/selfdrive/ui/translations/update_translations.py`。譯文用到 Big5 以外的字時，再執行同目錄的 `subset_zh_cht_font.sh` 重建字型。`openpilot/selfdrive/ui/tests/test_fonts.py` 會檢查字型有沒有缺字，`openpilot/selfdrive/ui/sunnypilot/tests/test_alert_text.py` 會檢查每一則警示都有譯文。
 
+<details>
+<summary>舊版安裝或道路測試紀錄，請勿依此操作研究分支</summary>
+
 ## 上路確認
 
 這台車有加裝的全速域模組，請先完成 [docs/altis/README.md](docs/altis/README.md)「第一次上路」的階段 0 到 3。那幾個階段建議先把輕保持與彎道限速關掉，讓車子先以 sunnypilot 原本的行為通過，再回來做下面的第 3、4 項。
@@ -250,6 +258,8 @@ sudo reboot
 - **TSS2 平順縱向控制（TSS2 Smooth Longitudinal）：** 模擬中與原版沒有可測得的差別，開或關都可以。
 - **神經網路橫向控制（Neural Network Lateral Control）：** 這個平台有對應的模型。想試可以開，方向盤的手感會不同。
 - **跟車停走 Hack（Stop and Go Hack）：** 這台車用不到，它是給較舊的 TSS-P 車型的。
+
+</details>
 
 ## 自己重跑模擬
 

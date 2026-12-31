@@ -294,6 +294,16 @@ class ClosedLoop:
                                           speedLimitAhead=ahead[0][1] / 3.6 if ahead else 0.0, speedLimitAheadDistance=ahead[0][0] - x if ahead else 0.0)
     return self.map_msg, t - self.map_t
 
+  def _frames(self, t: float) -> list[CanData]:
+    window = self.sc.stock_aeb_window
+    return self.car.can_frames(stock_aeb=window is not None and window[0] <= t < window[1])
+
+  def _engaged(self, cs) -> bool:
+    return bool(cs.cruiseState.enabled)
+
+  def _set_alerts(self, cs, cc) -> None:
+    """Optional event and HUD replay in desktop diagnostics."""
+
   def run(self) -> Result:
     try:
       # The resolver subtracts a monotonic timestamp to estimate distance driven since
@@ -309,7 +319,8 @@ class ClosedLoop:
     sc = self.sc
     n = int(round(sc.duration / DT_CTRL))
     names = ("vEgo", "aEgo", "a_true", "v_true", "a_target", "accel_cmd", "pcm_cmd", "gap", "v_lead", "enabled", "long_state",
-             "lead_present", "lead_radar", "should_stop", "permit_braking", "controls_allowed", "speed_limit", "x", "stock_aeb", "acc_sent")
+             "lead_present", "lead_radar", "should_stop", "permit_braking", "controls_allowed", "speed_limit", "x", "stock_aeb", "acc_sent",
+             "can_valid", "acc_cut_in", "cancel_req")
     rec = {k: np.zeros(n) for k in names}
     blocked_tx = 0
     can_invalid = 0
@@ -325,8 +336,7 @@ class ClosedLoop:
       now_nanos = int(t * 1e9)
 
       # car -> panda -> openpilot
-      window = sc.stock_aeb_window
-      frames = self.car.can_frames(stock_aeb=window is not None and window[0] <= t < window[1])
+      frames = self._frames(t)
       self.safety.set_timer(int(t * 1e6))
       for f in frames:
         self.safety.safety_rx_hook(libsafety_py.make_CANPacket(f.address, f.src, f.dat))
@@ -336,7 +346,7 @@ class ClosedLoop:
       CS, _ = self.CI.update([(now_nanos, frames)])
       if i > 50:
         can_invalid += not CS.canValid
-      enabled = bool(CS.cruiseState.enabled)
+      enabled = self._engaged(CS)
       CS.vCruise = float(CS.cruiseState.speed * 3.6) if enabled else V_CRUISE_UNSET
       CS.vCruiseCluster = CS.vCruise
 
@@ -391,6 +401,7 @@ class ClosedLoop:
       CC.hudControl.leadVisible = self.has_lead
       CC.hudControl.leadDistanceBars = int(sc.personality) + 1
       CC.cruiseControl.override = enabled and not long_active
+      self._set_alerts(CS, CC)
       _, sendcan = self.CI.apply(CC.as_reader(), CC_SP, now_nanos)
 
       # openpilot -> panda -> car. panda drops anything its safety model does not allow
@@ -406,6 +417,9 @@ class ClosedLoop:
 
       rec["stock_aeb"][i] = CS.stockAeb
       rec["acc_sent"][i] = received_acc
+      rec["can_valid"][i] = CS.canValid
+      rec["acc_cut_in"][i] = received_acc and self.car.pcm_rx.vl["ACC_CONTROL"]["ACC_CUT_IN"]
+      rec["cancel_req"][i] = received_acc and self.car.cancel_req
       rec["vEgo"][i], rec["aEgo"][i] = CS.vEgo, CS.aEgo
       rec["a_true"][i], rec["v_true"][i] = self.car.plant.a, self.car.plant.v
       rec["a_target"][i], rec["accel_cmd"][i], rec["pcm_cmd"][i] = self.a_target, CC.actuators.accel, self.car.accel_cmd
