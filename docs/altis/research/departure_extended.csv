@@ -1,0 +1,3 @@
+plant,delay_s,world,cut_s,return_s,method,at_2199_kph,restop_s,move_m,final_gap_m,contact_s,terminal_stop,end_s
+slow,1.0,roll8,12.1,12.15,progress,0.94126,22.71,6.04651,5.23026,,True,31.99
+slow,1.0,roll8,12.1,12.15,confirm,0.94126,22.71,6.04651,5.23026,,True,31.99

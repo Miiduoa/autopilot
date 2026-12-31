@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 890" role="img" aria-labelledby="title desc">
+<title id="title">跟停後的命令與位移</title>
+<desc id="desc">11.75 秒失去前車，兩組皆微動。12 秒起兩組命令不同，延續停車的一組在 12.48 秒再停。</desc>
+<rect width="1080" height="890" fill="#FAFCFD"/><g font-family="Noto Sans CJK TC,Noto Sans CJK SC,sans-serif">
+<text x="46" y="46" fill="#405D70" font-size="18" font-weight="600" text-anchor="start">Altis 1.8 汽油版   /   一般反應模型   /   前車仍在原地，兩路先誤報前移再消失</text>
+<text x="46" y="96" fill="#153448" font-size="36" font-weight="700" text-anchor="start">兩次都有微動，差別在第 12 秒的命令</text>
+<path d="M50 140 L96 140" stroke="#153448" stroke-width="5" stroke-dasharray="none"/>
+<text x="108" y="147" fill="#153448" font-size="20" font-weight="600" text-anchor="start">兩組重疊</text>
+<path d="M262 140 L308 140" stroke="#AE432A" stroke-width="5" stroke-dasharray="none"/>
+<text x="320" y="147" fill="#AE432A" font-size="20" font-weight="600" text-anchor="start">上輪位移確認</text>
+<path d="M546 140 L592 140" stroke="#006D8F" stroke-width="5" stroke-dasharray="none"/>
+<text x="604" y="147" fill="#006D8F" font-size="20" font-weight="600" text-anchor="start">失去前車後延續停車要求</text>
+<text x="46" y="189" fill="#153448" font-size="22" font-weight="700" text-anchor="start">模擬 PCM 收到的加速度命令（m/s²）</text>
+<path d="M114 443.0 L1014 443.0" stroke="#DCE6EC" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="449.0" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">-1</text>
+<path d="M114 373.67 L1014 373.67" stroke="#91ACBA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="379.67" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">0</text>
+<path d="M114 304.33 L1014 304.33" stroke="#DCE6EC" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="310.33" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">1</text>
+<path d="M114 235.0 L1014 235.0" stroke="#DCE6EC" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="241.0" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">2</text>
+<path d="M204 235 L204 443" stroke="#6D8A99" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="204" y="468" fill="#405D70" font-size="17" font-weight="600" text-anchor="middle">11.75 s</text>
+<path d="M429 235 L429 443" stroke="#6D8A99" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="429" y="468" fill="#405D70" font-size="17" font-weight="600" text-anchor="middle">12.00 s</text>
+<path d="M861 235 L861 443" stroke="#6D8A99" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="861" y="468" fill="#405D70" font-size="17" font-weight="600" text-anchor="middle">12.48 s</text>
+<text x="204" y="224" fill="#405D70" font-size="18" font-weight="600" text-anchor="middle">失去前車</text>
+<text x="429" y="224" fill="#405D70" font-size="18" font-weight="600" text-anchor="middle">命令分開</text>
+<text x="861" y="224" fill="#405D70" font-size="18" font-weight="600" text-anchor="middle">再度停住</text>
+<path d="M114 313.49 H123V313.49 H132V312.79 H141V312.79 H150V312.79 H159V312.1 H168V312.1 H177V312.1 H186V311.47 H195V311.47 H204V311.47 H213V319.86 H222V319.86 H231V319.86 H240V328.25 H249V328.25 H258V328.25 H267V336.64 H276V336.64 H285V336.64 H294V344.96 H303V344.96 H312V344.96 H321V353.35 H330V353.35 H339V353.35 H348V361.74 H357V361.74 H366V361.74 H375V370.13 H384V370.13 H393V370.13 H402V376.37 H411V376.37 H420V376.37" fill="none" stroke="#153448" stroke-width="4" stroke-linejoin="round"/>
+<path d="M420 376.37 H429V368.47 H438V368.47 H447V368.47 H456V360.42 H465V360.42 H474V360.42 H483V352.24 H492V352.24 H501V352.24 H510V343.85 H519V343.85 H528V343.85 H537V335.39 H546V335.39 H555V335.39 H564V326.87 H573V326.87 H582V326.87 H591V318.27 H600V318.27 H609V318.27 H618V309.53 H627V309.53 H636V309.53 H645V300.87 H654V300.87 H663V300.87 H672V296.71 H681V296.71 H690V296.71 H699V292.69 H708V292.69 H717V292.69 H726V292.48 H735V292.48 H744V292.48 H753V286.58 H762V286.58 H771V286.58 H780V286.45 H789V286.45 H798V286.45 H807V279.03 H816V279.03 H825V279.03 H834V270.64 H843V270.64 H852V270.64 H861V270.5 H870V270.5 H879V270.5 H888V262.11 H897V262.11 H906V262.11 H915V262.04 H924V262.04 H933V262.04 H942V253.58 H951V253.58 H960V253.58 H969V245.12 H978V245.12 H987V245.12 H996V245.05 H1005V245.05 H1014V245.05" fill="none" stroke="#AE432A" stroke-width="4" stroke-linejoin="round"/>
+<path d="M420 376.37 H429V378.45 H438V378.45 H447V378.45 H456V380.6 H465V380.6 H474V380.6 H483V382.75 H492V382.75 H501V382.75 H510V384.9 H519V384.9 H528V384.9 H537V387.05 H546V387.05 H555V387.05 H564V389.2 H573V389.2 H582V389.2 H591V391.35 H600V391.35 H609V391.35 H618V393.5 H627V393.5 H636V393.5 H645V395.65 H654V395.65 H663V395.65 H672V397.79 H681V397.79 H690V397.79 H699V399.87 H708V399.87 H717V399.87 H726V402.02 H735V402.02 H744V402.02 H753V404.17 H762V404.17 H771V404.17 H780V406.32 H789V406.32 H798V406.32 H807V408.47 H816V408.47 H825V408.47 H834V410.62 H843V410.62 H852V410.62 H861V412.77 H870V412.77 H879V412.77 H888V414.92 H897V414.92 H906V414.92 H915V417.07 H924V417.07 H933V417.07 H942V419.22 H951V419.22 H960V419.22 H969V421.3 H978V421.3 H987V421.3 H996V423.45 H1005V423.45 H1014V423.45" fill="none" stroke="#006D8F" stroke-width="4" stroke-linejoin="round"/>
+<text x="46" y="508" fill="#153448" font-size="22" font-weight="700" text-anchor="start">自跟停位置前進的距離（mm）</text>
+<path d="M114 762.0 L1014 762.0" stroke="#91ACBA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="768.0" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">0</text>
+<path d="M114 710.0 L1014 710.0" stroke="#DCE6EC" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="716.0" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">25</text>
+<path d="M114 658.0 L1014 658.0" stroke="#DCE6EC" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="664.0" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">50</text>
+<path d="M114 606.0 L1014 606.0" stroke="#DCE6EC" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="612.0" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">75</text>
+<path d="M114 554.0 L1014 554.0" stroke="#DCE6EC" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="92" y="560.0" fill="#405D70" font-size="17" font-weight="400" text-anchor="end">100</text>
+<path d="M204 554 L204 762" stroke="#6D8A99" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="204" y="787" fill="#405D70" font-size="17" font-weight="600" text-anchor="middle">11.75 s</text>
+<path d="M429 554 L429 762" stroke="#6D8A99" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="429" y="787" fill="#405D70" font-size="17" font-weight="600" text-anchor="middle">12.00 s</text>
+<path d="M861 554 L861 762" stroke="#6D8A99" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="861" y="787" fill="#405D70" font-size="17" font-weight="600" text-anchor="middle">12.48 s</text>
+<path d="M114 762.0 L123 762.0 L132 762.0 L141 762.0 L150 762.0 L159 762.0 L168 762.0 L177 762.0 L186 762.0 L195 762.0 L204 762.0 L213 762.0 L222 762.0 L231 762.0 L240 762.0 L249 762.0 L258 761.98 L267 761.96 L276 761.91 L285 761.84 L294 761.74 L303 761.61 L312 761.44 L321 761.23 L330 760.99 L339 760.7 L348 760.36 L357 759.98 L366 759.55 L375 759.07 L384 758.55 L393 757.97 L402 757.34 L411 756.67 L420 755.95 L429 755.18 L438 754.37 L447 753.52 L456 752.63 L465 751.7 L474 750.74" fill="none" stroke="#153448" stroke-width="4" stroke-linejoin="round"/>
+<path d="M474 750.74 L483 749.75 L492 748.73 L501 747.68 L510 746.61 L519 745.5 L528 744.37 L537 743.2 L546 742.01 L555 740.78 L564 739.52 L573 738.22 L582 736.88 L591 735.51 L600 734.09 L609 732.63 L618 731.12 L627 729.57 L636 727.95 L645 726.29 L654 724.56 L663 722.77 L672 720.91 L681 718.97 L690 716.97 L699 714.88 L708 712.7 L717 710.44 L726 708.09 L735 705.63 L744 703.08 L753 700.41 L762 697.64 L771 694.74 L780 691.73 L789 688.59 L798 685.33 L807 681.93 L816 678.4 L825 674.72 L834 670.9 L843 666.93 L852 662.81 L861 658.53 L870 654.09 L879 649.48 L888 644.71 L897 639.76 L906 634.63 L915 629.32 L924 623.83 L933 618.14 L942 612.26 L951 606.17 L960 599.88 L969 593.38 L978 586.67 L987 579.75 L996 572.6 L1005 565.22 L1014 557.61" fill="none" stroke="#AE432A" stroke-width="4" stroke-linejoin="round"/>
+<path d="M474 750.74 L483 749.75 L492 748.74 L501 747.7 L510 746.64 L519 745.56 L528 744.46 L537 743.35 L546 742.23 L555 741.11 L564 739.98 L573 738.84 L582 737.71 L591 736.57 L600 735.44 L609 734.32 L618 733.21 L627 732.11 L636 731.03 L645 729.96 L654 728.91 L663 727.88 L672 726.87 L681 725.89 L690 724.94 L699 724.02 L708 723.14 L717 722.28 L726 721.47 L735 720.69 L744 719.96 L753 719.27 L762 718.63 L771 718.03 L780 717.49 L789 717.0 L798 716.57 L807 716.19 L816 715.87 L825 715.61 L834 715.42 L843 715.3 L852 715.24 L861 715.23 L870 715.23 L879 715.23 L888 715.23 L897 715.23 L906 715.23 L915 715.23 L924 715.23 L933 715.23 L942 715.23 L951 715.23 L960 715.23 L969 715.23 L978 715.23 L987 715.23 L996 715.23 L1005 715.23 L1014 715.23" fill="none" stroke="#006D8F" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="861" cy="715.23" r="5" fill="#006D8F"/>
+<text x="871" y="743.23" fill="#006D8F" font-size="18" font-weight="700" text-anchor="start">停在 22.49 mm</text>
+<text x="46" y="833" fill="#405D70" font-size="18" font-weight="400" text-anchor="start">圖示 11.65 至 12.65 秒。上輪方法在 14.58 秒接觸前車，延續停車的一組再停後至 21.99 秒未動。</text>
+<text x="46" y="864" fill="#405D70" font-size="18" font-weight="400" text-anchor="start">前車真的離開時也會誤停。這是合成輸入的電腦模擬，尚未驗證加裝的全速域 ACC 模組。</text>
+</g></svg>
