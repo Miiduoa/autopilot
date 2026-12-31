@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1110" viewBox="0 0 1400 1110">
+<title>提早放慢速度，風險時段也會移動</title>
+<rect width="1400" height="1110" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, sans-serif">
+<text x="40" y="57" font-size="34" text-anchor="start" font-weight="700" fill="#19374d">提早放慢速度，風險時段也會移動</text>
+<text x="40" y="100" font-size="19" text-anchor="start" font-weight="400" fill="#19374d">橫軸是第二名行人開始走動的秒數。色帶為模型推算，車輛既無法停在近緣前，也來不及在行人進入前讓車尾通過。</text>
+<text x="40" y="134" font-size="17" text-anchor="start" font-weight="400" fill="#19374d">圓點為實際閉迴路橫穿。紅色實心表示接觸，白色空心表示沒有接觸。每列測原時刻、晚一秒及按提前降速對照重新選的時刻。</text>
+<path d="M40.00 179.00L100.00 179.00" stroke="#5192c0" stroke-width="11" stroke-dasharray="none"/>
+<text x="115" y="185" font-size="18" text-anchor="start" font-weight="700" fill="#19374d">原緩行</text>
+<path d="M240.00 179.00L300.00 179.00" stroke="#da944a" stroke-width="11" stroke-dasharray="none"/>
+<text x="315" y="185" font-size="18" text-anchor="start" font-weight="700" fill="#19374d">提前降速</text>
+<text x="477" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#19374d">步行 1.5 m/s</text>
+<path d="M212.00 267.00L212.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="212" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">17</text>
+<path d="M264.00 267.00L264.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="264" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">18</text>
+<path d="M316.00 267.00L316.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="316" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">19</text>
+<path d="M368.00 267.00L368.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="368" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">20</text>
+<path d="M420.00 267.00L420.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="420" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">21</text>
+<path d="M472.00 267.00L472.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="472" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">22</text>
+<path d="M524.00 267.00L524.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="524" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">23</text>
+<path d="M576.00 267.00L576.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="576" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">24</text>
+<path d="M628.00 267.00L628.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="628" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">25</text>
+<path d="M680.00 267.00L680.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="680" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">26</text>
+<path d="M732.00 267.00L732.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="732" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">27</text>
+<text x="22" y="301" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">一般 0.2 s</text>
+<text x="184" y="301" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">20.4 m</text>
+<path d="M202.00 268.00L744.00 268.00" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<path d="M271.80 289.00L282.20 289.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="264.0" cy="289" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="316.0" cy="289" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="290.0" cy="289" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M308.20 307.00L349.80 307.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="264.0" cy="307" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="316.0" cy="307" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="290.0" cy="307" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="360" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">一般 0.2 s</text>
+<text x="184" y="360" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">23.4 m</text>
+<path d="M422.60 348.00L433.00 348.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="420.0" cy="348" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="472.0" cy="348" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="440.8" cy="348" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M464.20 366.00L495.40 366.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="420.0" cy="366" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="472.0" cy="366" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="440.8" cy="366" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="419" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">一般 0.2 s</text>
+<text x="184" y="419" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">27.0 m</text>
+<path d="M479.80 407.00L490.20 407.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="472.0" cy="407" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="524.0" cy="407" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="498.0" cy="407" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M516.20 425.00L552.60 425.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="472.0" cy="425" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="524.0" cy="425" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="498.0" cy="425" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="478" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">一般 0.5 s</text>
+<text x="184" y="478" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">20.4 m</text>
+<path d="M202.00 445.00L744.00 445.00" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<path d="M277.00 466.00L323.80 466.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="274.4" cy="466" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="326.4" cy="466" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="295.2" cy="466" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M313.40 484.00L370.60 484.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="274.4" cy="484" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="326.4" cy="484" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="295.2" cy="484" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="537" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">一般 0.5 s</text>
+<text x="184" y="537" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">23.4 m</text>
+<path d="M427.80 525.00L474.60 525.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="425.2" cy="525" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="477.2" cy="525" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="446.0" cy="525" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M464.20 543.00L526.60 543.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="425.2" cy="543" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="477.2" cy="543" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="446.0" cy="543" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="596" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">一般 0.5 s</text>
+<text x="184" y="596" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">27.0 m</text>
+<path d="M391.40 584.00L433.00 584.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="383.6" cy="584" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="435.6" cy="584" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="404.4" cy="584" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M427.80 602.00L485.00 602.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="383.6" cy="602" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="435.6" cy="602" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="404.4" cy="602" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="655" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">慢反應 0.2 s</text>
+<text x="184" y="655" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">20.4 m</text>
+<path d="M202.00 622.00L744.00 622.00" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<path d="M277.00 643.00L329.00 643.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="284.8" cy="643" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="336.8" cy="643" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="300.4" cy="643" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M313.40 661.00L391.40 661.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="284.8" cy="661" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="336.8" cy="661" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="300.4" cy="661" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="714" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">慢反應 0.2 s</text>
+<text x="184" y="714" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">23.4 m</text>
+<path d="M427.80 702.00L479.80 702.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="435.6" cy="702" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="487.6" cy="702" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="451.2" cy="702" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M464.20 720.00L537.00 720.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="435.6" cy="720" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="487.6" cy="720" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="451.2" cy="720" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="773" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">慢反應 0.2 s</text>
+<text x="184" y="773" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">27.0 m</text>
+<path d="M469.40 761.00L521.40 761.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="477.2" cy="761" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="529.2" cy="761" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="492.8" cy="761" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M505.80 779.00L578.60 779.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="477.2" cy="779" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="529.2" cy="779" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="492.8" cy="779" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="832" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">慢反應 0.5 s</text>
+<text x="184" y="832" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">20.4 m</text>
+<path d="M202.00 799.00L744.00 799.00" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<path d="M297.80 820.00L370.60 820.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="300.4" cy="820" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="352.4" cy="820" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="316.0" cy="820" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M334.20 838.00L422.60 838.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="300.4" cy="838" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="352.4" cy="838" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="316.0" cy="838" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="891" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">慢反應 0.5 s</text>
+<text x="184" y="891" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">23.4 m</text>
+<path d="M448.60 879.00L521.40 879.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="456.4" cy="879" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="508.4" cy="879" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="472.0" cy="879" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M485.00 897.00L573.40 897.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="456.4" cy="897" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="508.4" cy="897" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="472.0" cy="897" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="22" y="950" font-size="16" text-anchor="start" font-weight="400" fill="#19374d">慢反應 0.5 s</text>
+<text x="184" y="950" font-size="16" text-anchor="end" font-weight="400" fill="#19374d">27.0 m</text>
+<path d="M386.20 938.00L459.00 938.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="394.0" cy="938" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="446.0" cy="938" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="409.6" cy="938" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M422.60 956.00L511.00 956.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="394.0" cy="956" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="446.0" cy="956" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="409.6" cy="956" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="1073" y="226" font-size="22" text-anchor="middle" font-weight="700" fill="#19374d">跑步 3.0 m/s</text>
+<path d="M808.00 267.00L808.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="808" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">17</text>
+<path d="M860.00 267.00L860.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="860" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">18</text>
+<path d="M912.00 267.00L912.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="912" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">19</text>
+<path d="M964.00 267.00L964.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="964" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">20</text>
+<path d="M1016.00 267.00L1016.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1016" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">21</text>
+<path d="M1068.00 267.00L1068.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1068" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">22</text>
+<path d="M1120.00 267.00L1120.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1120" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">23</text>
+<path d="M1172.00 267.00L1172.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1172" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">24</text>
+<path d="M1224.00 267.00L1224.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1224" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">25</text>
+<path d="M1276.00 267.00L1276.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1276" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">26</text>
+<path d="M1328.00 267.00L1328.00 981.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1328" y="255" font-size="16" text-anchor="middle" font-weight="400" fill="#19374d">27</text>
+<path d="M798.00 268.00L1340.00 268.00" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<path d="M867.80 289.00L961.40 289.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="860.0" cy="289" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="912.0" cy="289" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="886.0" cy="289" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M904.20 307.00L1018.60 307.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="860.0" cy="307" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="912.0" cy="307" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="886.0" cy="307" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1018.60 348.00L1112.20 348.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1016.0" cy="348" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1068.0" cy="348" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1036.8" cy="348" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1060.20 366.00L1164.20 366.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1016.0" cy="366" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="1068.0" cy="366" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1036.8" cy="366" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1075.80 407.00L1169.40 407.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1068.0" cy="407" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1120.0" cy="407" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1094.0" cy="407" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1112.20 425.00L1221.40 425.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1068.0" cy="425" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="1120.0" cy="425" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1094.0" cy="425" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M798.00 445.00L1340.00 445.00" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<path d="M873.00 466.00L982.20 466.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="870.4" cy="466" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="922.4" cy="466" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="891.2" cy="466" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M909.40 484.00L1034.20 484.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="870.4" cy="484" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="922.4" cy="484" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="891.2" cy="484" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1023.80 525.00L1133.00 525.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1021.2" cy="525" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1073.2" cy="525" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1042.0" cy="525" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1060.20 543.00L1185.00 543.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1021.2" cy="543" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="1073.2" cy="543" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1042.0" cy="543" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M987.40 584.00L1096.60 584.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="979.6" cy="584" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1031.6" cy="584" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1000.4" cy="584" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1023.80 602.00L1143.40 602.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="979.6" cy="602" r="5.5" fill="white" stroke="#21435b" stroke-width="1.7"/>
+<circle cx="1031.6" cy="602" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1000.4" cy="602" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M798.00 622.00L1340.00 622.00" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<path d="M873.00 643.00L992.60 643.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="880.8" cy="643" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="932.8" cy="643" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="896.4" cy="643" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M909.40 661.00L1055.00 661.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="880.8" cy="661" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="932.8" cy="661" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="896.4" cy="661" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1023.80 702.00L1148.60 702.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1031.6" cy="702" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1083.6" cy="702" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1047.2" cy="702" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1060.20 720.00L1195.40 720.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1031.6" cy="720" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1083.6" cy="720" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1047.2" cy="720" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1065.40 761.00L1190.20 761.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1073.2" cy="761" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1125.2" cy="761" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1088.8" cy="761" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1101.80 779.00L1242.20 779.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1073.2" cy="779" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1125.2" cy="779" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1088.8" cy="779" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M798.00 799.00L1340.00 799.00" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<path d="M893.80 820.00L1029.00 820.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="896.4" cy="820" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="948.4" cy="820" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="912.0" cy="820" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M930.20 838.00L1081.00 838.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="896.4" cy="838" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="948.4" cy="838" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="912.0" cy="838" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1044.60 879.00L1179.80 879.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1052.4" cy="879" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1104.4" cy="879" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1068.0" cy="879" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1081.00 897.00L1231.80 897.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="1052.4" cy="897" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1104.4" cy="897" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1068.0" cy="897" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M982.20 938.00L1122.60 938.00" stroke="#5192c0" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="990.0" cy="938" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1042.0" cy="938" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1005.6" cy="938" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<path d="M1018.60 956.00L1169.40 956.00" stroke="#da944a" stroke-width="10" stroke-dasharray="none"/>
+<circle cx="990.0" cy="956" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1042.0" cy="956" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<circle cx="1005.6" cy="956" r="5.5" fill="#bf2545" stroke="#871029" stroke-width="1.7"/>
+<text x="40" y="1022" font-size="17" text-anchor="start" font-weight="400" fill="#19374d">左欄依序列出動力模型、傳送延遲與行人近緣距離。色帶每 0.1 秒計一次，只畫出含這些時段的部分時間軸。</text>
+<text x="40" y="1064" font-size="18" text-anchor="start" font-weight="700" fill="#19374d">計入煞車建立時間及整段車身。落在色帶外不保證能避開行人。這是合成直路情境，不代表實車風險分布。</text>
+</g>
+</svg>

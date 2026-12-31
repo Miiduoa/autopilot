@@ -36,18 +36,18 @@ def action(item, distance, speed, accel):
   return original, stop
 
 
-def run(source, pair):
+def run(source, pair, *, forecast=action, observer=Live):
   plant, delay = pair
-  live = Live(source, delay)
+  live = observer(source, delay)
 
   def factory(plan, speed, vehicle):
-    return pace.Loop(live, speed, vehicle, action)
+    return pace.Loop(live, speed, vehicle, forecast)
 
   _, result, log = replay.execute(source.scene, live.plan, plant, loop_factory=factory)
   for j, d in enumerate(log):
     item = live.inputs[j]
     values = [result.cols[k][5*j] for k in ("x", "vEgo", "aEgo")]
-    request, stop = action(item, *values)
+    request, stop = forecast(item, *values)
     ordinary, flag = pace.action(item, *values)
     if request > ordinary or stop != flag or (request, stop, item.line, live.sent[j//2]) != (d.acceleration, d.stop, d.line, d.candidates):
       raise ValueError("Changed stop or inconsistent request")
@@ -93,7 +93,7 @@ def designs(pair, cm, stationary):
   yield "one", old, "one"
 
 
-def obtain(source, pair, archive):
+def obtain(source, pair, archive, *, forecast=action):
   live = Live(source, pair[1])
   indexes = list(range(len(archive)))
   for j in range(2*source.scene.end+1):
@@ -104,7 +104,7 @@ def obtain(source, pair, archive):
   if indexes:
     idx = indexes[0]
   else:
-    live, trace = run(source, pair)
+    live, trace = run(source, pair, forecast=forecast)
     idx = len(archive)
     archive.append(trace)
   np.testing.assert_array_equal(archive[idx][0].cols["x"][::5], live.x)
