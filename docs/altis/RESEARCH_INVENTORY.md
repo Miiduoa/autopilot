@@ -44,6 +44,32 @@
 )
 ```
 
+## 第 43 輪實際執行範圍
+
+|分組|模組數|符合斷言的項目|
+|---|---:|---:|
+|core|247|1,966|
+|extended|21|160|
+|vision|17|100|
+|long|3|145|
+|合計|288|2,371|
+
+核心先跑前輪 237 個模組共 1,852 項，再跑本輪新增的 10 個模組共 114 項。以第 42 輪提交的測試檔案、兩個外部模組與本輪完整清單核對。新增模組含[車身與行人](CROSSING_PASSAGE.md)、[近距離減速後車反應](PACE_FOLLOW.md)、[過線後誤停](PASSAGE_FOLLOW.md)、[雙目估距](PARALLAX_RETURN.md)、[圓環](CIRCLE_MISSED.md)及[重算失敗](CIRCLE_FALLBACK.md)。部分重複跑過的項目只計一次。延伸與影像各跑全組。
+
+長時間組先按下列條件檢驗行人、跟停、限速、PCM 及地圖故障等 42 項。另用 `unittest` 完整項目名稱排除先跑的 42 項，依原來順序輪流分給四個程序各 26、26、26、25 項。逐筆核對執行紀錄與完整清單。車輛情境 109 項、合成日誌 32 項及地圖失訊 4 項。不同分組中的測試可使用相同的模擬情境，測試數不能當成獨立里程。
+
+```bash
+(
+  set -e
+  source .venv/bin/activate
+  unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+  python -m unittest -v -k _person_ -k _LIMIT_ -k _WHATIF_ -k _pcm_ -k _relay_fault_ -k _camera_messages_swallowed -k test_map_dropout -k _CORE_stop_and_go_queue_ -k _CORE_held_at_a_red_light_ -k _CORE_limit_drops_to_60_ openpilot.tools.corolla_sil.{test_corolla_sil,test_drive_check,test_map_dropout}
+)
+```
+
+以上只重跑第一批 42 項。全組重現方式見前文。已知漏看行人、錯失煞車時機或 PCM 低速退出造成的碰撞仍是預期反例。實驗中的行人框、匿名回波與虛擬跟車模型都無法驗證這台 Altis 的實際安全性。
+
 ## 第 42 輪實際執行範圍
 
 |分組|模組數|符合斷言的項目|
