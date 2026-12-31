@@ -40,6 +40,9 @@ PLATFORM = str(CAR.TOYOTA_COROLLA_TSS2)
 REFERENCE = Path(__file__).parent / "corolla_tss2_can_ids.json"
 
 ACC_CONTROL = 0x343
+PRE_COLLISION = 0x283
+# Pair a new TX echo only with a recent camera sample. This log filter is not a vehicle timing specification.
+AEB_MAX_AGE_NS = 50_000_000
 # openpilot's own messages on this car. panda treats anyone else sending them on the car side as a harness relay that failed
 # to switch (opendbc/safety/modes/toyota.h, check_relay)
 OPENPILOT_ONLY = {0x191: "車道維持轉向 LTA", 0x2E4: "車道維持轉向 LKA", ACC_CONTROL: "ACC 加減速指令", 0x412: "車道維持儀表顯示"}
@@ -73,6 +76,31 @@ class Finding:
 
 
 @dataclass
+class AebOverlap:
+  """Only newly observed messages count. A held ACC command is not another transmission."""
+  active: int = 0
+  matched: int = 0
+  positive: int = 0
+  cancelled: int = 0
+  invalid: int = 0
+  stale: int = 0
+  first: tuple[float, float] | None = None  # seconds from start, camera sample age in ms
+  peak: float = 0.
+
+  def observe(self, t: float, age_ns: int, accel: float, cancelled: bool):
+    if not 0 <= age_ns <= AEB_MAX_AGE_NS:
+      self.stale += 1
+    elif cancelled:
+      self.cancelled += 1
+    else:
+      self.matched += 1
+      if accel > 0:
+        self.positive += 1
+        self.first = self.first or (t, age_ns / 1e6)
+        self.peak = max(self.peak, accel)
+
+
+@dataclass
 class Drive:
   """Everything the checks need from one drive."""
   duration: float = 0.0
@@ -95,6 +123,7 @@ class Drive:
   camera_acc_bad_checksum: int = 0
   openpilot_acc_type: Counter = field(default_factory=Counter)    # what openpilot then tells the car
   lockout: Counter = field(default_factory=Counter)               # PCM_CRUISE_2.LOW_SPEED_LOCKOUT
+  aeb: AebOverlap = field(default_factory=AebOverlap)
 
   # one row per CAN packet from the device, about 100 Hz
   t: np.ndarray = field(default_factory=lambda: np.zeros(0))
@@ -139,7 +168,9 @@ def read_drive(msgs: Iterable) -> Drive:
   car_fw: list = []
   pending: list = []       # CAN packets held back until the log says which firmware the car has
   CI = None
-  camera_acc, openpilot_acc = _Tap("ACC_CONTROL", 2), _Tap("ACC_CONTROL", 128)
+  camera_acc = _Tap("ACC_CONTROL", 2)
+  openpilot_acc = CANParser(DBC, [("ACC_CONTROL", 0)], 128)
+  aeb_nanos = previous_nanos = None
   cmd, cancel_req = 0.0, False
   t0 = last_t = None
   toyota_since = openpilot_since = last_openpilot_tx = None
@@ -148,18 +179,41 @@ def read_drive(msgs: Iterable) -> Drive:
   n_can = 0
 
   def replay(packet):
-    nonlocal cmd, cancel_req
+    nonlocal cmd, cancel_req, aeb_nanos, previous_nanos
     assert CI is not None and t0 is not None
-    nanos, frames = packet
+    nanos, frames, valid = packet
     t = (nanos - t0) * 1e-9
     received = [f for f in frames if f.src < 128]
     CS, _ = CI.update([(nanos, received)])
-    sent = openpilot_acc.update([packet])
-    if sent is not None:
+    # Require a fresh, unambiguous PCS observation after a gap in CAN validity or a timestamp reversal.
+    pcs = [f for f in received if f.src == 2 and f.address == PRE_COLLISION]
+    cam_parser = CI.can_parsers[Bus.cam]
+    ordered = previous_nanos is None or nanos > previous_nanos
+    previous_nanos = nanos
+    bad_pcs = pcs and (len(pcs) != 1 or len(pcs[0].dat) != 7 or cam_parser.ts_nanos["PRE_COLLISION"]["FORCE"] != nanos)
+    if not (ordered and valid and CS.canValid) or bad_pcs:
+      if pcs or aeb_nanos is not None:
+        d.aeb.invalid += 1
+      aeb_nanos = None
+    elif pcs:
+      aeb_nanos = nanos if CS.stockAeb else None
+      d.aeb.active += int(CS.stockAeb)
+
+    # A single log packet can contain more than one TX echo. Decode each one independently.
+    for f in frames:
+      if (f.src, f.address) != (128, ACC_CONTROL):
+        continue
+      if len(f.dat) != 8 or ACC_CONTROL not in openpilot_acc.update([(nanos, [f])]):
+        if aeb_nanos is not None:
+          d.aeb.invalid += 1
+        continue
+      sent = openpilot_acc.vl["ACC_CONTROL"]
       cmd, cancel_req = float(sent["ACCEL_CMD"]), bool(sent["CANCEL_REQ"])
+      if aeb_nanos is not None:
+        d.aeb.observe(t, nanos - aeb_nanos, cmd, cancel_req)
       if t > CAMERA_BOOT:
         d.openpilot_acc_type[int(sent["ACC_TYPE"])] += 1
-    cam = camera_acc.update([packet])
+    cam = camera_acc.update([(nanos, frames)])
     if cam is not None and t > CAMERA_BOOT:
       d.camera_acc_type[int(cam["ACC_TYPE"])] += 1
     pt = CI.can_parsers[Bus.pt]
@@ -195,7 +249,7 @@ def read_drive(msgs: Iterable) -> Drive:
         for f in frames:
           if f.src < 64:
             fingerprint[f.src][f.address] = len(f.dat)
-      packet = (msg.logMonoTime, frames)
+      packet = (msg.logMonoTime, frames, msg.valid)
       if CI is None:
         pending.append(packet)
         if d.platform is None and len(pending) < 3000:
@@ -543,10 +597,25 @@ def check_tracking(d: Drive) -> Finding:
   return Finding(OK, title, detail + f"在同型車的 {lo}–{hi} 倍範圍內。")
 
 
+def check_aeb_overlap(d: Drive) -> Finding:
+  title = "原廠 AEB 訊號與 ACC 加速請求"
+  a = d.aeb
+  detail = (f"鏡頭側 stockAeb 有效且為真 {a.active} 筆。只比對同一批或之後 {AEB_MAX_AGE_NS // 1_000_000} ms 內新送出的 ACC 訊框。" +
+            f"排除取消 {a.cancelled} 筆、逾時 {a.stale} 筆、無效或時間異常 {a.invalid} 筆。")
+  caution = "線組紀錄無法判斷加裝模組如何處理訊框、車輛採用哪個請求或實際煞車效果。請勿刻意觸發 AEB。"
+  if a.first is not None:
+    t, age_ms = a.first
+    return Finding(FAIL, title, detail + f"有 {a.positive}/{a.matched} 筆正加速請求，最高 +{a.peak:.3f} m/s²。" +
+                                f"首次在第 {t:.3f} 秒，距鏡頭訊號 {age_ms:.1f} ms。需查明請求重疊的原因。" + caution)
+  if not a.matched:
+    return Finding(NODATA, title, detail + "沒有可比對的重疊樣本。" + caution)
+  return Finding(NOTE, title, detail + f"可比對的 {a.matched} 筆中未見正加速請求。" + caution)
+
+
 def analyze(d: Drive, ref: dict | None = None) -> list[Finding]:
   ref = ref or json.loads(REFERENCE.read_text())
   return [check_identity(d), check_panda(d), check_second_sender(d, ref), check_acc_type(d), check_unknown_ids(d, ref), check_speed(d),
-          check_faults(d), check_dropouts(d), check_stops(d), check_tracking(d)]
+          check_faults(d), check_dropouts(d), check_stops(d), check_tracking(d), check_aeb_overlap(d)]
 
 
 def verdict(findings: list[Finding]) -> str:

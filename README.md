@@ -1,5 +1,7 @@
 # autopilot：為 Toyota Corolla Altis 1.8 汽油（TSS 2.0）調校的 sunnypilot
 
+> **這是離線研究分支，請勿安裝到車上。** 以下安裝步驟與舊成績是基底版本的紀錄。最新測試仍有行人碰撞、轉彎越線和原廠 AEB 訊號與 ACC 正加速請求重疊。請先看[模擬報告與未解問題](docs/altis/RESEARCH.md)。
+
 這個分支以 [sunnypilot](https://github.com/sunnypilot/sunnypilot) master（`8d29098`，2026-12-30）為基礎，針對 comma 3X 加上 2019 年式 Corolla Altis 1.8 汽油版（openpilot 平台代號 `TOYOTA_COROLLA_TSS2`）做了三件事：
 
 1. 用公開的實車行駛紀錄辨識這台車的油門、煞車反應，做出一個車輛模型。

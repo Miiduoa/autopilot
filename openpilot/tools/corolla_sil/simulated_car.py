@@ -117,7 +117,7 @@ class SimulatedCorolla:
     self.frame += 1
 
   # *** car -> openpilot ***
-  def can_frames(self) -> list[CanData]:
+  def can_frames(self, *, stock_aeb: bool = False) -> list[CanData]:
     p = self.plant
     kph = p.v * CV.MS_TO_KPH
     mk = self.packer.make_can_msg
@@ -143,7 +143,7 @@ class SimulatedCorolla:
       mk("BLINKERS_STATE", 0, {"TURN_SIGNALS": self.driver.blinker or 3}),
       # the forward camera: openpilot learns ACC_TYPE from its ACC_CONTROL, and the factory AEB messages travel here
       mk("ACC_CONTROL", 2, {"ACC_TYPE": self.acc_type, "ACCEL_CMD": 0}),
-      mk("PRE_COLLISION", 2, {"PRECOLLISION_ACTIVE": 0, "FORCE": 0}),
+      mk("PRE_COLLISION", 2, {"PRECOLLISION_ACTIVE": stock_aeb, "FORCE": -2000 if stock_aeb else 0}),
       mk("PCS_HUD", 2, {"FCW": 0}),
       mk("LKAS_HUD", 2, {"LDA_ON_MESSAGE": 0}),
       mk("RSA1", 2, {}),

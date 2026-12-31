@@ -64,7 +64,9 @@ class RouteEngine:
     route = self.route
     try:
       self.recompute_route(gps_ok=source is not None)
-      self.send_instruction()
+      # A route request can outlast the GPS fix. Keep the route, but suppress
+      # turn guidance until we have a fresh position again.
+      self.send_instruction(gps_ok=source is not None and latest_gps_source(self.sm) == source)
     except Exception:
       cloudlog.exception("navd.failed_to_compute")
     # mapsd dedupes repeats, so a periodic resend is how a restarted mapsd gets the route
@@ -138,10 +140,10 @@ class RouteEngine:
       cloudlog.exception("failed to get route")
       self.clear_route()
 
-  def send_instruction(self):
+  def send_instruction(self, *, gps_ok: bool = True):
     msg = messaging.new_message('navInstruction', valid=True)
 
-    if self.step_idx is None:
+    if not gps_ok or self.step_idx is None:
       msg.valid = False
       self.pm.send('navInstruction', msg)
       return

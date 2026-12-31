@@ -15,9 +15,10 @@ What is NOT simulated: the camera and the driving model. A scenario states what 
 about another road user (seen as a lead or not, when, how accurately). The results therefore answer
 "given this perception, does the car stop in time", not "will the model see it".
 """
-import time
 from dataclasses import dataclass, field
+from types import SimpleNamespace
 from typing import Any
+from unittest.mock import patch
 
 import numpy as np
 
@@ -37,6 +38,7 @@ from openpilot.selfdrive.controls.lib.longcontrol import LongControl, LongCtrlSt
 from openpilot.selfdrive.controls.lib.longitudinal_planner import LongitudinalPlanner
 from openpilot.selfdrive.controls.radard import _LEAD_ACCEL_TAU, RADAR_TO_CAMERA, RadarD
 from openpilot.selfdrive.modeld.constants import ModelConstants
+from openpilot.sunnypilot.selfdrive.controls.lib.speed_limit import speed_limit_resolver
 from openpilot.tools.corolla_sil.plant import NOMINAL, PlantParams
 from openpilot.tools.corolla_sil.simulated_car import Driver, SimulatedCorolla
 
@@ -91,6 +93,7 @@ class Scenario:
   e2e_brakes_for_targets: bool = False        # the end-to-end policy itself slows for the targets, like a person would
   e2e_accel: tuple[list[float], list[float]] | None = None  # scripted model accel request, overrides the above
   force_decel: bool = False
+  stock_aeb_window: tuple[float, float] | None = None  # report PCS braking on CAN only; no physical arbitration model
 
 
 @dataclass
@@ -278,7 +281,11 @@ class ClosedLoop:
 
   def run(self) -> Result:
     try:
-      return self._run()
+      # The resolver subtracts a monotonic timestamp to estimate distance driven since
+      # the last map fix. Host scheduling pauses must not move the sign in a replay.
+      clock = SimpleNamespace(monotonic=lambda: self.car.frame * DT_CTRL)
+      with patch.object(speed_limit_resolver, "time", clock):
+        return self._run()
     finally:
       for k, v in self.params_before.items():
         self.params.remove(k) if v is None else self.params.put(k, v)
@@ -287,7 +294,7 @@ class ClosedLoop:
     sc = self.sc
     n = int(round(sc.duration / DT_CTRL))
     names = ("vEgo", "aEgo", "a_true", "v_true", "a_target", "accel_cmd", "pcm_cmd", "gap", "v_lead", "enabled", "long_state",
-             "lead_present", "lead_radar", "should_stop", "permit_braking", "controls_allowed", "speed_limit", "x")
+             "lead_present", "lead_radar", "should_stop", "permit_braking", "controls_allowed", "speed_limit", "x", "stock_aeb", "acc_sent")
     rec = {k: np.zeros(n) for k in names}
     blocked_tx = 0
     can_invalid = 0
@@ -303,7 +310,8 @@ class ClosedLoop:
       now_nanos = int(t * 1e9)
 
       # car -> panda -> openpilot
-      frames = self.car.can_frames()
+      window = sc.stock_aeb_window
+      frames = self.car.can_frames(stock_aeb=window is not None and window[0] <= t < window[1])
       self.safety.set_timer(int(t * 1e6))
       for f in frames:
         self.safety.safety_rx_hook(libsafety_py.make_CANPacket(f.address, f.src, f.dat))
@@ -347,8 +355,7 @@ class ClosedLoop:
                         selfdriveState=log.SelfdriveState(personality=sc.personality, enabled=enabled),
                         vehicleParameters=log.VehicleParameters(), carControl=structs.CarControl(enabled=enabled),
                         carStateSP=custom.CarStateSP(), liveMapDataSP=map_msg, gpsLocation=GPS_FIX, gpsLocationExternal=GPS_FIX)
-        # the planner compares this stamp with the real monotonic clock
-        plan_sm.logMonoTime['liveMapDataSP'] = int((time.monotonic() - map_age) * 1e9)
+        plan_sm.logMonoTime['liveMapDataSP'] = round((t - map_age) * 1e9)
         self.planner.update(plan_sm)
         self.a_target = float(self.planner.output_a_target)
         self.should_stop = bool(self.planner.output_should_stop)
@@ -382,6 +389,8 @@ class ClosedLoop:
       if self.can_log is not None:
         self.can_log.append((now_nanos, frames + [CanData(f.address, f.dat, f.src + 128) for f in allowed]))
 
+      rec["stock_aeb"][i] = CS.stockAeb
+      rec["acc_sent"][i] = any(f.address == 0x343 and f.src == 0 for f in allowed)
       rec["vEgo"][i], rec["aEgo"][i] = CS.vEgo, CS.aEgo
       rec["a_true"][i], rec["v_true"][i] = self.car.plant.a, self.car.plant.v
       rec["a_target"][i], rec["accel_cmd"][i], rec["pcm_cmd"][i] = self.a_target, CC.actuators.accel, self.car.accel_cmd
