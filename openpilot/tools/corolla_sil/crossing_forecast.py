@@ -84,3 +84,20 @@ def forecast(captures: np.ndarray, motion: Motion, start: int | None = None) -> 
   original = eligible & crosses(x, vx, HORIZON)
   extra = eligible & (count >= 3) & crosses(x, vx, EXTENDED) & crosses(x, slope, EXTENDED)
   return Forecast(x, z, vx, slope, count, original, original | extra)
+
+
+def confirmed(captures: np.ndarray, pred: Forecast) -> np.ndarray:
+  """Only the additional warnings need support from the immediately preceding capture.
+
+  Use the ungated proposals for support, so a prior unconfirmed warning
+  can be followed by a confirmed one. Do not carry support across gaps.
+  """
+  if (pred.original.shape != (len(captures),) or pred.proposed.shape != pred.original.shape
+      or pred.original.dtype != bool or pred.proposed.dtype != bool or np.any(pred.original & ~pred.proposed)):
+    raise ValueError("Inconsistent crossing decisions")
+  frames, tracks = capture_ids(captures, int(captures[-1, 0]) + 1 if len(captures) else 0)
+  selected = pred.original.copy()
+  for i, rows in enumerate(histories(frames, tracks)):
+    if len(rows) >= 2 and pred.proposed[rows[-2]] and pred.proposed[i]:
+      selected[i] = True
+  return selected
