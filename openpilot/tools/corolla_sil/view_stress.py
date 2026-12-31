@@ -1,5 +1,6 @@
 """Rebuild selected live-camera examples and isolate sampling, masking and occlusion sensitivity."""
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
@@ -87,13 +88,15 @@ def main():
   parser.add_argument("directory", type=Path)
   parser.add_argument("--reports", type=Path, required=True)
   parser.add_argument("--out", type=Path, required=True)
+  parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
   args = parser.parse_args()
   args.out.mkdir(parents=True, exist_ok=True)
   cases = {c.name: c for c in view_replay.study(args.directory, args.reports)}
   rows = []
-  for run in RUNS:
-    rows.extend(evaluate(cases[run]))
-    print(run, len(rows), flush=True)
+  with ProcessPoolExecutor(args.jobs) as pool:
+    for run, part in zip(RUNS, pool.map(evaluate, [cases[k] for k in RUNS]), strict=True):
+      rows.extend(part)
+      print(run, len(rows), flush=True)
   moving_trace.write(args.out/"view_stress.csv", rows)
 
 

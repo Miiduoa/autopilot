@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 950" role="img" aria-labelledby="title desc">
+<title id="title">第 78 組，改變可見框高度條件的交會結果</title>
+<desc id="desc">兩條獨立的虛擬車軌跡。40 像素設定較早減速，卻在第 8 號行人靠近時仍停留在交會位置。</desc>
+<rect width="1080" height="950" fill="#f7fafb"/>
+<g font-family="Noto Sans CJK TC, Noto Sans CJK SC, sans-serif">
+<text x="56.00" y="48.00" font-size="19" fill="#506678" font-weight="600" text-anchor="start">第 78 組    /    位置回饋模擬</text>
+<text x="56.00" y="101.00" font-size="37" fill="#142735" font-weight="700" text-anchor="start">提早減速後，車身仍在行人橫越的位置</text>
+<text x="56.00" y="140.00" font-size="20" fill="#506678" font-weight="400" text-anchor="start">同一段街景，兩次獨立模擬。兩次都依模擬車位置重算視野，只有可見框高度門檻不同。</text>
+<text x="56.00" y="198.00" font-size="20" fill="#142735" font-weight="600" text-anchor="start">車速   km/h</text>
+<path d="M363.00 191.00L399.00 191.00" stroke="#12638b" stroke-width="5"/>
+<text x="412.00" y="198.00" font-size="19" fill="#12638b" font-weight="600" text-anchor="start">64 px   首次選中 1.9 秒</text>
+<path d="M698.00 191.00L734.00 191.00" stroke="#b54a12" stroke-width="5"/>
+<text x="747.00" y="198.00" font-size="19" fill="#b54a12" font-weight="600" text-anchor="start">40 px   首次選中 0.9 秒</text>
+<path d="M103.00 463.00L956.00 463.00" stroke="#cddbe2" stroke-width="1"/>
+<text x="85.00" y="469.00" font-size="17" fill="#506678" font-weight="400" text-anchor="end">0</text>
+<path d="M103.00 408.00L956.00 408.00" stroke="#cddbe2" stroke-width="1"/>
+<text x="85.00" y="414.00" font-size="17" fill="#506678" font-weight="400" text-anchor="end">10</text>
+<path d="M103.00 353.00L956.00 353.00" stroke="#cddbe2" stroke-width="1"/>
+<text x="85.00" y="359.00" font-size="17" fill="#506678" font-weight="400" text-anchor="end">20</text>
+<path d="M103.00 298.00L956.00 298.00" stroke="#cddbe2" stroke-width="1"/>
+<text x="85.00" y="304.00" font-size="17" fill="#506678" font-weight="400" text-anchor="end">30</text>
+<path d="M103.00 243.00L956.00 243.00" stroke="#cddbe2" stroke-width="1"/>
+<text x="85.00" y="249.00" font-size="17" fill="#506678" font-weight="400" text-anchor="end">40</text>
+<path d="M103.00 243.00L103.00 463.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="103.00" y="491.00" font-size="17" fill="#506678" font-weight="400" text-anchor="middle">0</text>
+<path d="M286.83 243.00L286.83 463.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="286.83" y="491.00" font-size="17" fill="#506678" font-weight="400" text-anchor="middle">1</text>
+<path d="M470.65 243.00L470.65 463.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="470.65" y="491.00" font-size="17" fill="#506678" font-weight="400" text-anchor="middle">2</text>
+<path d="M654.48 243.00L654.48 463.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="654.48" y="491.00" font-size="17" fill="#506678" font-weight="400" text-anchor="middle">3</text>
+<path d="M838.31 243.00L838.31 463.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="838.31" y="491.00" font-size="17" fill="#506678" font-weight="400" text-anchor="middle">4</text>
+<path d="M956.00 243.00L956.00 463.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="956.00" y="491.00" font-size="17" fill="#506678" font-weight="400" text-anchor="middle">4.64</text>
+<text x="997.00" y="491.00" font-size="17" fill="#506678" font-weight="400" text-anchor="start">秒</text>
+<polyline points="103.00,267.10 121.38,267.10 139.77,267.10 158.15,267.10 176.53,267.10 194.91,267.10 213.30,267.10 231.68,267.06 250.06,266.97 268.44,266.86 286.83,266.73 305.21,266.60 323.59,266.47 341.97,266.35 360.36,266.23 378.74,266.12 397.12,266.02 415.51,265.93 433.89,265.84 452.27,265.76 470.65,265.70 489.04,265.87 507.42,266.54 525.80,267.88 544.18,269.96 562.57,272.81 580.95,276.44 599.33,280.85 617.71,285.96 636.10,291.47 654.48,297.16 672.86,302.91 691.25,308.67 709.63,314.41 728.01,320.12 746.39,325.73 764.78,330.91 783.16,335.67 801.54,340.05 819.92,344.02 838.31,347.59 856.69,350.77 875.07,353.55 893.45,355.96 911.84,358.00 930.22,359.67 948.60,361.00 956.00,361.44" stroke="#12638b" stroke-width="4" fill="none"/>
+<text x="968.00" y="366.44" font-size="19" fill="#12638b" font-weight="600" text-anchor="start">18.47</text>
+<circle cx="452.27" cy="265.76" r="6" fill="#12638b" stroke="white" stroke-width="2"/>
+<path d="M452.27 273.76L452.27 463.00" stroke="#12638b" stroke-width="2" stroke-dasharray="4 6"/>
+<polyline points="103.00,267.10 121.38,267.10 139.77,267.10 158.15,267.10 176.53,267.10 194.91,267.10 213.30,267.10 231.68,267.06 250.06,266.97 268.44,266.86 286.83,266.76 305.21,266.93 323.59,267.65 341.97,269.05 360.36,271.20 378.74,274.12 397.12,277.82 415.51,282.30 433.89,287.47 452.27,293.01 470.65,298.72 489.04,304.48 507.42,310.23 525.80,315.97 544.18,321.70 562.57,327.40 580.95,333.10 599.33,338.80 617.71,344.49 636.10,350.20 654.48,355.91 672.86,361.63 691.25,367.35 709.63,373.09 728.01,378.84 746.39,384.60 764.78,390.37 783.16,396.15 801.54,401.94 819.92,407.74 838.31,413.55 856.69,419.38 875.07,425.21 893.45,431.05 911.84,436.90 930.22,442.53 948.60,447.69 956.00,449.67" stroke="#b54a12" stroke-width="4" fill="none"/>
+<text x="968.00" y="454.67" font-size="19" fill="#b54a12" font-weight="600" text-anchor="start">2.42</text>
+<circle cx="268.44" cy="266.86" r="6" fill="#b54a12" stroke="white" stroke-width="2"/>
+<path d="M268.44 274.86L268.44 463.00" stroke="#b54a12" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="56.00" y="552.00" font-size="24" fill="#142735" font-weight="700" text-anchor="start">4.640 秒的俯視位置</text>
+<text x="1024.00" y="552.00" font-size="19" fill="#506678" font-weight="500" text-anchor="end">車輛向右行駛    →</text>
+<path d="M84.00 583.00L84.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="84.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">26</text>
+<path d="M188.00 583.00L188.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="188.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">28</text>
+<path d="M292.00 583.00L292.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="292.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">30</text>
+<path d="M396.00 583.00L396.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="396.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">32</text>
+<path d="M500.00 583.00L500.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="500.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">34</text>
+<path d="M604.00 583.00L604.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="604.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">36</text>
+<path d="M708.00 583.00L708.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="708.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">38</text>
+<path d="M812.00 583.00L812.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="812.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">40</text>
+<path d="M916.00 583.00L916.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="916.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">42</text>
+<path d="M1020.00 583.00L1020.00 901.00" stroke="#cddbe2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1020.00" y="606.00" font-size="16" fill="#506678" font-weight="400" text-anchor="middle">44</text>
+<text x="1025.00" y="575.00" font-size="15" fill="#506678" font-weight="400" text-anchor="end">前進距離  m</text>
+<path d="M84.00 709.00L1020.00 709.00" stroke="#879aaa" stroke-width="2" stroke-dasharray="10 7"/>
+<rect x="636.30" y="662.20" width="240.76" height="93.60" fill="#12638b"/>
+<path d="M857.06 668.20L857.06 749.80" stroke="#ffffff" stroke-width="3"/>
+<text x="654.30" y="703.00" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">64 px</text>
+<text x="654.30" y="734.00" font-size="18" fill="#ffffff" font-weight="400" text-anchor="start">車頭 41.25 m</text>
+<rect x="185.87" y="662.20" width="240.76" height="93.60" fill="#b54a12"/>
+<path d="M406.63 668.20L406.63 749.80" stroke="#ffffff" stroke-width="3"/>
+<text x="203.87" y="703.00" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">40 px</text>
+<text x="203.87" y="734.00" font-size="18" fill="#ffffff" font-weight="400" text-anchor="start">車頭 32.59 m</text>
+<rect x="483.67" y="866.94" width="31.20" height="31.20" fill="#4d5c68"/>
+<text x="523.27" y="888.54" font-size="17" fill="#4d5c68" font-weight="600" text-anchor="start">5 號</text>
+<rect x="449.84" y="621.11" width="31.20" height="31.20" fill="#4d5c68"/>
+<text x="489.44" y="642.71" font-size="17" fill="#4d5c68" font-weight="600" text-anchor="start">7 號</text>
+<rect x="410.29" y="631.00" width="31.20" height="31.20" fill="#a41842"/>
+<path d="M406.89 646.60L367.89 629.60" stroke="#a41842" stroke-width="2"/>
+<text x="360.89" y="634.60" font-size="18" fill="#a41842" font-weight="700" text-anchor="end">8 號接觸車身</text>
+<text x="56.00" y="936.00" font-size="17" fill="#506678" font-weight="400" text-anchor="start">圖中不含後車。採速度積分重建，方框表示三名行人的評分範圍。模擬結果無法推論實車安全。</text>
+</g></svg>

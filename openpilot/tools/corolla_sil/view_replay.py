@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from openpilot.tools.corolla_sil import bound_report, edge_replay, focus_control, moving_trace, view_camera, view_stream
+from openpilot.tools.corolla_sil import bound_report, edge_rear, edge_replay, focus_control, moving_trace, view_camera, view_stream
 from openpilot.tools.corolla_sil.recovery_single import check_prefix
 
 PROFILES = {
@@ -86,10 +86,28 @@ def compare(case, a, b, primary, alternate):
           **{k.replace("rear_edge_", "rear_other_"): v for k, v in rear.items()}}
 
 
+def follower(case, name, trial):
+  """Score a hypothetical follower separately through this arm's own first event or end."""
+  _, (metrics, result, _) = trial
+  end = horizon(metrics)
+  keep = result.t <= end+1e-10
+  speed = result.cols["v_true"][keep]
+  data = {"run": case.name, "profile": name, "last_tick_s": float(result.t[keep][-1])}
+  for delay in (1., 1.5, 2.):
+    stats = edge_rear.score(speed, delay, 2.5)
+    data.update({f"d{int(10*delay)}_"+k: v for k, v in stats.items()})
+  return data
+
+
+def report(case, trials):
+  return ([summarize(case, name, trial) for name, trial in trials.items()],
+          [compare(case, a, b, trials[a], trials[b]) for a, b in PAIRS],
+          [follower(case, name, trial) for name, trial in trials.items()])
+
+
 def simulate(case):
   trials = {name: view_stream.run(case.world, profile, case.plant, case.delay) for name, profile in PROFILES.items()}
-  return ([summarize(case, name, trial) for name, trial in trials.items()],
-          [compare(case, a, b, trials[a], trials[b]) for a, b in PAIRS])
+  return report(case, trials)
 
 
 def main():
@@ -103,14 +121,16 @@ def main():
     parser.error("Use a temporary output directory")
   args.out.mkdir(parents=True, exist_ok=True)
   cases = study(args.directory, args.reports)
-  rows, pairs = [], []
+  rows, pairs, followers = [], [], []
   with ProcessPoolExecutor(args.jobs) as pool:
-    for i, (result, comparisons) in enumerate(pool.map(simulate, cases), 1):
+    for i, (result, comparisons, rear) in enumerate(pool.map(simulate, cases), 1):
       rows.extend(result)
       pairs.extend(comparisons)
+      followers.extend(rear)
       print(i, result[0]["run"], *[r["impact_kph"] for r in result], flush=True)
   moving_trace.write(args.out/"view_replay.csv", rows)
   moving_trace.write(args.out/"view_pairs.csv", pairs)
+  moving_trace.write(args.out/"view_follow.csv", followers)
 
 
 if __name__ == "__main__":
