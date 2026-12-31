@@ -98,9 +98,15 @@ class SignalResult:
   end_gap_m: float
 
 
-def evaluate(case: SignalCase, plant: str, memory: bool) -> SignalResult:
+def evaluate(case: SignalCase, plant: str, memory: bool, *, initial_red: bool = False) -> SignalResult:
+  if initial_red and not memory:
+    raise ValueError("Initial red requires signal memory")
   with isolated_params():
-    result = SignalLoop(case, plant, memory).run()
+    loop = SignalLoop(case, plant, memory)
+    if initial_red:
+      assert loop.memory is not None
+      loop.memory.red = True
+    result = loop.run()
   c = result.cols
   if result.blocked_tx or result.can_invalid or result.safety_invalid or result.disengagements or not np.all(c["enabled"][result.t >= 1.]):
     raise RuntimeError(f"Invalid signal simulation: {result.summary()}")
