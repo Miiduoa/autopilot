@@ -75,14 +75,15 @@ unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 root=docs/altis/research
 out=$(mktemp -d)
+core=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
 p=openpilot.tools.corolla_sil
-taskset -c 4 "$cpu" -B -m "$p.parallax_audit_images" "$dir" --parts "$parts" |
-  taskset -c 4 python -B -m "$p.parallax_audit_timing" "$dir" --cache "$cache" --reports "$root" --out "$out"
+taskset -c "$core" "$cpu" -B -m "$p.parallax_audit_images" "$dir" --parts "$parts" |
+  taskset -c "$core" python -B -m "$p.parallax_audit_timing" "$dir" --cache "$cache" --reports "$root" --out "$out"
 for f in "$out"/parallax_audit_*.csv; do diff -q "$f" "$root/${f##*/}"; done
-taskset -c 4 python -B -m unittest "$p.test_parallax_audit" "$p.test_parallax_misses" "$p.test_parallax_edge" "$p.test_parallax_motion"
+taskset -c "$core" python -B -m unittest "$p.test_parallax_audit" "$p.test_parallax_misses" "$p.test_parallax_edge" "$p.test_parallax_motion"
 files=(openpilot/tools/corolla_sil/{parallax_audit_images,parallax_audit_stream,parallax_audit_timing,test_parallax_audit}.py)
-taskset -c 4 ruff check "${files[@]}"
-taskset -c 4 ty check "${files[@]}"
+taskset -c "$core" ruff check "${files[@]}"
+taskset -c "$core" ty check "${files[@]}"
 ```
 
 感謝 Geiger、Lenz、Urtasun 等人提供 [KITTI Tracking](https://www.cvlibs.net/datasets/kitti/eval_tracking.php)，引用 *Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite*，CVPR 2012。衍生資料依 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) 提供，僅限非商業研究。
