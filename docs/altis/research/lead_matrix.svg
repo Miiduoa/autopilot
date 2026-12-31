@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1160" role="img" aria-labelledby="title desc">
+<title id="title">跟停後的起步與首次接觸</title>
+<desc id="desc">每列一個合成情境。紅色為接觸速度，米色為未接觸的起步時間，藍色為未見起步。</desc>
+<rect width="1120" height="1160" fill="#FAFBFC"/><g font-family="Noto Sans CJK TC, Noto Sans CJK SC, sans-serif">
+<text x="44" y="52" font-size="18" fill="#465B6C" font-weight="600" text-anchor="start">Altis 1.8 汽油版   /   桌面模擬   /   18 種情境 × 2 種反應 × 3 種判斷</text>
+<text x="44" y="106" font-size="39" fill="#102E43" font-weight="700" text-anchor="start">前車訊號消失，何時仍會起步或接觸？</text>
+<rect x="44" y="136" width="25" height="20" rx="4" fill="#FADCD4"/>
+<text x="80" y="153" font-size="19" fill="#465B6C" font-weight="400" text-anchor="start">接觸速度（km/h）</text>
+<rect x="370" y="136" width="25" height="20" rx="4" fill="#F8EAC8"/>
+<text x="406" y="153" font-size="19" fill="#465B6C" font-weight="400" text-anchor="start">起步秒數，片內未接觸</text>
+<rect x="772" y="136" width="25" height="20" rx="4" fill="#DDECF5"/>
+<text x="808" y="153" font-size="19" fill="#465B6C" font-weight="400" text-anchor="start">至片尾未起步</text>
+<rect x="250" y="187" width="403" height="39" rx="4" fill="#1D4862"/>
+<text x="451" y="214" font-size="21" fill="white" font-weight="600" text-anchor="middle">一般反應</text>
+<text x="315" y="254" font-size="19" fill="#102E43" font-weight="600" text-anchor="middle">原始</text>
+<text x="451" y="254" font-size="19" fill="#102E43" font-weight="600" text-anchor="middle">兩路配對</text>
+<text x="587" y="254" font-size="19" fill="#102E43" font-weight="600" text-anchor="middle">軌跡連續</text>
+<rect x="670" y="187" width="403" height="39" rx="4" fill="#1D4862"/>
+<text x="871" y="214" font-size="21" fill="white" font-weight="600" text-anchor="middle">慢反應</text>
+<text x="735" y="254" font-size="19" fill="#102E43" font-weight="600" text-anchor="middle">原始</text>
+<text x="871" y="254" font-size="19" fill="#102E43" font-weight="600" text-anchor="middle">兩路配對</text>
+<text x="1007" y="254" font-size="19" fill="#102E43" font-weight="600" text-anchor="middle">軌跡連續</text>
+<text x="44" y="292" font-size="20" fill="#1A6171" font-weight="700" text-anchor="start">前車不動</text>
+<text x="44" y="327" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">正常通報</text>
+<rect x="250" y="302" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="315" y="327" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="386" y="302" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="327" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="302" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="327" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="302" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="735" y="327" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="806" y="302" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="327" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="302" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="327" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="367" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">影像漏看 3.5 秒</text>
+<rect x="250" y="342" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="315" y="367" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="386" y="342" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="367" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="342" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="367" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="342" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="735" y="367" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="806" y="342" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="367" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="342" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="367" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="407" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">雷達漏看 3.5 秒</text>
+<rect x="250" y="382" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="315" y="407" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="386" y="382" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="407" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="382" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="407" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="382" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="735" y="407" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="806" y="382" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="407" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="382" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="407" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="447" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">兩路漏看 1.5 秒</text>
+<rect x="250" y="422" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="315" y="447" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.07</text>
+<rect x="386" y="422" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="447" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="422" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="447" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="422" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="735" y="447" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.35</text>
+<rect x="806" y="422" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="447" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="422" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="447" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="487" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">兩路漏看 2.5 秒</text>
+<rect x="250" y="462" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="315" y="487" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 6.97</text>
+<rect x="386" y="462" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="487" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="462" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="487" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="462" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="735" y="487" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.11</text>
+<rect x="806" y="462" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="487" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="462" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="487" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="527" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">兩路漏看 3.5 秒</text>
+<rect x="250" y="502" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="315" y="527" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 14.33</text>
+<rect x="386" y="502" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="527" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="502" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="527" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="502" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="735" y="527" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 11.82</text>
+<rect x="806" y="502" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="527" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="502" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="527" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="567" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">兩路持續漏看</text>
+<rect x="250" y="542" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="315" y="567" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 14.33</text>
+<rect x="386" y="542" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="567" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="542" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="567" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="542" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="735" y="567" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 11.94</text>
+<rect x="806" y="542" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="567" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="542" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="567" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="607" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">兩路都指向遠車</text>
+<rect x="250" y="582" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="315" y="607" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.62</text>
+<rect x="386" y="582" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="451" y="607" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.59</text>
+<rect x="522" y="582" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="607" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="582" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="735" y="607" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.67</text>
+<rect x="806" y="582" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="871" y="607" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.65</text>
+<rect x="942" y="582" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="607" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="647" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">遠車沿用原編號</text>
+<rect x="250" y="622" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="315" y="647" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.62</text>
+<rect x="386" y="622" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="451" y="647" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.59</text>
+<rect x="522" y="622" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="647" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="622" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="735" y="647" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.67</text>
+<rect x="806" y="622" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="871" y="647" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.65</text>
+<rect x="942" y="622" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="647" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="687" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">兩路誤報平順前移</text>
+<rect x="250" y="662" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="315" y="687" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 6.87</text>
+<rect x="386" y="662" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="451" y="687" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 6.87</text>
+<rect x="522" y="662" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="587" y="687" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 6.87</text>
+<rect x="670" y="662" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="735" y="687" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 6.47</text>
+<rect x="806" y="662" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="871" y="687" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 6.47</text>
+<rect x="942" y="662" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="1007" y="687" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 6.47</text>
+<text x="44" y="727" font-size="20" fill="#1A6171" font-weight="700" text-anchor="start">前車移動或離開</text>
+<text x="44" y="762" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">前移 1 m</text>
+<rect x="250" y="737" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="315" y="762" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="386" y="737" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="762" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="737" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="762" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="737" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="735" y="762" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="806" y="737" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="762" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="737" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="762" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="802" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">前移 8 m</text>
+<rect x="250" y="777" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="315" y="802" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.34</text>
+<rect x="386" y="777" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="451" y="802" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.34</text>
+<rect x="522" y="777" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="587" y="802" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.34</text>
+<rect x="670" y="777" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="735" y="802" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.65</text>
+<rect x="806" y="777" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="871" y="802" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.65</text>
+<rect x="942" y="777" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="1007" y="802" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.65</text>
+<text x="44" y="842" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">前移時漏看 2.5 秒</text>
+<rect x="250" y="817" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="315" y="842" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.07</text>
+<rect x="386" y="817" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="451" y="842" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 13.51</text>
+<rect x="522" y="817" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="842" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="817" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="735" y="842" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.35</text>
+<rect x="806" y="817" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="871" y="842" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 14.86</text>
+<rect x="942" y="817" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="842" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="882" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">前移時漏看 3.5 秒</text>
+<rect x="250" y="857" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="315" y="882" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 7.57</text>
+<rect x="386" y="857" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="451" y="882" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 14.97</text>
+<rect x="522" y="857" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="882" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="857" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="735" y="882" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.35</text>
+<rect x="806" y="857" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="871" y="882" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 15.62</text>
+<rect x="942" y="857" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="882" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="922" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">離開後露出遠車</text>
+<rect x="250" y="897" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="315" y="922" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.19</text>
+<rect x="386" y="897" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="451" y="922" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.29</text>
+<rect x="522" y="897" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="922" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="897" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="735" y="922" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.49</text>
+<rect x="806" y="897" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="871" y="922" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.60</text>
+<rect x="942" y="897" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="922" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="962" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">遠車沿用原編號</text>
+<rect x="250" y="937" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="315" y="962" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.19</text>
+<rect x="386" y="937" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="451" y="962" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.29</text>
+<rect x="522" y="937" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="962" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="937" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="735" y="962" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.49</text>
+<rect x="806" y="937" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="871" y="962" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.60</text>
+<rect x="942" y="937" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="962" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="1002" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">離開後空路</text>
+<rect x="250" y="977" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="315" y="1002" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.07</text>
+<rect x="386" y="977" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="1002" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="977" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="1002" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="977" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="735" y="1002" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.35</text>
+<rect x="806" y="977" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="1002" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="977" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="1002" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="1042" font-size="18" fill="#102E43" font-weight="400" text-anchor="start">離開兩秒後有車切入</text>
+<rect x="250" y="1017" width="131" height="36" rx="4" fill="#FADCD4"/>
+<text x="315" y="1042" font-size="18" fill="#9B2918" font-weight="600" text-anchor="middle">碰 2.32</text>
+<rect x="386" y="1017" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="451" y="1042" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="522" y="1017" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="587" y="1042" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="670" y="1017" width="131" height="36" rx="4" fill="#F8EAC8"/>
+<text x="735" y="1042" font-size="18" fill="#664508" font-weight="600" text-anchor="middle">起 11.35</text>
+<rect x="806" y="1017" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="871" y="1042" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<rect x="942" y="1017" width="131" height="36" rx="4" fill="#DDECF5"/>
+<text x="1007" y="1042" font-size="18" fill="#214C6A" font-weight="600" text-anchor="middle">未起步</text>
+<text x="44" y="1092" font-size="18" fill="#465B6C" font-weight="400" text-anchor="start">第 10 秒開始改變前車狀態或感測輸入。各次觀察到第 21.99 秒或首次接觸為止。</text>
+<text x="44" y="1127" font-size="18" fill="#465B6C" font-weight="400" text-anchor="start">未起步包含空路仍無法離開。結果只適用於這組合成訊號，沒有實測車主加裝的全速域 ACC。</text>
+</g></svg>
