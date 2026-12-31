@@ -100,7 +100,7 @@ def align(scene: moving_replay.Window, shift: float) -> moving_replay.Window:
                  gt=labels(scene.gt), gps_gt=labels(scene.gps_gt))
 
 
-def run(case: Stress) -> list[dict]:
+def prepare(case: Stress):
   clip = case.scene
   # Use a short independent warm-up to obtain actual simulated displacement.
   empty = np.empty((0, 11))
@@ -109,12 +109,34 @@ def run(case: Stress) -> list[dict]:
   shift = float(trace.cols["x"][-1])
   scene = align(clip, shift)
   first = case.baseline[:LAG] + (case.extended[LAG],) + case.baseline[LAG+1:]
+  plans = {}
+  for name, schedule in (("original", case.baseline), ("first", first), ("extended", case.extended), ("confirmed", case.checked)):
+    levels = ((),)*WARM + tuple(tuple(z + shift for z in row) for row in schedule)
+    plans[name] = Virtual(levels, False, stopped_hold=12, recheck=True)
+  return scene, shift, plans
+
+
+def speed_metrics(base, result, end_s: float) -> dict:
+  c = result.cols
+  use = (result.t >= WARM/10.) & (result.t <= end_s + 1e-10)
+  dv = 3.6 * (base.cols["v_true"][use] - c["v_true"][use])
+  da = base.cols["a_true"][use] - c["a_true"][use]
+  at = int(np.flatnonzero(use)[np.argmax(dv)])
+  speed = 3.6 * c["v_true"][use]
+  return {"peak_decel": float((-c["a_true"][use & (c["v_true"] > .3)]).max(initial=0.)),
+          "speed_loss_kph": float(dv.max()), "speed_gain_kph": float(-dv.min()), "extra_decel": float(da.max()),
+          "max_difference_s": at / 100., "original_at_difference_kph": 3.6*float(base.cols["v_true"][at]),
+          "at_difference_kph": 3.6*float(c["v_true"][at]), "minimum_kph": float(speed.min()),
+          "largest_drop_kph": float((np.maximum.accumulate(speed) - speed).max())}
+
+
+def evaluate(case: Stress):
+  clip = case.scene
+  scene, shift, plans = prepare(case)
   rows = []
   ref = None
   cache = {}
-  for name, schedule in (("original", case.baseline), ("first", first), ("extended", case.extended), ("confirmed", case.checked)):
-    levels = ((),)*WARM + tuple(tuple(z + shift for z in row) for row in schedule)
-    plan = Virtual(levels, False, stopped_hold=12, recheck=True)
+  for name, plan in plans.items():
     if plan not in cache:
       cache[plan] = moving_replay.execute(scene, plan, case.plant)
     metrics, result, decisions = cache[plan]
@@ -127,24 +149,19 @@ def run(case: Stress) -> list[dict]:
       ref = (result, metrics["end_s"])
     base, cutoff = ref
     check_prefix(result, base, (WARM+LAG)/10.)
-    use = (result.t >= WARM/10.) & (result.t <= min(cutoff, metrics["end_s"]) + 1e-10)
-    dv = 3.6 * (base.cols["v_true"][use] - c["v_true"][use])
-    da = base.cols["a_true"][use] - c["a_true"][use]
-    at = int(np.flatnonzero(use)[np.argmax(dv)])
-    speed = 3.6 * c["v_true"][use]
     fields = ("contact_id", "contact_s", "impact_kph", "gps_contact", "gps_contact_s", "wait_s", "stop_s", "restarts",
               "terminal_stop", "max_heading_deg", "max_path_x_m", "max_path_z_error_m")
     rows.append({"seq": clip.key, "start": clip.start, "plant": case.plant, "negative": case.negative, "extra": case.extra,
                  "method": name, "initial_kph": 3.6*clip.speed, "capture_kph": 3.6*float(c["v_true"][WARM*10]),
-                 "same_as_first": schedule == first, **{k: metrics[k] for k in fields},
-                 "peak_decel": float((-c["a_true"][use & (c["v_true"] > .3)]).max(initial=0.)),
-                 "speed_loss_kph": float(dv.max()), "speed_gain_kph": float(-dv.min()), "extra_decel": float(da.max()),
-                 "max_difference_s": at / 100., "original_at_difference_kph": 3.6*float(base.cols["v_true"][at]),
-                 "at_difference_kph": 3.6*float(c["v_true"][at]), "minimum_kph": float(speed.min()),
-                 "largest_drop_kph": float((np.maximum.accumulate(speed) - speed).max())})
+                 "same_as_first": plan == plans["first"], **{k: metrics[k] for k in fields},
+                 **speed_metrics(base, result, min(cutoff, metrics["end_s"]))})
   for row in rows:
     row["distinct"] = len(cache)
-  return rows
+  return rows, scene, plans, cache
+
+
+def run(case: Stress) -> list[dict]:
+  return evaluate(case)[0]
 
 
 def main() -> None:

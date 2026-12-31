@@ -1,0 +1,17 @@
+mode,policy,cohort,pose,pairs,initial,final,new,removed,other_person,faster,slower,equal,shift_added,shift_removed,diverged,used,ticks
+extended,restore,approach,integrated,108,46,46,0,0,0,0,2,44,1,0,9,3,5
+extended,restore,approach,gps,108,48,48,0,0,0,0,3,45,0,0,9,3,5
+extended,restore,control,integrated,48,0,0,0,0,0,0,0,0,0,0,0,0,0
+extended,restore,control,gps,48,0,0,0,0,0,0,0,0,0,0,0,0,0
+extended,nearest,approach,integrated,108,46,46,0,0,0,0,2,44,1,0,59,48,545
+extended,nearest,approach,gps,108,48,48,0,0,0,0,3,45,0,0,59,46,529
+extended,nearest,control,integrated,48,0,0,0,0,0,0,0,0,0,0,14,14,99
+extended,nearest,control,gps,48,0,0,0,0,0,0,0,0,0,0,14,14,99
+confirmed,restore,approach,integrated,108,54,54,0,0,0,0,2,52,1,0,5,3,5
+confirmed,restore,approach,gps,108,57,57,0,0,0,0,3,54,0,0,5,3,5
+confirmed,restore,control,integrated,48,0,0,0,0,0,0,0,0,0,0,0,0,0
+confirmed,restore,control,gps,48,0,0,0,0,0,0,0,0,0,0,0,0,0
+confirmed,nearest,approach,integrated,108,54,54,0,0,0,0,2,52,1,0,66,58,493
+confirmed,nearest,approach,gps,108,57,57,0,0,0,0,3,54,0,0,66,56,489
+confirmed,nearest,control,integrated,48,0,0,0,0,0,0,0,0,0,0,14,14,99
+confirmed,nearest,control,gps,48,0,0,0,0,0,0,0,0,0,0,14,14,99
