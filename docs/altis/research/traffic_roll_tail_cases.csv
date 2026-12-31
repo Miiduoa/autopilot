@@ -1,0 +1,17 @@
+case,timing,initial,scope,baseline,extended,long,short_roll,repeat,cap,confirm,quiet,long_confirm,stay,commit
+26,fresh,zero,interior,140@5.09157,140@5.09157,target,140@5.09157,target,target,target,target,target,140@5.09157,target
+26,fresh,estimated,interior,140@5.09157,140@5.09157,target,140@5.09157,target,target,target,target,target,140@5.09157,target
+26,delay,zero,interior,140@5.09157,140@5.09157,140@5.09157,140@5.09157,target,target,target,target,target,140@5.09157,target
+26,delay,estimated,interior,140@5.09157,140@5.09157,140@5.09157,140@5.09157,target,target,target,target,target,140@5.09157,target
+26,burst,zero,interior,140@5.09157,140@5.09157,140@5.09157,140@5.09157,target,target,target,target,target,140@5.09157,target
+26,burst,estimated,interior,140@5.09157,140@5.09157,140@5.09157,140@5.09157,target,target,target,target,target,140@5.09157,target
+126,fresh,zero,interior,origin,origin,858@3.87672,origin,origin,origin,origin,origin,858@3.87672,origin,858@3.87672
+126,fresh,estimated,interior,origin,origin,858@3.87672,origin,origin,origin,origin,origin,858@3.87672,origin,858@3.87672
+212,burst,zero,interior,1406@4.02508,1406@4.02508,target,target,target,target,target,target,target,1406@4.02508,target
+212,burst,estimated,interior,1406@4.02508,1406@4.02508,target,target,target,target,target,target,target,1406@4.02508,target
+364,burst,zero,interior,origin,origin,2258@3.00520,origin,origin,2258@3.00520,2258@3.00520,origin,2258@3.00520,origin,2258@3.00520
+364,burst,estimated,interior,origin,origin,2258@3.00520,origin,origin,2258@3.00520,2258@3.00520,origin,2258@3.00520,origin,2258@3.00520
+474,fresh,zero,edge,target,target,target,target,target,target,target,target,target,2977@5.31226,target
+474,fresh,estimated,edge,target,target,target,target,target,target,target,target,target,2977@5.31226,target
+474,delay,zero,edge,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,target,2977@5.31226,target
+474,delay,estimated,edge,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,2977@5.31226,target,2977@5.31226,target
