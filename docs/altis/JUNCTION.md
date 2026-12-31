@@ -78,21 +78,24 @@
 
 ### 改用導航距離決定轉彎位置
 
-[距離重播](research/junction_distance.csv)選取正常綠燈和先紅後綠的 `pace` 軌跡共 8 條，每條測 9 個定位偏移。每組固定縱向運動，用最後一次越線前更新時的後軸里程加上剩餘距離，估算開始轉彎的位置。假設里程完全準確。這些偏差只施加在導航定位，不影響本輪縱向煞車。沒有偏差時 8 組餘裕均與主表吻合。
+**版本差異會改變個別越界案例。** [原表](research/junction_distance.csv)由 [cd826f7](https://github.com/Miiduoa/autopilot/commit/cd826f7cb3f653c4d255d1a1e6b8d53d35ef3c13) 收錄，保留當時的徑向距離。[1f17b71](https://github.com/Miiduoa/autopilot/commit/1f17b71898a58d3e1a2512419bf29688c74214b8) 將 [along_path](../../openpilot/selfdrive/navigation/route.py) 改為投影到有限線段。[新表](research/junction_distance_current.csv)分別記錄現行服務發出的距離、獨立的東向投影與重建的舊公式。這次只修改桌面實驗與檢查，沒有變更導航服務。
 
-這個直路地圖只有一條線段。[導航程式](../../openpilot/selfdrive/navigation/route.py)在此使用從線段起點到目前定位的直線距離估算進度。橫向偏移也會增加這個距離。[替代估計](../../openpilot/tools/corolla_sil/junction_distance.py)先把定位投影到同一條線段，再算剩餘距離。沒有改動導航服務。
+[重播程式](../../openpilot/tools/corolla_sil/junction_distance.py)重新執行正常綠燈和先紅後綠的 `pace`，各跑左右轉及兩種動力模型。共 8 條縱向閉迴路軌跡，每條在相同運動下重播 9 個導航定位偏移，形成 72 組配對。最初定位在起點，之後才加入誤差。用最後一次停止線前更新的後軸里程加上剩餘距離，估算開始轉彎的位置。假設里程完全準確，導航偏差不影響縱向煞車。下表的「越界」指車身取樣點超出車道，預視與轉向延遲均為 0.12 秒。
 
-| 定位偏移 | 使用導航回報距離時越線 | 使用投影距離時越線 |
-|---|---:|---:|
-| 無偏移 | 0/8 | 0/8 |
-| 往前或往後 1 公尺 | 16/16 | 16/16 |
-| 往後 0.5 公尺 | 8/8 | 8/8 |
-| 往前 0.5 公尺 | 0/8 | 0/8 |
-| 往北 3 或 6 公尺 | 0/16 | 0/16 |
-| 往北 10 公尺 | 8/8 | 0/8 |
-| 往後 0.5 且往北 6 公尺 | 0/8 | 8/8 |
+| 定位偏移 | 舊徑向距離越界 | 現行回報越界 | 獨立投影越界 |
+|---|---:|---:|---:|
+| 無偏移 | 0/8 | 0/8 | 0/8 |
+| 往前或往後 1 公尺 | 16/16 | 16/16 | 16/16 |
+| 往後 0.5 公尺 | 8/8 | 8/8 | 8/8 |
+| 往前 0.5 公尺 | 0/8 | 0/8 | 0/8 |
+| 往北 3 或 6 公尺 | 0/16 | 0/16 | 0/16 |
+| 往北 10 公尺 | 8/8 | 0/8 | 0/8 |
+| 往後 0.5 且往北 6 公尺 | 0/8 | 8/8 | 8/8 |
 
-在 0.12 秒延遲下，兩種估計都得到 32/72 次越線。導航估計有 4 次、投影估計有 8 次的越線幅度不足 1 公分，這些結果對近似誤差敏感。往北偏 10 公尺時，導航回報讓轉彎提早 1.37 至 1.62 公尺，投影能消除此項誤差。混合偏移時原先兩種誤差部分抵銷，消除其中一項反而越線。這也說明導航錯誤可能掩蓋轉向延遲。在額外延遲 0.20 秒下，兩種估計分別為 41/72 和 56/72 次越線，沒有依據把投影當成通用修正。
+- 新表的 `reported_m` 取自實際 `navInstruction.maneuverDistance`。`projected_m` 只在本實驗這條 44 m 東向直線上，扣除限制在起點與終點之間的東向位移。這個對照不呼叫導航服務的進度或線段搜尋函式。`radial_m` 扣除起點至定位點的平面直線距離，依原訊息的 Float32 精度重建。這是同一批資料的舊公式比較，沒有執行舊版車控。
+- 例如里程 32 m，往北偏 6 m 時，舊公式給出約 11.44 m，現行回報與獨立投影均為 12 m。再往後偏 0.5 m 時，舊公式因誤差部分相抵得到約 11.93 m，現行回報與投影均為 12.5 m。當 8 條軌跡往北偏 10 m 時，舊公式讓轉彎提早 1.37 至 1.62 m，現行回報消除此項誤差。混合偏差則有 8 組由車道內變為越界。
+- 三種估計在 0.12 秒延遲下各有 32/72 次越界。舊徑向估計有 4 次越界不足 1 公分，投影有 8 次，對近似誤差敏感。預視不變而實際延遲增加 0.20 秒時，舊公式為 41/72，現行回報與投影各為 56/72。定位錯誤可能掩蓋轉向延遲。
+- `nav_*`、`projection_*`、`radial_*` 對應上述三種距離。各自的 `error_m` 為入彎位置誤差，正為延後。`margin_m` 與 `delayed_m` 分別為原延遲與增加延遲的最小取樣餘裕，負值計越界。原表的 `reported_m` 與 `nav_*` 對應新表的 `radial_m` 與 `radial_*`。
 
 這些偏移為壓力測試，沒有測量 C3X 的 GPS 誤差分布。路線及車道關係已知，未涵蓋平行道路、分岔、選錯道路或彎曲路段的定位。
 
@@ -116,6 +119,28 @@ python3 openpilot/tools/corolla_sil/test_junction_evidence.py
 
 完整重播需依[研究總表](RESEARCH.md#重新執行)準備 Linux 編譯環境。只在隔離的開發電腦上執行。導航測試使用本機準備的路線回應，沒有輸入車主的目的地或行車紀錄。
 
+單獨重跑這次的距離回歸即可同時產生兩份表。`--csv` 寫入現行報告，`--historical-csv` 將舊徑向比較值按原欄名輸出到另一個暫存檔。[測試](../../openpilot/tools/corolla_sil/test_junction_distance.py)核對兩方向的正負橫向偏差、縱向與混合偏差、線段邊界、實際發出的訊息及全部 72 組新舊欄位。
+
+```bash
+(
+  set -e
+  source .venv/bin/activate
+  unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1
+  out=$(mktemp -d)
+  cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+  taskset -c "$cpu" python -m openpilot.tools.corolla_sil.junction_distance \
+    --csv "$out/current.csv" --historical-csv "$out/history.csv"
+  cmp docs/altis/research/junction_distance.csv "$out/history.csv"
+  cmp docs/altis/research/junction_distance_current.csv "$out/current.csv"
+  taskset -c "$cpu" python -m unittest openpilot/tools/corolla_sil/test_{junction*,navigation*,nav_missed,route_turns,signals,turn_*}.py
+  taskset -c "$cpu" ruff check openpilot/tools/corolla_sil/{,test_}junction_distance.py
+  taskset -c "$cpu" ty check openpilot/tools/corolla_sil/{,test_}junction_distance.py
+)
+```
+
+如需另外重跑原路口主表及交會幾何表，可執行下列指令。
+
 ```bash
 unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
 export OPENBLAS_NUM_THREADS=1
@@ -124,11 +149,10 @@ python -m unittest openpilot.tools.corolla_sil.test_navigation openpilot.selfdri
   openpilot.tools.corolla_sil.test_route_turns openpilot.tools.corolla_sil.test_signals
 python -m openpilot.tools.corolla_sil.junction --jobs 4 --csv /tmp/junction.csv
 python -m openpilot.tools.corolla_sil.junction_conflicts --jobs 2 --csv /tmp/junction_conflicts.csv
-python -m openpilot.tools.corolla_sil.junction_distance --csv /tmp/junction_distance.csv
-for name in junction junction_conflicts junction_distance
+for name in junction junction_conflicts
 do
   diff -u "docs/altis/research/$name.csv" "/tmp/$name.csv" || exit 1
 done
 ```
 
-本輪共 74 項不同測試符合斷言，包含 37 項新增測試及 37 項既有導航、號誌和彎道測試。首次執行時沙箱禁止使用本機測試伺服器及日誌通訊端，既有導航套件有 9 項發生權限錯誤。在允許本機通訊的環境重跑該套件後，19 項全部通過。測試結果包含刻意重現的風險，沒有消除上述失敗。
+原研究當時共 74 項不同測試符合斷言，包含 37 項新增測試及 37 項既有導航、號誌和彎道測試。首次執行時沙箱禁止使用本機測試伺服器及日誌通訊端，既有導航套件有 9 項發生權限錯誤。在允許本機通訊的環境重跑該套件後，19 項全部通過。測試結果包含刻意重現的風險，沒有消除上述失敗。
