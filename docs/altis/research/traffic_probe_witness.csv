@@ -1,0 +1,17 @@
+case,timing,mode,late,check_s,sample_s,origin,target,first_predicted_id,first_predicted_s,return_s,contact_s,actor,class,lane_at_sample_before_contact,side_gap_m,long_gap_m,actor_observed,actor_predicted_s
+41,delay,commit,True,0.8,0.5,4,5,332,2.70748,,1.95012,332,2,5,-0.0,-4.28035,True,2.70748
+41,delay,return,True,0.8,0.5,4,5,,,0.8,,,,,,,,
+96,fresh,commit,True,0.7,0.7,4,3,,,,4.01967,683,2,3,-1.72584,0.0,True,
+96,fresh,return,True,0.7,0.7,4,3,,,0.7,,,,,,,,
+128,fresh,commit,False,0.5,0.5,5,4,3104,0.64379,,0.87795,3104,2,5,-0.37726,0.0,True,0.64379
+128,fresh,return,False,0.5,0.5,5,4,3104,0.64379,,0.87795,3104,2,5,-0.37726,0.0,True,0.64379
+167,delay,commit,True,1.5,1.2,2,1,1114,3.30806,,,,,,,,,
+167,delay,return,True,1.5,1.2,2,1,1114,3.30806,1.5,2.97514,1114,2,2,-0.0,-0.05574,True,3.30806
+201,burst,commit,True,0.6,0.3,5,4,1335,2.28922,,3.08897,1334,3,3,0.0,-6.76958,True,
+201,burst,return,True,0.6,0.3,5,4,1349,1.20217,0.6,1.65055,1349,2,5,0.0,-0.44273,True,1.20217
+212,burst,commit,True,0.6,0.3,3,2,1397,1.87274,,,,,,,,,
+212,burst,return,True,0.6,0.3,3,2,,,0.6,4.02508,1406,2,3,-1.69606,0.0,True,
+315,fresh,commit,True,0.8,0.8,4,3,,,,,,,,,,,
+315,fresh,return,True,0.8,0.8,4,3,2039,1.80631,0.8,2.19743,2039,2,5,-0.0,-1.05789,True,1.80631
+467,delay,commit,True,1.0,0.7,3,2,,,,3.25449,2954,2,2,-1.31308,0.0,True,
+467,delay,return,True,1.0,0.7,3,2,,,1.0,,,,,,,,
