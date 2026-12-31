@@ -16,6 +16,7 @@ import numpy as np
 DATA_SHA = "9095a9613c95586f1c7f2a327d454833d16e0f5e17e5f83d35027ffd315b48e2"
 MODEL_SHA = "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2"
 THRESHOLDS = (0.25, 0.5, 0.75)
+SMALL_HEIGHT = 100  # native image pixels, independent of the model's internal rescaling
 
 
 def verified(path: Path, expected: str) -> bytes:
@@ -47,7 +48,7 @@ def match(truth: np.ndarray, boxes: np.ndarray, scores: np.ndarray, threshold: f
     iou[used] = 0.
     if iou.max() >= .5:
       used[iou.argmax()] = True
-  small = truth[:, 3] - truth[:, 1] < 100
+  small = truth[:, 3] - truth[:, 1] < SMALL_HEIGHT
   return int(used.sum()), int(len(selected) - used.sum()), int(small.sum()), int((~used & small).sum())
 
 
@@ -57,14 +58,16 @@ def tiles(width: int, height: int) -> list[tuple[int, int, int, int]]:
   return [(0, 0, width, height)] + [(x, y, x + w, y + h) for x in (0, width - w) for y in (0, height - h)]
 
 
-def detect(model, frame, tiled: bool, torch, vision) -> tuple[np.ndarray, np.ndarray]:
+def detect(model, frame, tiled: bool, torch, vision, small_only: bool = False) -> tuple[np.ndarray, np.ndarray]:
   height, width = frame.shape[-2:]
-  windows = tiles(width, height) if tiled else [(0, 0, width, height)]
+  windows = tiles(width, height) if tiled or small_only else [(0, 0, width, height)]
   boxes, scores = [], []
-  for x0, y0, x1, y1 in windows:
+  for index, (x0, y0, x1, y1) in enumerate(windows):
     result = model([frame[:, y0:y1, x0:x1]])[0]
     selected = result["labels"] == 1
     b = result["boxes"] + torch.tensor([x0, y0, x0, y0])
+    if index and small_only:
+      selected &= b[:, 3] - b[:, 1] < SMALL_HEIGHT
     # Discard fragments clipped against an artificial boundary, keeping natural image edges.
     if x0:
       selected &= b[:, 0] > x0 + 2
@@ -77,10 +80,10 @@ def detect(model, frame, tiled: bool, torch, vision) -> tuple[np.ndarray, np.nda
     boxes.append(b[selected])
     scores.append(result["scores"][selected])
   merged_boxes, merged_scores = torch.cat(boxes), torch.cat(scores)
-  if tiled:
+  if len(windows) > 1:
     keep = vision.ops.nms(merged_boxes, merged_scores, .5)
     merged_boxes, merged_scores = merged_boxes[keep], merged_scores[keep]
-  return merged_boxes.numpy(), merged_scores.numpy()
+  return np.asarray(merged_boxes), np.asarray(merged_scores)
 
 
 def main() -> None:
@@ -88,7 +91,9 @@ def main() -> None:
   ap.add_argument("archive", type=Path)
   ap.add_argument("weights", type=Path)
   ap.add_argument("--csv", type=Path, required=True)
-  ap.add_argument("--tiles", action="store_true", help="add four overlapping crops and suppress duplicate detections")
+  modes = ap.add_mutually_exclusive_group()
+  modes.add_argument("--tiles", action="store_true", help="add four overlapping crops and suppress duplicate detections")
+  modes.add_argument("--small-tiles", action="store_true", help="supplement the full image only with crop detections under 100 px tall")
   args = ap.parse_args()
   # Optional research packages are deliberately separate from C3X dependencies.
   torch = import_module("torch")
@@ -108,7 +113,7 @@ def main() -> None:
         x = vision.transforms.functional.to_tensor(im.convert("RGB"))
       # An intensity stress test only. It cannot reproduce night optics or rain.
       for condition, frame in (("original", x), ("dim", x * .25)):
-        boxes, scores = detect(model, frame, args.tiles, torch, vision)
+        boxes, scores = detect(model, frame, args.tiles, torch, vision, small_only=args.small_tiles)
         for threshold in THRESHOLDS:
           hits, unmatched, small, missed_small = match(truth, boxes, scores, threshold)
           rows.append((stem, condition, threshold, len(truth), hits, len(truth) - hits, unmatched, small, missed_small))

@@ -93,3 +93,41 @@ class TestNavigationReplay(unittest.TestCase):
     self.sm.frame += 3
     self.assertTrue(self.step(40).valid)
     self.get.assert_called_once()
+
+  def test_change_destination_during_outage(self):
+    self.assertTrue(self.step(0).valid)
+    self.assertGreater(self.engine.recompute_hold, 0)
+    lon, lat = point(120, -100)
+    self.params['NavDestination'] = {'longitude': lon, 'latitude': lat}
+    self.assertFalse(self.step(10, age=3.).valid)
+    self.assertIsNone(self.engine.route)
+    self.assertFalse(self.step(20, age=4.).valid)
+    self.get.assert_called_once()
+    replacement = self.get.return_value.json.return_value['routes'][0]['legs'][0]['steps']
+    replacement[0]['bannerInstructions'][0]['primary'] = {'text': '左轉', 'type': 'turn', 'modifier': 'left'}
+    replacement[1]['geometry']['coordinates'] = [point(120), point(120, -100)]
+    msg = self.step(30)
+    self.assertTrue(msg.valid)
+    self.assertEqual(msg.navInstruction.maneuverModifier, 'left')
+    self.assertEqual(self.get.call_count, 2)
+    self.assertEqual(self.engine.nav_destination, (lon, lat))
+
+  def test_cancel_while_request_in_flight(self):
+    def cancel(*args, **kwargs):
+      self.params.pop('NavDestination')
+      return self.get.return_value
+
+    self.get.side_effect = cancel
+    self.assertFalse(self.step(0).valid)
+    self.assertIsNone(self.engine.route)
+    self.get.assert_called_once()
+
+  def test_no_route_from_old_fix(self):
+    self.params.pop('NavDestination')
+    self.assertFalse(self.step(0).valid)
+    lon, lat = point(120, 100)
+    self.params['NavDestination'] = {'longitude': lon, 'latitude': lat}
+    self.assertFalse(self.step(10, age=3.).valid)
+    self.get.assert_not_called()
+    self.assertTrue(self.step(20).valid)
+    self.get.assert_called_once()

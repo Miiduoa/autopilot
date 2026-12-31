@@ -57,23 +57,25 @@ def summarize_long(rows):
     hours = sum(m["duration"] for m in r) / 3600
     def g(k):
       return np.array([m[k] for m in r], dtype=float)
+    def per_hour(k):
+      return float(g(k).sum() / hours) if hours > 0 else float("nan")
+    ref_distance = sum(m["dist_real"] for m in r if "dist_real" in m)
     return {
       "n": len(r),
       "hours": float(hours),
       "crashes": int(sum(m["crash"] for m in r)),
       "min_ttc_p5": float(np.percentile(g("min_ttc"), 5)),
-      "danger_s_per_h": float(g("danger_s").sum() / hours),
-      "tailgate_s_per_h": float(g("tailgate_s").sum() / hours),
-      "headway_med": float(np.nanmedian(g("headway"))),
+      "danger_s_per_h": per_hour("danger_s"),
+      "tailgate_s_per_h": per_hour("tailgate_s"),
+      "headway_med": float(np.nanmedian(g("headway"))) if np.isfinite(g("headway")).any() else float("nan"),
       "jerk_rms": float(np.mean(g("jerk_rms"))),
-      "harsh_s_per_h": float(g("harsh_s").sum() / hours),
+      "harsh_s_per_h": per_hour("harsh_s"),
       "decel_max_p95": float(np.percentile(g("decel_max"), 95)),
-      "brake_s_per_h": float(g("brake_s").sum() / hours),
+      "brake_s_per_h": per_hour("brake_s"),
       "launch_delay": float(np.nanmean(g("launch_delay"))) if np.isfinite(g("launch_delay")).any() else float("nan"),
       "stop_gap": float(np.nanmedian(g("stop_gap"))) if np.isfinite(g("stop_gap")).any() else float("nan"),
       # distance covered against the recorded car over the same time, real replays only
-      "progress": float(sum(m["dist"] for m in r if "dist_real" in m) / sum(m["dist_real"] for m in r if "dist_real" in m))
-                  if any("dist_real" in m for m in r) else float("nan"),
+      "progress": float(sum(m["dist"] for m in r if "dist_real" in m) / ref_distance) if ref_distance > 0 else float("nan"),
     }
   out = {}
   for group in sorted({m["group"] for m in rows}):

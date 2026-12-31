@@ -284,32 +284,43 @@ def smooth(x, k):
 
 
 def metrics(sc: Scenario, o: dict) -> dict | None:
-  if len(o["t"]) < 200:
+  # Detect threshold crossings before filtering incomplete replays. The plant has no
+  # collision dynamics, so post-contact motion and negative TTC are meaningless.
+  contacts = np.flatnonzero((o["lead"] > 0.5) & (o["gap"] < CRASH_GAP))
+  if len(contacts):
+    o = {k: samples[:contacts[0] + 1] for k, samples in o.items()}
+  elif len(o["t"]) < 200:
     return None
   lead = o["lead"] > 0.5
-  v, a, gap = o["v"], o["a"], o["gap"]
-  jerk = np.gradient(smooth(a, 5), DT_MDL)                  # 0.25 s smoothing: what a passenger feels
+  v, a, gap = o["v"], o["a"], np.maximum(o["gap"], 0.)
+  jerk = np.gradient(smooth(a, 5), DT_MDL) if len(a) > 1 else np.zeros_like(a)  # 0.25 s smoothing
   moving = v > 0.5
   closing = np.where(lead, v - o["v_lead"], 0.0)
   ttc = np.where(lead & (closing > 0.5), gap / np.maximum(closing, 0.5), 99.0)
+  if len(contacts):
+    ttc[-1] = 0.
   settle = np.arange(len(v)) * DT_MDL > 3.0                 # replays start wherever the human was
   follow = lead & (v > 8.0) & settle
-  hw = gap[follow] / v[follow] if follow.any() else np.array([np.nan])
+  hw = gap[follow] / v[follow]
+  # A sample at t=0 begins an interval. The final sample has no interval after it.
+  def seconds(condition):
+    return float(np.count_nonzero(condition[:-1]) * DT_MDL)
+
   m = {
-    "crash": bool(np.any(gap[lead] < CRASH_GAP)),
+    "crash": bool(len(contacts)),
     "min_gap": float(np.nanmin(gap[lead])) if lead.any() else np.nan,
-    "min_ttc": float(ttc[settle].min()),
-    "danger_s": float(np.sum((ttc < 2.0) & settle) * DT_MDL),             # time closer than 2 s to impact
-    "tailgate_s": float(np.sum(lead & settle & (v > 8.0) & (gap / np.maximum(v, 1.0) < 0.8)) * DT_MDL),
-    "headway": float(np.nanmedian(hw)),
+    "min_ttc": 0. if len(contacts) else float(ttc[settle].min()),
+    "danger_s": seconds((ttc < 2.0) & settle),
+    "tailgate_s": seconds(lead & settle & (v > 8.0) & (gap / np.maximum(v, 1.0) < 0.8)),
+    "headway": float(np.nanmedian(hw)) if len(hw) else np.nan,
     "jerk_rms": float(np.sqrt(np.mean(jerk[moving] ** 2))) if moving.any() else 0.0,
     "jerk_max": float(np.abs(jerk).max()),
-    "harsh_s": float(np.sum(np.abs(jerk) > 2.5) * DT_MDL),                # time above a clearly felt jerk
+    "harsh_s": seconds(np.abs(jerk) > 2.5),
     "accel_rms": float(np.sqrt(np.mean(a[moving] ** 2))) if moving.any() else 0.0,
     "decel_max": float(-a.min()),
-    "brake_s": float(np.sum(a < -0.6) * DT_MDL),
+    "brake_s": seconds(a < -0.6),
     "dist": float(o["x"][-1]),
-    "duration": float(len(v) * DT_MDL),
+    "duration": float(o["t"][-1]),
     "v_mean": float(v.mean()),
   }
   # launch delay: lead pulls away from a stop, how long until we move
@@ -321,7 +332,7 @@ def metrics(sc: Scenario, o: dict) -> dict | None:
       delays.append(go[0] * DT_MDL)
   m["launch_delay"] = float(np.mean(delays)) if delays else np.nan
   if sc.v_ref is not None:
-    m["dist_real"] = float(np.sum(sc.v_ref[:len(v)]) * DT_MDL)   # how far the recorded car got in the same time
+    m["dist_real"] = float(np.sum(sc.v_ref[:len(v)-1]) * DT_MDL)
   stop_gaps = gap[stopped & (o["v_lead"] < 0.1)]
   m["stop_gap"] = float(np.median(stop_gaps)) if len(stop_gaps) else np.nan
   # speed error against the set speed when nothing is ahead

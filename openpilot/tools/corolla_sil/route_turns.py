@@ -9,20 +9,16 @@ This omits route selection, vision, tire slip, actuator slew and obstacle checks
 Lane margins sample the two sides of each axle, omitting body overhang.
 """
 import math
-import os
 import sys
 from dataclasses import dataclass
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
 
 import numpy as np
 
-from openpilot.common.hardware import PC
 from openpilot.common.params import Params
 from openpilot.sunnypilot.selfdrive.controls.lib.steer_limit_speed import PARAM, STEER_LIMIT_LAT_ACCEL
 from openpilot.tools.corolla_sil.plant import NOMINAL, PESSIMISTIC, PlantParams
 from openpilot.tools.corolla_sil.scenarios import KPH, bend
-from openpilot.tools.corolla_sil.sim import ClosedLoop, Scenario
+from openpilot.tools.corolla_sil.sim import ClosedLoop, Scenario, isolated_params
 
 LANE_WIDTH = 3.5  # m, assumed
 VEHICLE_WIDTH = 1.8  # m, assumed
@@ -76,11 +72,9 @@ def lane_margin(reference: np.ndarray, rear: np.ndarray, heading: np.ndarray, wh
 
 
 def simulate_turn(radius: float, left: bool, speed_limit: bool, plant: PlantParams = NOMINAL) -> TurnResult:
-  if not PC:
-    raise RuntimeError("Run this offline benchmark on a PC")
   curve = quarter_turn(radius, left)
   sc = Scenario("quarter turn", 28., v0=50 * KPH, set_speed_kph=50., curvature=curve)
-  with TemporaryDirectory() as root, patch.dict(os.environ, PARAMS_ROOT=root, OPENPILOT_PREFIX="turn"):
+  with isolated_params():
     Params().put_bool(PARAM, speed_limit, block=True)
     loop = ClosedLoop(sc, plant=plant)
     result = loop.run()

@@ -66,6 +66,12 @@ Longitudinal: crashes (gap under 0.4 m), lowest time to collision, seconds below
 following closer than 0.8 s, headway, jerk (RMS and seconds above 2.5 m/s³), hardest braking, delay
 from the lead pulling away to the car moving, gap when stopped, distance covered against the recorded car.
 
+The 0.4 m threshold is a conservative scoring convention. The simulator does not model impact physics.
+Keep the first threshold event even in replays shorter than 200 samples, set minimum TTC to zero for the event
+and discard subsequent motion. Shorter replays without an event are unscored. TTC exposure, close following
+and headway exclude the first 3 s of settling, so early events can have zero exposure. Elapsed time, reference
+distance and exposure use the intervals between samples. Rates with no elapsed time are undefined.
+
 Curves: seconds in which the road asks for more lateral acceleration than the EPS holds, by how much,
 hardest braking, jerk, and travel time against the recorded car.
 

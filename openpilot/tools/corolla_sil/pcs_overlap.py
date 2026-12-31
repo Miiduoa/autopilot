@@ -8,17 +8,13 @@ import sys
 
 import numpy as np
 
-from openpilot.common.hardware import PC
-from openpilot.common.prefix import OpenpilotPrefix
-from openpilot.tools.corolla_sil.sim import Result, Scenario, run
+from openpilot.tools.corolla_sil.sim import Result, Scenario, isolated_params, run
 
 
 def probe(acc_type: int, active: bool) -> Result:
-  if not PC:
-    raise RuntimeError("Desktop simulation only")
   case = Scenario("PCS while approaching set speed", 5., v0=36. / 3.6, set_speed_kph=60.,
                   stock_aeb_window=(3., 4.) if active else None)
-  with OpenpilotPrefix():
+  with isolated_params():
     r = run(case, acc_type=acc_type)
   if r.blocked_tx or r.can_invalid or r.safety_invalid or r.disengagements or not np.all(r.cols["enabled"][r.t >= 3.]):
     raise RuntimeError(f"Invalid simulation: {r.summary()}")

@@ -73,26 +73,28 @@ class RouteEngine:
     if self.route is not route or self.sm.frame % ROUTE_RESEND_PERIOD == 0:
       self.send_route()
 
-  def recompute_route(self, gps_ok: bool):
-    if self.last_position is None:
-      return
-
+  def requested_destination(self) -> tuple[float, float] | None:
     destination = self.params.get("NavDestination")
-    if destination is None:
+    return (destination['longitude'], destination['latitude']) if destination is not None else None
+
+  def recompute_route(self, gps_ok: bool):
+    destination = self.requested_destination()
+    # Never use a previous destination's route while waiting for a fix or a reroute.
+    if destination is None or (self.nav_destination is not None and destination != self.nav_destination):
       self.clear_route()
       self.recompute_hold = 0
-      return
-    new_destination = (destination['longitude'], destination['latitude'])
-
-    # Don't recompute when GPS drifts in tunnels
-    if not gps_ok and self.step_idx is not None:
+    if destination is None or self.last_position is None or not gps_ok:
       return
 
     self.recompute_hold -= 1
-    if (self.should_recompute() or new_destination != self.nav_destination) and self.recompute_hold <= 0:
+    if self.should_recompute() and self.recompute_hold <= 0:
       self.recompute_hold = RECOMPUTE_HOLD
-      self.calculate_route(new_destination)
+      self.calculate_route(destination)
       self.reroute_counter = 0
+      # The destination can change while the blocking request is in flight.
+      if self.requested_destination() != destination:
+        self.clear_route()
+        self.recompute_hold = 0
 
   def calculate_route(self, destination):
     assert self.last_position is not None

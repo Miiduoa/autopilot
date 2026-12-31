@@ -69,10 +69,13 @@ class SimulatedCorolla:
     self.disengage_reasons: list[tuple[float, str]] = []
 
   # *** openpilot -> car ***
-  def receive(self, sendcan: list[CanData], now_nanos: int) -> None:
+  def receive(self, sendcan: list[CanData], now_nanos: int) -> bool:
     frames = [CanData(addr, dat, bus) for addr, dat, bus in sendcan]
     updated = self.pcm_rx.update([(now_nanos, frames)])
     acc = self.pcm_rx.vl["ACC_CONTROL"]
+    # Never pair a rejected or duplicate ACC transmission with an earlier, held value.
+    if sum(addr == 0x343 and bus == 0 for addr, _, bus in frames) != int(0x343 in updated):
+      raise RuntimeError(f"Ambiguous or invalid ACC_CONTROL at {now_nanos} ns")
     if 0x343 in updated:
       self.acc_cmd_seen = True
       self.accel_cmd = acc["ACCEL_CMD"]
@@ -80,6 +83,7 @@ class SimulatedCorolla:
       self.release_standstill = bool(acc["RELEASE_STANDSTILL"])
       self.cancel_req = bool(acc["CANCEL_REQ"])
     self.steer_torque_cmd = self.pcm_rx.vl["STEERING_LKA"]["STEER_TORQUE_CMD"]
+    return 0x343 in updated
 
   def _disengage(self, why: str) -> None:
     if self.cruise_active:

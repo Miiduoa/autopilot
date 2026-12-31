@@ -13,9 +13,8 @@ from pathlib import Path
 import numpy as np
 
 from openpilot.common.hardware import PC
-from openpilot.common.prefix import OpenpilotPrefix
 from openpilot.tools.corolla_sil.plant import NOMINAL, PESSIMISTIC
-from openpilot.tools.corolla_sil.sim import CAR_LENGTH, ClosedLoop, Scenario, Target
+from openpilot.tools.corolla_sil.sim import CAR_LENGTH, ClosedLoop, Scenario, Target, isolated_params
 
 START = 3.0  # seconds of free driving before the pedestrian appears
 HALF_WIDTH = 1.78 / 2  # virtual car, m, excluding mirrors
@@ -168,7 +167,7 @@ class Outcome:
 
 
 def evaluate(case: Crossing, plant: str, mode: str) -> Outcome:
-  with OpenpilotPrefix():
+  with isolated_params():
     loop = CrossingLoop(case, plant, mode)
     r = loop.run()
   if r.blocked_tx or r.can_invalid or r.safety_invalid or r.disengagements or loop.crossing_x is None:

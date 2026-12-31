@@ -15,7 +15,10 @@ What is NOT simulated: the camera and the driving model. A scenario states what 
 about another road user (seen as a lead or not, when, how accurately). The results therefore answer
 "given this perception, does the car stop in time", not "will the model see it".
 """
+import os
+from contextlib import contextmanager
 from dataclasses import dataclass, field
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
@@ -31,6 +34,7 @@ from opendbc.safety.tests.libsafety import libsafety_py
 from opendbc.sunnypilot.car.interfaces import setup_interfaces
 from opendbc.sunnypilot.car.toyota.values import ToyotaFlagsSP
 from openpilot.cereal import custom, log
+from openpilot.common.hardware import PC
 from openpilot.common.params import Params
 from openpilot.common.realtime import DT_MDL
 from openpilot.selfdrive.car.cruise import V_CRUISE_UNSET
@@ -48,6 +52,15 @@ VISION_LATENCY = 0.2  # s, age of what the model knows about a lead's speed
 GPS_FIX = log.GpsLocationData(hasFix=True, unixTimestampMillis=1_800_000_000_000)  # a fix carries wall-clock time, here some day in 2027
 MODEL_DECIMATION = int(round(DT_MDL / DT_CTRL))
 CAR_LENGTH = 4.63  # m, 12th generation Corolla sedan
+
+
+@contextmanager
+def isolated_params():
+  """Confine settings and logs to a new directory. Never clean up a caller's log root."""
+  if not PC:
+    raise RuntimeError("Desktop simulation only")
+  with TemporaryDirectory() as root, patch.dict(os.environ, PARAMS_ROOT=root, LOG_ROOT=os.path.join(root, "logs"), OPENPILOT_PREFIX="sil"):
+    yield
 
 
 @dataclass(eq=False)
@@ -385,12 +398,12 @@ class ClosedLoop:
           allowed.append(CanData(addr, dat, bus))
         else:
           blocked_tx += 1
-      self.car.receive(allowed, now_nanos)
+      received_acc = self.car.receive(allowed, now_nanos)
       if self.can_log is not None:
         self.can_log.append((now_nanos, frames + [CanData(f.address, f.dat, f.src + 128) for f in allowed]))
 
       rec["stock_aeb"][i] = CS.stockAeb
-      rec["acc_sent"][i] = any(f.address == 0x343 and f.src == 0 for f in allowed)
+      rec["acc_sent"][i] = received_acc
       rec["vEgo"][i], rec["aEgo"][i] = CS.vEgo, CS.aEgo
       rec["a_true"][i], rec["v_true"][i] = self.car.plant.a, self.car.plant.v
       rec["a_target"][i], rec["accel_cmd"][i], rec["pcm_cmd"][i] = self.a_target, CC.actuators.accel, self.car.accel_cmd
