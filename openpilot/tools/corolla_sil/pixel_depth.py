@@ -70,16 +70,19 @@ def surfaces(raw, left, right, scale=1, *, radius=12):
   return support(x, y, z, left[0, 0]*left[1, 1]/scale**2, radius=radius)
 
 
-def decode(cv, data, sample, scale):
+def decode(cv, data, sample, scale, *, crop_stop=1056):
+  if (type(crop_stop) is not int or (scale == 2 and (not 96 < crop_stop <= sample.width or crop_stop % 2)) or
+      (scale != 2 and crop_stop != 1056)):
+    raise ValueError("Expected an even, in-frame right edge for half-resolution stereo")
   image = cv.imdecode(np.frombuffer(data, np.uint8), cv.IMREAD_GRAYSCALE)
   if image is None or image.shape != (sample.height, sample.width) or image.dtype != np.uint8:
     raise ValueError("Invalid frame or image size")
   if scale == 2:
-    return cv.resize(image[98:370, 96:1056], (480, 136), interpolation=cv.INTER_AREA)
+    return cv.resize(image[98:370, 96:crop_stop], ((crop_stop-96)//2, 136), interpolation=cv.INTER_AREA)
   return image
 
 
-def calculate(directory, parts, key, scale, lags=LAGS, *, radius=12):
+def calculate(directory, parts, key, scale, lags=LAGS, *, radius=12, crop_stop=1056):
   cv = import_module("cv2")
   cv.setNumThreads(1)
   cv.ocl.setUseOpenCL(False)
@@ -93,8 +96,8 @@ def calculate(directory, parts, key, scale, lags=LAGS, *, radius=12):
   result = np.zeros((len(lags), len(source), 2*radius+1, len(Z)), dtype=np.float32)
   history = []
   for i in sample.frames:
-    a = decode(cv, source[i], sample, scale)
-    history.append(decode(cv, other[i], sample, scale))
+    a = decode(cv, source[i], sample, scale, crop_stop=crop_stop)
+    history.append(decode(cv, other[i], sample, scale, crop_stop=crop_stop))
     history = history[-(max(lags)+1):]
     for slot, delay in enumerate(lags):
       if i >= delay:

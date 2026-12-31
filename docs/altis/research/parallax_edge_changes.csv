@@ -1,0 +1,10 @@
+seq,surface_gain,surface_loss,empty_surface_gain,empty_surface_loss,empty_extra_gain,empty_extra_loss,no_ped_extra_gain,no_ped_extra_loss,in_gain,in_loss,out_gain,out_loss,unknown_gain,unknown_loss
+15,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+19,0,0,0,0,0,0,0,0,5,0,0,0,0,0
+16,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+17,0,0,0,0,0,0,0,0,6,0,0,0,0,0
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+6,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+14,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+18,0,0,0,0,0,0,0,0,0,0,0,0,0,0
