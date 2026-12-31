@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 552" width="1120" height="552" role="img" aria-labelledby="heading desc">
+<title id="heading">第 77 組從追蹤到接觸的時間線</title>
+<desc id="desc">三種影像輸入下，模擬車都接觸第 5 號行人。圖中時間由同一片段起點算起。</desc>
+<rect width="1120" height="552" fill="#f7f9fc"/>
+<g font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<text x="36.00" y="46" font-size="25" font-weight="700" fill="#182e43" text-anchor="start">第 77 組　從追蹤行人到車身接觸</text>
+<text x="36.00" y="79" font-size="17" font-weight="400" fill="#455b72" text-anchor="start">同一名行人・慢反應車・速度積分重建　｜　標記為片段開始後的秒數</text>
+<rect x="36" y="106" width="19" height="15" rx="2" fill="#bcc8da"/>
+<text x="64.00" y="120" font-size="16" font-weight="400" fill="#182e43" text-anchor="start">開始標註至建立追蹤</text>
+<rect x="288" y="106" width="19" height="15" rx="2" fill="#4776ae"/>
+<text x="316.00" y="120" font-size="16" font-weight="400" fill="#182e43" text-anchor="start">追蹤至選定停讓位置</text>
+<rect x="540" y="106" width="19" height="15" rx="2" fill="#a76905"/>
+<text x="568.00" y="120" font-size="16" font-weight="400" fill="#182e43" text-anchor="start">選定後至減速標記或接觸</text>
+<rect x="848" y="106" width="19" height="15" rx="2" fill="#007b72"/>
+<text x="876.00" y="120" font-size="16" font-weight="400" fill="#182e43" text-anchor="start">減速標記至接觸</text>
+<text x="190.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="middle">1.0</text>
+<path d="M190.00 177v289" stroke="#dfe7ef" stroke-width="2"/>
+<text x="297.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="middle">1.5</text>
+<path d="M297.00 177v289" stroke="#dfe7ef" stroke-width="2"/>
+<text x="404.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="middle">2.0</text>
+<path d="M404.00 177v289" stroke="#dfe7ef" stroke-width="2"/>
+<text x="511.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="middle">2.5</text>
+<path d="M511.00 177v289" stroke="#dfe7ef" stroke-width="2"/>
+<text x="618.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="middle">3.0</text>
+<path d="M618.00 177v289" stroke="#dfe7ef" stroke-width="2"/>
+<text x="725.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="middle">3.5</text>
+<path d="M725.00 177v289" stroke="#dfe7ef" stroke-width="2"/>
+<text x="832.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="middle">4.0</text>
+<path d="M832.00 177v289" stroke="#dfe7ef" stroke-width="2"/>
+<text x="939.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="middle">4.5</text>
+<path d="M939.00 177v289" stroke="#dfe7ef" stroke-width="2"/>
+<text x="1078.00" y="166" font-size="16" font-weight="400" fill="#526578" text-anchor="end">接觸時速</text>
+<text x="36.00" y="227" font-size="18" font-weight="600" fill="#182e43" text-anchor="start">原始五區</text>
+<rect x="254.20" y="210" width="449.40" height="24" fill="#bcc8da"/>
+<rect x="703.60" y="210" width="107.00" height="24" fill="#4776ae"/>
+<rect x="810.60" y="210" width="37.74" height="24" fill="#a76905"/>
+<path d="M848.34 205v34" stroke="#a22736" stroke-width="2"/>
+<text x="703.60" y="258" font-size="15" font-weight="400" fill="#4776ae" text-anchor="middle">追蹤 3.40</text>
+<text x="810.60" y="199" font-size="15" font-weight="400" fill="#865306" text-anchor="middle">選定 3.90</text>
+<text x="848.34" y="258" font-size="15" font-weight="400" fill="#a22736" text-anchor="middle">4.0764</text>
+<text x="1078.00" y="228" font-size="18" font-weight="700" fill="#942131" text-anchor="end">38.00 km/h</text>
+<text x="36.00" y="326" font-size="18" font-weight="600" fill="#182e43" text-anchor="start">新增三區</text>
+<rect x="254.20" y="309" width="149.80" height="24" fill="#bcc8da"/>
+<rect x="404.00" y="309" width="149.80" height="24" fill="#4776ae"/>
+<rect x="553.80" y="309" width="98.44" height="24" fill="#a76905"/>
+<rect x="652.24" y="309" width="210.68" height="24" fill="#007b72"/>
+<path d="M862.92 304v34" stroke="#a22736" stroke-width="2"/>
+<text x="404.00" y="357" font-size="15" font-weight="400" fill="#4776ae" text-anchor="middle">追蹤 2.00</text>
+<text x="553.80" y="298" font-size="15" font-weight="400" fill="#865306" text-anchor="middle">選定 2.70</text>
+<text x="652.24" y="357" font-size="15" font-weight="400" fill="#007b72" text-anchor="middle">減速 3.16</text>
+<text x="862.92" y="357" font-size="15" font-weight="400" fill="#a22736" text-anchor="middle">4.1445</text>
+<text x="1078.00" y="327" font-size="18" font-weight="700" fill="#942131" text-anchor="end">31.11 km/h</text>
+<text x="36.00" y="425" font-size="18" font-weight="600" fill="#182e43" text-anchor="start">三區晚一幀</text>
+<rect x="254.20" y="408" width="149.80" height="24" fill="#bcc8da"/>
+<rect x="404.00" y="408" width="171.20" height="24" fill="#4776ae"/>
+<rect x="575.20" y="408" width="102.72" height="24" fill="#a76905"/>
+<rect x="677.92" y="408" width="180.49" height="24" fill="#007b72"/>
+<path d="M858.41 403v34" stroke="#a22736" stroke-width="2"/>
+<text x="404.00" y="456" font-size="15" font-weight="400" fill="#4776ae" text-anchor="middle">追蹤 2.00</text>
+<text x="575.20" y="397" font-size="15" font-weight="400" fill="#865306" text-anchor="middle">選定 2.80</text>
+<text x="677.92" y="456" font-size="15" font-weight="400" fill="#007b72" text-anchor="middle">減速 3.28</text>
+<text x="858.41" y="456" font-size="15" font-weight="400" fill="#a22736" text-anchor="middle">4.1234</text>
+<text x="1078.00" y="426" font-size="18" font-weight="700" fill="#942131" text-anchor="end">32.48 km/h</text>
+<text x="36.00" y="505" font-size="16" font-weight="400" fill="#182e43" text-anchor="start">減速標記取模擬車減速度首次達 0.5 m/s² 的時間。原始五區在接觸前未達此值。</text>
+<text x="36.00" y="532" font-size="15" font-weight="400" fill="#526578" text-anchor="start">KITTI 0015　第 30 幀起算　｜　離線縱向模擬，未量測實車或 comma 3X。</text>
+</g>
+</svg>
