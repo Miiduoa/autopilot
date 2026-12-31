@@ -1,0 +1,5 @@
+seq,lag,frames,positive,empty,people,full_alert,full_detected,full_empty_alert,full_support,full_aligned,full_longest_loss,half_alert,half_detected,half_empty_alert,half_support,half_aligned,half_longest_loss,added,removed
+12,0,77,0,69,0,5,0,0,0,0,0,5,0,1,0,0,0,1,1
+12,1,77,0,69,0,7,0,0,0,0,0,5,0,0,0,0,0,0,2
+15,0,375,49,289,82,78,49,17,82,49,0,61,49,0,82,49,0,1,18
+15,1,375,49,289,82,78,41,20,2,2,3,80,44,15,4,4,2,17,15
