@@ -24,7 +24,8 @@ def designs():
 class Extended:
   """Continue the original surface geometry at 10 Hz even after the original 20-second frame limit."""
   def __init__(self, offset, start, speed, cache):
-    if offset not in START or not (start == speed == 0 or (start in range(115, 319) and speed in window.SPEEDS)):
+    if not ((offset in window.OFFSETS and start == speed == 0) or
+            (offset in START and start in range(115, 319) and speed in window.SPEEDS)):
       raise ValueError("Unsupported extended study")
     self.cache = cache
     earlier = study.sensor(f"z{offset}_0", {}, {})

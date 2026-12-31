@@ -73,15 +73,16 @@ def action(item: Input, x, speed, accel):
 
 
 class Loop(replay.Replay):
-  def __init__(self, live, speed, plant):
+  def __init__(self, live, speed, plant, forecast=action):
     super().__init__(live.plan, speed, plant)
     self.live = live
+    self.forecast = forecast
 
   def _perceive(self, t: float, v_ego: float, a_ego: float, states: list):
     x = self.car.plant.x
     choices = self.live.at(round(t*20.), x)
     item = self.live.inputs[-1]
-    accel, stop = action(item, x, v_ego, a_ego)
+    accel, stop = self.forecast(item, x, v_ego, a_ego)
     self.log.append(replay.Decision(choices, item.line, accel, stop))
     self.sc.e2e_accel = ([t], [accel])
     radar, model = replay.ClosedLoop._perceive(self, t, v_ego, a_ego, states)
@@ -89,20 +90,20 @@ class Loop(replay.Replay):
     return radar, model
 
 
-def run(source, plant, mode, delay):
+def run(source, plant, mode, delay, *, forecast=action):
   live = Live(source, mode, delay)
 
   if source.scene.end != prior.END:
     live.plan = replay.Virtual(((),)*(source.scene.end+1), False)
 
   def factory(plan, speed, plant):
-    return Loop(live, speed, plant)
+    return Loop(live, speed, plant, forecast)
 
   _, result, log = replay.execute(source.scene, live.plan, plant, loop_factory=factory)
   for tick, d in enumerate(log):
     j = 5*tick
     cols = result.cols
-    check = action(live.inputs[tick], cols["x"][j], cols["vEgo"][j], cols["aEgo"][j])
+    check = forecast(live.inputs[tick], cols["x"][j], cols["vEgo"][j], cols["aEgo"][j])
     if (d.acceleration, d.stop) != check or d.candidates != live.sent[tick//2]:
       raise ValueError("Different simulated perception")
   return live, (result, live.inputs)
