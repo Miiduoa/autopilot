@@ -12,7 +12,7 @@ from openpilot.tools.corolla_sil.moving_gate import BUMPER, Selection
 from openpilot.tools.corolla_sil.recovery_single import check_prefix
 
 
-def schedules(directory, cache, windows):
+def schedules(directory, cache, windows, *, predict=factor_plane.predict):
   """Build each perception history once, without using the vehicle dynamics or outcomes."""
   labels = kitti_labels.load(directory)
   motions = kitti_motion.load(directory, keys=sorted({k[0] for k in windows}))
@@ -26,7 +26,7 @@ def schedules(directory, cache, windows):
     cloud = moving_projection.points(scene.p2, obs)
     for k, src, start, end in sorted(windows):
       if (k, src) == (key, source):
-        check = factor_plane.predict(cloud, motions[key], scene.p2, start)
+        check = predict(cloud, motions[key], scene.p2, start)
         pred = check.reference
         for delay in factor_replay.DELAYS:
           plans = tuple(factor_replay.deliver(cloud[:, 0], mask, pred.z, start, end, delay)

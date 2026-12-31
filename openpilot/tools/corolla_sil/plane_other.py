@@ -10,8 +10,8 @@ from openpilot.tools.corolla_sil import moving_replay, moving_trace, plane_repla
 from openpilot.tools.corolla_sil.recovery_single import check_prefix
 
 
-def capture(key, seq, motion, obs, points, previous):
-  check = factor_plane.predict(points, motion, seq.p2)
+def capture(key, seq, motion, obs, points, previous, *, predict=factor_plane.predict):
+  check = predict(points, motion, seq.p2)
   pred = check.reference
   owners = moving_eval.owners(seq, obs)
   early = crossing_other.first_inside(seq, motion)
@@ -27,7 +27,7 @@ def capture(key, seq, motion, obs, points, previous):
           "lost_unknown": removed["extended_unknown_warn"], "lost_unmatched": removed["unmatched_warn"]}
 
 
-def cases(directory, reports):
+def cases(directory, reports, *, predict=factor_plane.predict):
   data = kitti_labels.load(directory)
   motions = kitti_motion.load(directory, keys=crossing_other.KEYS)
   archive = kitti_regionlets.load(directory)
@@ -38,12 +38,12 @@ def cases(directory, reports):
     seq, motion = data[key], motions[key]
     obs = moving_eval.reference(seq, archive[key])
     points = moving_projection.points(seq.p2, obs)
-    rows.append(capture(key, seq, motion, obs, points, past[key]))
+    rows.append(capture(key, seq, motion, obs, points, past[key], predict=predict))
     starts = sorted({int(r["start"]) for r in old if int(r["seq"]) == key})
     for start in starts:
       end = start + crossing_stress.HORIZON
       scene = moving_replay.window(key, start, end, seq.people, motion)
-      check = factor_plane.predict(points, motion, seq.p2, start)
+      check = predict(points, motion, seq.p2, start)
       pred = check.reference
       plans = tuple(factor_replay.deliver(points[:, 0], mask, pred.z, start, end, crossing_stress.LAG)
                     for mask in (pred.original, check.selected, pred.proposed))
