@@ -127,9 +127,12 @@ def scenes() -> tuple[Scene, ...]:
 
 class CrossingGate:
   """Ablation on delayed measurements. No access to motion, scenario or true signal."""
-  def __init__(self, method: str):
+  def __init__(self, method: str, *, horizon: float = 4.):
     if method not in METHODS:
       raise ValueError(method)
+    if not math.isfinite(horizon) or horizon <= 0.:
+      raise ValueError("Expected a positive finite prediction horizon")
+    self.horizon = horizon
     self.method = method
     self.history: deque[Reading] = deque(maxlen=3)
     self.hold: float | None = None
@@ -156,7 +159,7 @@ class CrossingGate:
         enter = (abs(obs.y) - obs.bound) / abs(vy)
         leave = (abs(obs.y) + obs.bound) / abs(vy)
         earliest = max(0., obs.near - x) / max(v, 30. / 3.6)
-        conflict = enter <= 4. and leave >= earliest
+        conflict = enter <= self.horizon and leave >= earliest
 
     if conflict:
       self.hold = obs.near
@@ -172,11 +175,11 @@ class CrossingGate:
 
 
 class YieldLoop(JunctionLoop):
-  def __init__(self, approach: Inputs, plant: str, nav: JunctionNav, camera: Camera, method: str):
+  def __init__(self, approach: Inputs, plant: str, nav: JunctionNav, camera: Camera, method: str, *, horizon: float = 4.):
     super().__init__(approach, plant, "pace", nav)
     self.sc.duration = DURATION
     self.camera = camera
-    self.gate = CrossingGate(method)
+    self.gate = CrossingGate(method, horizon=horizon)
     self.pending: deque[tuple[Reading | None, float, float]] = deque()
     self.captures: list[int] = []
     self.delivered: list[int] = []
@@ -218,10 +221,11 @@ class YieldLoop(JunctionLoop):
     return decision
 
 
-def replay(approach: Inputs, plant: str, camera: Camera, method: str, *, duration: float = DURATION) -> tuple[YieldLoop, Result]:
+def replay(approach: Inputs, plant: str, camera: Camera, method: str, *, duration: float = DURATION,
+           horizon: float = 4.) -> tuple[YieldLoop, Result]:
   with isolated_params(), JunctionNav(approach.route, TURN) as nav:
     Params().put_bool(PARAM, True, block=True)
-    loop = YieldLoop(approach, plant, nav, camera, method)
+    loop = YieldLoop(approach, plant, nav, camera, method, horizon=horizon)
     loop.sc.duration = duration
     result = loop.run()
   validate_replay(loop, result)
