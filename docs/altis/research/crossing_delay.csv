@@ -1,0 +1,7 @@
+seq,start,source,person,runs,integrated,gps,first,original,proposed,reference,reference_gps,reference_extended,matched,missing,gap_runs,longest,track_changes
+15,30,faster,8,5,4,5,44,67,67,72,71,58,3,21,1,21,1
+15,30,regionlets,8,3,2,1,43,50,48,72,71,58,8,0,0,0,0
+15,40,faster,8,5,5,5,44,67,67,71,70,58,3,21,1,21,1
+15,40,regionlets,8,3,2,2,43,50,48,71,70,58,8,0,0,0,0
+19,580,square,56,1,1,1,581,628,600,644,637,631,44,4,1,4,0
+19,900,square,86,2,2,2,900,914,910,918,918,907,9,6,1,6,1
