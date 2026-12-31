@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1160" viewBox="0 0 1380 1160">
+<title>行人走近時，提早加入停讓位置的影響</title>
+<desc>每一色塊代表一種車輛反應、感測延遲與腳本的組合。分別統計原來就有與新增的接觸。</desc>
+<rect width="1380" height="1160" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, sans-serif" fill="#193850">
+<text x="36" y="52" font-size="32" text-anchor="start" font-weight="700" fill="#193850">把行人走近車道的動作算進去，能少撞幾次？</text>
+<text x="36" y="92" font-size="18" text-anchor="start" font-weight="400" fill="#193850">80 組橫穿從同一輛模擬車的起點重播。統計至首次接觸或第 25 秒，零速接觸也計入。</text>
+<rect x="36" y="117" width="1308" height="40" fill="#203e59"/>
+<text x="320" y="144" font-size="17" text-anchor="middle" font-weight="700" fill="white">車頭接觸</text>
+<text x="494" y="144" font-size="17" text-anchor="middle" font-weight="700" fill="white">車側接觸</text>
+<text x="659" y="144" font-size="17" text-anchor="middle" font-weight="700" fill="white">停住</text>
+<text x="820" y="144" font-size="17" text-anchor="middle" font-weight="700" fill="white">已通過</text>
+<text x="983" y="144" font-size="17" text-anchor="middle" font-weight="700" fill="white">未結束</text>
+<text x="1144" y="144" font-size="17" text-anchor="middle" font-weight="700" fill="white">避免接觸</text>
+<text x="1285" y="144" font-size="17" text-anchor="middle" font-weight="700" fill="white">新增接觸</text>
+<text x="55" y="144" font-size="17" text-anchor="start" font-weight="700" fill="white">選用額外位置</text>
+<text x="55" y="184" font-size="18" text-anchor="start" font-weight="700" fill="#193850">原雙源</text>
+<text x="320" y="184" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">14</text>
+<text x="494" y="184" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">11</text>
+<text x="659" y="184" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">53</text>
+<text x="820" y="184" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">2</text>
+<text x="983" y="184" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="1144" y="184" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="1285" y="184" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<rect x="36" y="197" width="1308" height="40" fill="#eef4fa"/>
+<text x="55" y="224" font-size="18" text-anchor="start" font-weight="700" fill="#193850">整段加寬</text>
+<text x="320" y="224" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="494" y="224" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="659" y="224" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">80</text>
+<text x="820" y="224" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="983" y="224" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="1144" y="224" font-size="19" text-anchor="middle" font-weight="700" fill="#137967">25</text>
+<text x="1285" y="224" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="55" y="264" font-size="18" text-anchor="start" font-weight="700" fill="#193850">短暫保留</text>
+<text x="320" y="264" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="494" y="264" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">4</text>
+<text x="659" y="264" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">76</text>
+<text x="820" y="264" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="983" y="264" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="1144" y="264" font-size="19" text-anchor="middle" font-weight="700" fill="#137967">23</text>
+<text x="1285" y="264" font-size="19" text-anchor="middle" font-weight="700" fill="#bd384b">2</text>
+<rect x="36" y="277" width="1308" height="40" fill="#eef4fa"/>
+<text x="55" y="304" font-size="18" text-anchor="start" font-weight="700" fill="#193850">觀察離開</text>
+<text x="320" y="304" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="494" y="304" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">4</text>
+<text x="659" y="304" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">76</text>
+<text x="820" y="304" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="983" y="304" font-size="19" text-anchor="middle" font-weight="700" fill="#193850">0</text>
+<text x="1144" y="304" font-size="19" text-anchor="middle" font-weight="700" fill="#137967">23</text>
+<text x="1285" y="304" font-size="19" text-anchor="middle" font-weight="700" fill="#bd384b">2</text>
+<text x="36" y="352" font-size="17" text-anchor="start" font-weight="400" fill="#193850">最後兩欄逐組對照原雙源。下圖每格上排為一般車，下排為慢反應車。左欄延遲 0.2 秒，右欄 0.5 秒。</text>
+<rect x="36" y="378" width="21" height="17" fill="#137967"/>
+<text x="69" y="393" font-size="16" text-anchor="start" font-weight="400" fill="#193850">車尾通過</text>
+<rect x="188" y="378" width="21" height="17" fill="#c5d9ef"/>
+<text x="221" y="393" font-size="16" text-anchor="start" font-weight="400" fill="#193850">最後停住</text>
+<rect x="340" y="378" width="21" height="17" fill="#bd384b"/>
+<text x="373" y="393" font-size="16" text-anchor="start" font-weight="400" fill="#193850">車頭接觸</text>
+<rect x="492" y="378" width="21" height="17" fill="#ed9512"/>
+<text x="525" y="393" font-size="16" text-anchor="start" font-weight="400" fill="#193850">車側接觸</text>
+<rect x="644" y="378" width="21" height="17" fill="#8354ab"/>
+<text x="677" y="393" font-size="16" text-anchor="start" font-weight="400" fill="#193850">未結束</text>
+<text x="1340" y="393" font-size="16" text-anchor="end" font-weight="400" fill="#193850">距離從原行穿線算起，秒數是第二人開始移動的時間。</text>
+<text x="36" y="514" font-size="17" text-anchor="start" font-weight="700" fill="#193850">原雙源</text>
+<text x="36" y="550" font-size="17" text-anchor="start" font-weight="700" fill="#193850">整段加寬</text>
+<text x="36" y="586" font-size="17" text-anchor="start" font-weight="700" fill="#193850">短暫保留</text>
+<text x="36" y="622" font-size="17" text-anchor="start" font-weight="700" fill="#193850">觀察離開</text>
+<text x="36" y="750" font-size="17" text-anchor="start" font-weight="700" fill="#193850">原雙源</text>
+<text x="36" y="786" font-size="17" text-anchor="start" font-weight="700" fill="#193850">整段加寬</text>
+<text x="36" y="822" font-size="17" text-anchor="start" font-weight="700" fill="#193850">短暫保留</text>
+<text x="36" y="858" font-size="17" text-anchor="start" font-weight="700" fill="#193850">觀察離開</text>
+<text x="36" y="986" font-size="17" text-anchor="start" font-weight="700" fill="#193850">原雙源</text>
+<text x="36" y="1022" font-size="17" text-anchor="start" font-weight="700" fill="#193850">整段加寬</text>
+<text x="36" y="1058" font-size="17" text-anchor="start" font-weight="700" fill="#193850">短暫保留</text>
+<text x="36" y="1094" font-size="17" text-anchor="start" font-weight="700" fill="#193850">觀察離開</text>
+<rect x="140" y="420" width="234" height="35" fill="#e7f0f7"/>
+<text x="257.0" y="444" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">前方 2.4 m</text>
+<text x="163" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">路邊</text>
+<text x="210" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">11.5</text>
+<text x="257" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">12.5</text>
+<text x="304" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">13.5</text>
+<text x="351" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">14.5</text>
+<rect x="382" y="420" width="234" height="35" fill="#e7f0f7"/>
+<text x="499.0" y="444" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">前方 3.0 m</text>
+<text x="405" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">路邊</text>
+<text x="452" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">11.5</text>
+<text x="499" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">12.5</text>
+<text x="546" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">13.5</text>
+<text x="593" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">14.5</text>
+<rect x="624" y="420" width="234" height="35" fill="#e7f0f7"/>
+<text x="741.0" y="444" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">前方 5.4 m</text>
+<text x="647" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">路邊</text>
+<text x="694" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">11.5</text>
+<text x="741" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">12.5</text>
+<text x="788" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">13.5</text>
+<text x="835" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">14.5</text>
+<rect x="866" y="420" width="234" height="35" fill="#e7f0f7"/>
+<text x="983.0" y="444" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">前方 7.2 m</text>
+<text x="889" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">路邊</text>
+<text x="936" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">11.5</text>
+<text x="983" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">12.5</text>
+<text x="1030" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">13.5</text>
+<text x="1077" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">14.5</text>
+<rect x="1108" y="420" width="234" height="35" fill="#e7f0f7"/>
+<text x="1225.0" y="444" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">前方 9.0 m</text>
+<text x="1131" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">路邊</text>
+<text x="1178" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">11.5</text>
+<text x="1225" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">12.5</text>
+<text x="1272" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">13.5</text>
+<text x="1319" y="481" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">14.5</text>
+<rect x="140" y="656" width="469" height="35" fill="#e7f0f7"/>
+<text x="374.5" y="680" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">沒有進入車道</text>
+<text x="199" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">路邊停留</text>
+<text x="316" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">路邊折返</text>
+<text x="433" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">誤報一幀</text>
+<text x="550" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">誤報七幀</text>
+<rect x="617" y="656" width="725" height="35" fill="#e7f0f7"/>
+<text x="979.5" y="680" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">第二人進入車道，觀測有誤</text>
+<text x="677" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">低矮</text>
+<text x="798" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">早失訊</text>
+<text x="919" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">假淨空</text>
+<text x="1040" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">晚失訊</text>
+<text x="1161" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">多估 1 m</text>
+<text x="1282" y="717" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">少估 1 m</text>
+<rect x="140" y="892" width="469" height="35" fill="#e7f0f7"/>
+<text x="374.5" y="916" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">每秒 3 m 橫穿</text>
+<text x="199" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">2.4 m</text>
+<text x="316" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">5.4 m</text>
+<text x="433" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">右側 5.4 m</text>
+<text x="550" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">9.0 m</text>
+<rect x="617" y="892" width="477" height="35" fill="#e7f0f7"/>
+<text x="855.5" y="916" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">沒有進入或車角訊號跳動</text>
+<text x="677" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">遠側停留</text>
+<text x="796" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">遠側折返</text>
+<text x="915" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">一幀位移</text>
+<text x="1034" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">持續位移</text>
+<rect x="1102" y="892" width="240" height="35" fill="#e7f0f7"/>
+<text x="1222.0" y="916" font-size="18" text-anchor="middle" font-weight="700" fill="#193850">仍有行人</text>
+<text x="1162" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">途中失訊</text>
+<text x="1282" y="953" font-size="15" text-anchor="middle" font-weight="400" fill="#193850">誤報折返</text>
+<path d="M144 494h18v13h-18ZM164 494h18v13h-18ZM144 509h18v13h-18ZM164 509h18v13h-18ZM144 566h18v13h-18ZM164 566h18v13h-18ZM144 581h18v13h-18ZM164 581h18v13h-18ZM144 602h18v13h-18ZM164 602h18v13h-18ZM144 617h18v13h-18ZM164 617h18v13h-18ZM332 494h18v13h-18ZM386 494h18v13h-18ZM406 494h18v13h-18ZM386 509h18v13h-18ZM406 509h18v13h-18ZM386 566h18v13h-18ZM406 566h18v13h-18ZM386 581h18v13h-18ZM406 581h18v13h-18ZM386 602h18v13h-18ZM406 602h18v13h-18ZM386 617h18v13h-18ZM406 617h18v13h-18ZM574 494h18v13h-18ZM628 494h18v13h-18ZM648 494h18v13h-18ZM628 509h18v13h-18ZM648 509h18v13h-18ZM628 566h18v13h-18ZM648 566h18v13h-18ZM628 581h18v13h-18ZM648 581h18v13h-18ZM628 602h18v13h-18ZM648 602h18v13h-18ZM628 617h18v13h-18ZM648 617h18v13h-18ZM870 494h18v13h-18ZM890 494h18v13h-18ZM870 509h18v13h-18ZM890 509h18v13h-18ZM870 566h18v13h-18ZM890 566h18v13h-18ZM870 581h18v13h-18ZM890 581h18v13h-18ZM870 602h18v13h-18ZM890 602h18v13h-18ZM870 617h18v13h-18ZM890 617h18v13h-18ZM1112 494h18v13h-18ZM1132 494h18v13h-18ZM1112 509h18v13h-18ZM1132 509h18v13h-18ZM1112 566h18v13h-18ZM1132 566h18v13h-18ZM1112 581h18v13h-18ZM1132 581h18v13h-18ZM1112 602h18v13h-18ZM1132 602h18v13h-18ZM1112 617h18v13h-18ZM1132 617h18v13h-18ZM297 730h18v13h-18ZM317 730h18v13h-18ZM297 745h18v13h-18ZM317 745h18v13h-18ZM297 802h18v13h-18ZM317 802h18v13h-18ZM297 817h18v13h-18ZM317 817h18v13h-18ZM297 838h18v13h-18ZM317 838h18v13h-18ZM297 853h18v13h-18ZM317 853h18v13h-18ZM414 730h18v13h-18ZM434 730h18v13h-18ZM414 745h18v13h-18ZM414 802h18v13h-18ZM434 802h18v13h-18ZM414 817h18v13h-18ZM414 838h18v13h-18ZM434 838h18v13h-18ZM414 853h18v13h-18ZM531 730h18v13h-18ZM551 730h18v13h-18ZM531 745h18v13h-18ZM531 802h18v13h-18ZM551 802h18v13h-18ZM531 817h18v13h-18ZM531 838h18v13h-18ZM551 838h18v13h-18ZM531 853h18v13h-18ZM658 966h18v13h-18ZM678 966h18v13h-18ZM658 981h18v13h-18ZM678 981h18v13h-18ZM658 1038h18v13h-18ZM678 1038h18v13h-18ZM658 1053h18v13h-18ZM678 1053h18v13h-18ZM777 966h18v13h-18ZM797 966h18v13h-18ZM777 981h18v13h-18ZM797 981h18v13h-18ZM777 1038h18v13h-18ZM797 1038h18v13h-18ZM777 1053h18v13h-18ZM797 1053h18v13h-18ZM777 1074h18v13h-18ZM797 1074h18v13h-18ZM777 1089h18v13h-18ZM797 1089h18v13h-18ZM896 966h18v13h-18ZM916 966h18v13h-18ZM896 981h18v13h-18ZM916 981h18v13h-18ZM896 1038h18v13h-18ZM916 1038h18v13h-18ZM896 1053h18v13h-18ZM916 1053h18v13h-18ZM1015 966h18v13h-18ZM1035 966h18v13h-18ZM1015 981h18v13h-18ZM1035 981h18v13h-18ZM1015 1038h18v13h-18ZM1035 1038h18v13h-18ZM1015 1053h18v13h-18ZM1035 1053h18v13h-18Z" fill="#137967"/>
+<path d="M144 530h18v13h-18ZM164 530h18v13h-18ZM144 545h18v13h-18ZM164 545h18v13h-18ZM191 494h18v13h-18ZM211 494h18v13h-18ZM191 509h18v13h-18ZM211 509h18v13h-18ZM191 530h18v13h-18ZM211 530h18v13h-18ZM191 545h18v13h-18ZM211 545h18v13h-18ZM191 566h18v13h-18ZM211 566h18v13h-18ZM191 581h18v13h-18ZM211 581h18v13h-18ZM191 602h18v13h-18ZM211 602h18v13h-18ZM191 617h18v13h-18ZM211 617h18v13h-18ZM238 494h18v13h-18ZM258 494h18v13h-18ZM238 509h18v13h-18ZM258 509h18v13h-18ZM238 530h18v13h-18ZM258 530h18v13h-18ZM238 545h18v13h-18ZM258 545h18v13h-18ZM238 566h18v13h-18ZM258 566h18v13h-18ZM238 581h18v13h-18ZM258 581h18v13h-18ZM238 602h18v13h-18ZM258 602h18v13h-18ZM238 617h18v13h-18ZM258 617h18v13h-18ZM305 509h18v13h-18ZM285 530h18v13h-18ZM305 530h18v13h-18ZM285 545h18v13h-18ZM305 545h18v13h-18ZM285 566h18v13h-18ZM305 566h18v13h-18ZM285 581h18v13h-18ZM305 581h18v13h-18ZM285 602h18v13h-18ZM305 602h18v13h-18ZM285 617h18v13h-18ZM305 617h18v13h-18ZM332 530h18v13h-18ZM352 530h18v13h-18ZM332 545h18v13h-18ZM352 545h18v13h-18ZM332 581h18v13h-18ZM352 581h18v13h-18ZM332 617h18v13h-18ZM352 617h18v13h-18ZM386 530h18v13h-18ZM406 530h18v13h-18ZM386 545h18v13h-18ZM406 545h18v13h-18ZM433 494h18v13h-18ZM453 494h18v13h-18ZM433 509h18v13h-18ZM453 509h18v13h-18ZM433 530h18v13h-18ZM453 530h18v13h-18ZM433 545h18v13h-18ZM453 545h18v13h-18ZM433 566h18v13h-18ZM453 566h18v13h-18ZM433 581h18v13h-18ZM453 581h18v13h-18ZM433 602h18v13h-18ZM453 602h18v13h-18ZM433 617h18v13h-18ZM453 617h18v13h-18ZM480 494h18v13h-18ZM500 494h18v13h-18ZM480 509h18v13h-18ZM500 509h18v13h-18ZM480 530h18v13h-18ZM500 530h18v13h-18ZM480 545h18v13h-18ZM500 545h18v13h-18ZM480 566h18v13h-18ZM500 566h18v13h-18ZM480 581h18v13h-18ZM500 581h18v13h-18ZM480 602h18v13h-18ZM500 602h18v13h-18ZM480 617h18v13h-18ZM500 617h18v13h-18ZM547 509h18v13h-18ZM527 530h18v13h-18ZM547 530h18v13h-18ZM527 545h18v13h-18ZM547 545h18v13h-18ZM527 566h18v13h-18ZM547 566h18v13h-18ZM527 581h18v13h-18ZM547 581h18v13h-18ZM527 602h18v13h-18ZM547 602h18v13h-18ZM527 617h18v13h-18ZM547 617h18v13h-18ZM574 530h18v13h-18ZM594 530h18v13h-18ZM574 545h18v13h-18ZM594 545h18v13h-18ZM574 581h18v13h-18ZM594 581h18v13h-18ZM574 617h18v13h-18ZM594 617h18v13h-18ZM628 530h18v13h-18ZM648 530h18v13h-18ZM628 545h18v13h-18ZM648 545h18v13h-18ZM675 494h18v13h-18ZM695 494h18v13h-18ZM675 509h18v13h-18ZM695 509h18v13h-18ZM675 530h18v13h-18ZM695 530h18v13h-18ZM675 545h18v13h-18ZM695 545h18v13h-18ZM675 566h18v13h-18ZM695 566h18v13h-18ZM675 581h18v13h-18ZM695 581h18v13h-18ZM675 602h18v13h-18ZM695 602h18v13h-18ZM675 617h18v13h-18ZM695 617h18v13h-18ZM722 494h18v13h-18ZM742 494h18v13h-18ZM722 509h18v13h-18ZM742 509h18v13h-18ZM722 530h18v13h-18ZM742 530h18v13h-18ZM722 545h18v13h-18ZM742 545h18v13h-18ZM722 566h18v13h-18ZM742 566h18v13h-18ZM722 581h18v13h-18ZM742 581h18v13h-18ZM722 602h18v13h-18ZM742 602h18v13h-18ZM722 617h18v13h-18ZM742 617h18v13h-18ZM769 509h18v13h-18ZM789 509h18v13h-18ZM769 530h18v13h-18ZM789 530h18v13h-18ZM769 545h18v13h-18ZM789 545h18v13h-18ZM769 566h18v13h-18ZM789 566h18v13h-18ZM769 581h18v13h-18ZM789 581h18v13h-18ZM769 602h18v13h-18ZM789 602h18v13h-18ZM769 617h18v13h-18ZM789 617h18v13h-18ZM816 530h18v13h-18ZM836 530h18v13h-18ZM816 545h18v13h-18ZM836 545h18v13h-18ZM816 566h18v13h-18ZM836 566h18v13h-18ZM816 581h18v13h-18ZM836 581h18v13h-18ZM816 602h18v13h-18ZM836 602h18v13h-18ZM816 617h18v13h-18ZM836 617h18v13h-18ZM870 530h18v13h-18ZM890 530h18v13h-18ZM870 545h18v13h-18ZM890 545h18v13h-18ZM917 494h18v13h-18ZM937 494h18v13h-18ZM917 509h18v13h-18ZM937 509h18v13h-18ZM917 530h18v13h-18ZM937 530h18v13h-18ZM917 545h18v13h-18ZM937 545h18v13h-18ZM917 566h18v13h-18ZM937 566h18v13h-18ZM917 581h18v13h-18ZM937 581h18v13h-18ZM917 602h18v13h-18ZM937 602h18v13h-18ZM917 617h18v13h-18ZM937 617h18v13h-18ZM964 494h18v13h-18ZM984 494h18v13h-18ZM964 509h18v13h-18ZM984 509h18v13h-18ZM964 530h18v13h-18ZM984 530h18v13h-18ZM964 545h18v13h-18ZM984 545h18v13h-18ZM964 566h18v13h-18ZM984 566h18v13h-18ZM964 581h18v13h-18ZM984 581h18v13h-18ZM964 602h18v13h-18ZM984 602h18v13h-18ZM964 617h18v13h-18ZM984 617h18v13h-18ZM1011 494h18v13h-18ZM1031 494h18v13h-18ZM1011 509h18v13h-18ZM1031 509h18v13h-18ZM1011 530h18v13h-18ZM1031 530h18v13h-18ZM1011 545h18v13h-18ZM1031 545h18v13h-18ZM1011 566h18v13h-18ZM1031 566h18v13h-18ZM1011 581h18v13h-18ZM1031 581h18v13h-18ZM1011 602h18v13h-18ZM1031 602h18v13h-18ZM1011 617h18v13h-18ZM1031 617h18v13h-18ZM1058 530h18v13h-18ZM1078 530h18v13h-18ZM1058 545h18v13h-18ZM1078 545h18v13h-18ZM1058 566h18v13h-18ZM1078 566h18v13h-18ZM1058 581h18v13h-18ZM1078 581h18v13h-18ZM1058 602h18v13h-18ZM1078 602h18v13h-18ZM1058 617h18v13h-18ZM1078 617h18v13h-18ZM1112 530h18v13h-18ZM1132 530h18v13h-18ZM1112 545h18v13h-18ZM1132 545h18v13h-18ZM1159 494h18v13h-18ZM1179 494h18v13h-18ZM1159 509h18v13h-18ZM1179 509h18v13h-18ZM1159 530h18v13h-18ZM1179 530h18v13h-18ZM1159 545h18v13h-18ZM1179 545h18v13h-18ZM1159 566h18v13h-18ZM1179 566h18v13h-18ZM1159 581h18v13h-18ZM1179 581h18v13h-18ZM1159 602h18v13h-18ZM1179 602h18v13h-18ZM1159 617h18v13h-18ZM1179 617h18v13h-18ZM1206 494h18v13h-18ZM1226 494h18v13h-18ZM1206 509h18v13h-18ZM1226 509h18v13h-18ZM1206 530h18v13h-18ZM1226 530h18v13h-18ZM1206 545h18v13h-18ZM1226 545h18v13h-18ZM1206 566h18v13h-18ZM1226 566h18v13h-18ZM1206 581h18v13h-18ZM1226 581h18v13h-18ZM1206 602h18v13h-18ZM1226 602h18v13h-18ZM1206 617h18v13h-18ZM1226 617h18v13h-18ZM1253 494h18v13h-18ZM1273 494h18v13h-18ZM1253 509h18v13h-18ZM1273 509h18v13h-18ZM1253 530h18v13h-18ZM1273 530h18v13h-18ZM1253 545h18v13h-18ZM1273 545h18v13h-18ZM1253 566h18v13h-18ZM1273 566h18v13h-18ZM1253 581h18v13h-18ZM1273 581h18v13h-18ZM1253 602h18v13h-18ZM1273 602h18v13h-18ZM1253 617h18v13h-18ZM1273 617h18v13h-18ZM1320 509h18v13h-18ZM1300 530h18v13h-18ZM1320 530h18v13h-18ZM1300 545h18v13h-18ZM1320 545h18v13h-18ZM1300 566h18v13h-18ZM1320 566h18v13h-18ZM1300 581h18v13h-18ZM1320 581h18v13h-18ZM1300 602h18v13h-18ZM1320 602h18v13h-18ZM1300 617h18v13h-18ZM1320 617h18v13h-18ZM180 730h18v13h-18ZM200 730h18v13h-18ZM180 745h18v13h-18ZM200 745h18v13h-18ZM180 766h18v13h-18ZM200 766h18v13h-18ZM180 781h18v13h-18ZM200 781h18v13h-18ZM180 802h18v13h-18ZM200 802h18v13h-18ZM180 817h18v13h-18ZM200 817h18v13h-18ZM180 838h18v13h-18ZM200 838h18v13h-18ZM180 853h18v13h-18ZM200 853h18v13h-18ZM297 766h18v13h-18ZM317 766h18v13h-18ZM297 781h18v13h-18ZM317 781h18v13h-18ZM434 745h18v13h-18ZM414 766h18v13h-18ZM434 766h18v13h-18ZM414 781h18v13h-18ZM434 781h18v13h-18ZM434 817h18v13h-18ZM434 853h18v13h-18ZM551 745h18v13h-18ZM531 766h18v13h-18ZM551 766h18v13h-18ZM531 781h18v13h-18ZM551 781h18v13h-18ZM551 817h18v13h-18ZM551 853h18v13h-18ZM799 745h18v13h-18ZM799 781h18v13h-18ZM799 817h18v13h-18ZM779 838h18v13h-18ZM799 838h18v13h-18ZM779 853h18v13h-18ZM799 853h18v13h-18ZM900 838h18v13h-18ZM920 838h18v13h-18ZM900 853h18v13h-18ZM920 853h18v13h-18ZM1021 730h18v13h-18ZM1041 730h18v13h-18ZM1021 745h18v13h-18ZM1041 745h18v13h-18ZM1021 766h18v13h-18ZM1041 766h18v13h-18ZM1021 781h18v13h-18ZM1041 781h18v13h-18ZM1021 802h18v13h-18ZM1041 802h18v13h-18ZM1021 817h18v13h-18ZM1041 817h18v13h-18ZM1021 838h18v13h-18ZM1041 838h18v13h-18ZM1021 853h18v13h-18ZM1041 853h18v13h-18ZM1142 730h18v13h-18ZM1162 730h18v13h-18ZM1142 745h18v13h-18ZM1162 745h18v13h-18ZM1142 766h18v13h-18ZM1162 766h18v13h-18ZM1142 781h18v13h-18ZM1162 781h18v13h-18ZM1142 802h18v13h-18ZM1162 802h18v13h-18ZM1142 817h18v13h-18ZM1162 817h18v13h-18ZM1142 838h18v13h-18ZM1162 838h18v13h-18ZM1142 853h18v13h-18ZM1162 853h18v13h-18ZM1263 730h18v13h-18ZM1283 730h18v13h-18ZM1263 745h18v13h-18ZM1283 745h18v13h-18ZM1263 766h18v13h-18ZM1283 766h18v13h-18ZM1263 781h18v13h-18ZM1283 781h18v13h-18ZM1263 802h18v13h-18ZM1283 802h18v13h-18ZM1263 817h18v13h-18ZM1283 817h18v13h-18ZM1263 838h18v13h-18ZM1283 838h18v13h-18ZM1263 853h18v13h-18ZM1283 853h18v13h-18ZM180 1002h18v13h-18ZM200 1002h18v13h-18ZM180 1017h18v13h-18ZM200 1017h18v13h-18ZM180 1053h18v13h-18ZM200 1053h18v13h-18ZM180 1089h18v13h-18ZM200 1089h18v13h-18ZM297 966h18v13h-18ZM317 966h18v13h-18ZM297 981h18v13h-18ZM317 981h18v13h-18ZM297 1002h18v13h-18ZM317 1002h18v13h-18ZM297 1017h18v13h-18ZM317 1017h18v13h-18ZM297 1038h18v13h-18ZM317 1038h18v13h-18ZM297 1053h18v13h-18ZM317 1053h18v13h-18ZM297 1074h18v13h-18ZM317 1074h18v13h-18ZM297 1089h18v13h-18ZM317 1089h18v13h-18ZM414 966h18v13h-18ZM434 966h18v13h-18ZM414 981h18v13h-18ZM434 981h18v13h-18ZM414 1002h18v13h-18ZM434 1002h18v13h-18ZM414 1017h18v13h-18ZM434 1017h18v13h-18ZM414 1038h18v13h-18ZM434 1038h18v13h-18ZM414 1053h18v13h-18ZM434 1053h18v13h-18ZM414 1074h18v13h-18ZM434 1074h18v13h-18ZM414 1089h18v13h-18ZM434 1089h18v13h-18ZM551 966h18v13h-18ZM531 981h18v13h-18ZM551 981h18v13h-18ZM531 1002h18v13h-18ZM551 1002h18v13h-18ZM531 1017h18v13h-18ZM551 1017h18v13h-18ZM531 1038h18v13h-18ZM551 1038h18v13h-18ZM531 1053h18v13h-18ZM551 1053h18v13h-18ZM531 1074h18v13h-18ZM551 1074h18v13h-18ZM531 1089h18v13h-18ZM551 1089h18v13h-18ZM658 1002h18v13h-18ZM678 1002h18v13h-18ZM658 1017h18v13h-18ZM678 1017h18v13h-18ZM658 1074h18v13h-18ZM678 1074h18v13h-18ZM658 1089h18v13h-18ZM678 1089h18v13h-18ZM777 1002h18v13h-18ZM797 1002h18v13h-18ZM777 1017h18v13h-18ZM797 1017h18v13h-18ZM896 1002h18v13h-18ZM916 1002h18v13h-18ZM896 1017h18v13h-18ZM916 1017h18v13h-18ZM896 1074h18v13h-18ZM916 1074h18v13h-18ZM896 1089h18v13h-18ZM916 1089h18v13h-18ZM1015 1002h18v13h-18ZM1035 1002h18v13h-18ZM1015 1017h18v13h-18ZM1035 1017h18v13h-18ZM1015 1074h18v13h-18ZM1035 1074h18v13h-18ZM1015 1089h18v13h-18ZM1035 1089h18v13h-18ZM1143 1074h18v13h-18ZM1163 1074h18v13h-18ZM1143 1089h18v13h-18ZM1163 1089h18v13h-18ZM1263 1002h18v13h-18ZM1283 1002h18v13h-18ZM1263 1017h18v13h-18ZM1283 1017h18v13h-18Z" fill="#c5d9ef"/>
+<path d="M285 494h18v13h-18ZM352 494h18v13h-18ZM332 509h18v13h-18ZM332 566h18v13h-18ZM352 566h18v13h-18ZM332 602h18v13h-18ZM352 602h18v13h-18ZM527 494h18v13h-18ZM594 494h18v13h-18ZM574 509h18v13h-18ZM574 566h18v13h-18ZM594 566h18v13h-18ZM574 602h18v13h-18ZM594 602h18v13h-18ZM816 494h18v13h-18ZM836 494h18v13h-18ZM816 509h18v13h-18ZM1058 494h18v13h-18ZM1300 494h18v13h-18ZM180 966h18v13h-18Z" fill="#ed9512"/>
+<path d="M305 494h18v13h-18ZM285 509h18v13h-18ZM352 509h18v13h-18ZM547 494h18v13h-18ZM527 509h18v13h-18ZM594 509h18v13h-18ZM769 494h18v13h-18ZM789 494h18v13h-18ZM836 509h18v13h-18ZM1078 494h18v13h-18ZM1058 509h18v13h-18ZM1078 509h18v13h-18ZM1320 494h18v13h-18ZM1300 509h18v13h-18ZM658 730h18v13h-18ZM678 730h18v13h-18ZM658 745h18v13h-18ZM678 745h18v13h-18ZM658 766h18v13h-18ZM678 766h18v13h-18ZM658 781h18v13h-18ZM678 781h18v13h-18ZM658 802h18v13h-18ZM678 802h18v13h-18ZM658 817h18v13h-18ZM678 817h18v13h-18ZM658 838h18v13h-18ZM678 838h18v13h-18ZM658 853h18v13h-18ZM678 853h18v13h-18ZM779 730h18v13h-18ZM799 730h18v13h-18ZM779 745h18v13h-18ZM779 766h18v13h-18ZM799 766h18v13h-18ZM779 781h18v13h-18ZM779 802h18v13h-18ZM799 802h18v13h-18ZM779 817h18v13h-18ZM900 730h18v13h-18ZM920 730h18v13h-18ZM900 745h18v13h-18ZM920 745h18v13h-18ZM900 766h18v13h-18ZM920 766h18v13h-18ZM900 781h18v13h-18ZM920 781h18v13h-18ZM900 802h18v13h-18ZM920 802h18v13h-18ZM900 817h18v13h-18ZM920 817h18v13h-18ZM200 966h18v13h-18ZM180 981h18v13h-18ZM200 981h18v13h-18ZM180 1038h18v13h-18ZM200 1038h18v13h-18ZM180 1074h18v13h-18ZM200 1074h18v13h-18ZM531 966h18v13h-18ZM1143 966h18v13h-18ZM1163 966h18v13h-18ZM1143 981h18v13h-18ZM1163 981h18v13h-18ZM1143 1002h18v13h-18ZM1163 1002h18v13h-18ZM1143 1017h18v13h-18ZM1163 1017h18v13h-18ZM1143 1038h18v13h-18ZM1163 1038h18v13h-18ZM1143 1053h18v13h-18ZM1163 1053h18v13h-18ZM1263 966h18v13h-18ZM1283 966h18v13h-18ZM1263 981h18v13h-18ZM1283 981h18v13h-18ZM1263 1038h18v13h-18ZM1283 1038h18v13h-18ZM1263 1053h18v13h-18ZM1283 1053h18v13h-18ZM1263 1074h18v13h-18ZM1283 1074h18v13h-18ZM1263 1089h18v13h-18ZM1283 1089h18v13h-18Z" fill="#bd384b"/>
+<text x="36" y="1139" font-size="17" text-anchor="start" font-weight="400" fill="#193850">各法保留原停讓。相機及車角測距都是理想假設，沒有量測車機或加裝的 ACC。車側接觸可能發生於車輛停止後。</text>
+</g>
+</svg>
