@@ -1,0 +1,9 @@
+mode,streams,suspected,confirmed,left,right
+clean,104,0,0,0,0
+left4,104,73,68,68,0
+right4,104,73,68,0,68
+left8,104,73,69,69,0
+right8,104,73,68,0,68
+spike,104,73,0,0,0
+old8,104,73,69,0,69
+both8,104,0,0,0,0
