@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 890" role="img" aria-labelledby="title desc">
+<title id="title">第一幀的外接框與三次獨立模擬的後車間隔</title>
+<desc id="desc">左邊和上邊同時相差一像素便跨過停讓判定線。下圖顯示後車間隔到最近距離或首次接觸。</desc>
+<rect width="1100" height="890" fill="#f7fafc"/><g font-family="Noto Sans CJK TC, Noto Sans CJK SC, sans-serif">
+<text x="56.00" y="45.00" font-size="18" fill="#475f70" font-weight="600" text-anchor="start">KITTI 0013   /   第 279 幀起   /   一般反應車   /   傳輸延遲 0.5 秒</text>
+<text x="56.00" y="99.00" font-size="35" fill="#172e43" font-weight="700" text-anchor="start">同一個行人框，兩條邊各移一像素就跨過判定線</text>
+<text x="56.00" y="137.00" font-size="20" fill="#475f70" font-weight="400" text-anchor="start">只改第一幀右側行人框，其餘畫面維持每 2 像素取樣。橫向位置是模型估計值。</text>
+<text x="56.00" y="191.00" font-size="18" fill="#475f70" font-weight="400" text-anchor="start">改動的邊</text>
+<text x="258.00" y="191.00" font-size="18" fill="#475f70" font-weight="400" text-anchor="start">估計位置（公尺）</text>
+<text x="819.00" y="191.00" font-size="18" fill="#475f70" font-weight="400" text-anchor="start">停讓線生效</text>
+<text x="1042.00" y="191.00" font-size="18" fill="#475f70" font-weight="400" text-anchor="end">後車結果</text>
+<path d="M596.00 209.00L596.00 374.00" stroke="#475f70" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="596.00" y="191.00" font-size="18" fill="#475f70" font-weight="600" text-anchor="middle">1.20</text>
+<text x="56.00" y="234.00" font-size="20" fill="#172e43" font-weight="400" text-anchor="start">原框</text>
+<path d="M254.00 228.00L768.00 228.00" stroke="#d2dfe6" stroke-width="1"/>
+<circle cx="307.03" cy="228.00" r="6" fill="#1b5f94" stroke="white" stroke-width="1.5"/>
+<text x="292.03" y="222.00" font-size="17" fill="#1b5f94" font-weight="600" text-anchor="end">1.1737</text>
+<text x="837.00" y="234.00" font-size="20" fill="#1b5f94" font-weight="600" text-anchor="start">0.5 秒</text>
+<text x="1042.00" y="234.00" font-size="20" fill="#1b5f94" font-weight="600" text-anchor="end">餘 25 公分</text>
+<text x="56.00" y="276.00" font-size="20" fill="#172e43" font-weight="400" text-anchor="start">左邊向右</text>
+<path d="M254.00 270.00L768.00 270.00" stroke="#d2dfe6" stroke-width="1"/>
+<circle cx="453.11" cy="270.00" r="6" fill="#1b5f94" stroke="white" stroke-width="1.5"/>
+<text x="438.11" y="264.00" font-size="17" fill="#1b5f94" font-weight="600" text-anchor="end">1.1870</text>
+<text x="837.00" y="276.00" font-size="20" fill="#1b5f94" font-weight="600" text-anchor="start">0.5 秒</text>
+<text x="1042.00" y="276.00" font-size="20" fill="#1b5f94" font-weight="600" text-anchor="end">餘 25 公分</text>
+<text x="56.00" y="318.00" font-size="20" fill="#172e43" font-weight="400" text-anchor="start">上邊向下</text>
+<path d="M254.00 312.00L768.00 312.00" stroke="#d2dfe6" stroke-width="1"/>
+<circle cx="522.41" cy="312.00" r="6" fill="#1b5f94" stroke="white" stroke-width="1.5"/>
+<text x="507.41" y="306.00" font-size="17" fill="#1b5f94" font-weight="600" text-anchor="end">1.1933</text>
+<text x="837.00" y="318.00" font-size="20" fill="#1b5f94" font-weight="600" text-anchor="start">0.5 秒</text>
+<text x="1042.00" y="318.00" font-size="20" fill="#1b5f94" font-weight="600" text-anchor="end">餘 25 公分</text>
+<text x="56.00" y="360.00" font-size="20" fill="#172e43" font-weight="400" text-anchor="start">兩邊一起</text>
+<path d="M254.00 354.00L768.00 354.00" stroke="#d2dfe6" stroke-width="1"/>
+<circle cx="670.80" cy="354.00" r="6" fill="#b7440e" stroke="white" stroke-width="1.5"/>
+<text x="685.80" y="348.00" font-size="17" fill="#b7440e" font-weight="600" text-anchor="start">1.2068</text>
+<text x="837.00" y="360.00" font-size="20" fill="#b7440e" font-weight="600" text-anchor="start">0.6 秒</text>
+<text x="1042.00" y="360.00" font-size="20" fill="#b7440e" font-weight="600" text-anchor="end">4.89 秒追撞</text>
+<path d="M56.00 396.00L1042.00 396.00" stroke="#d2dfe6" stroke-width="1"/>
+<text x="56.00" y="444.00" font-size="27" fill="#172e43" font-weight="700" text-anchor="start">改成全程固定取樣後，後車間隔如何變化</text>
+<text x="56.00" y="479.00" font-size="18" fill="#475f70" font-weight="400" text-anchor="start">後車初距 10 公尺，反應延遲 1.5 秒，最大減速度 2.5 m/s²。各曲線畫到最近點或首次接觸。</text>
+<path d="M108.00 521.00L142.00 521.00" stroke="#1b5f94" stroke-width="4"/>
+<text x="153.00" y="528.00" font-size="19" fill="#1b5f94" font-weight="600" text-anchor="start">每 2 像素取樣</text>
+<path d="M381.00 521.00L415.00 521.00" stroke="#b7440e" stroke-width="4"/>
+<text x="426.00" y="528.00" font-size="19" fill="#b7440e" font-weight="600" text-anchor="start">每 1 像素取樣</text>
+<path d="M656.00 521.00L690.00 521.00" stroke="#007467" stroke-width="4"/>
+<text x="701.00" y="528.00" font-size="19" fill="#007467" font-weight="600" text-anchor="start">每 1 像素，計入取整誤差</text>
+<text x="56.00" y="557.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="start">公尺</text>
+<path d="M112.00 788.00L804.00 788.00" stroke="#475f70" stroke-width="1"/>
+<text x="92.00" y="793.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="end">0.00</text>
+<path d="M112.00 748.00L804.00 748.00" stroke="#d2dfe6" stroke-width="1"/>
+<text x="92.00" y="753.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="end">0.25</text>
+<path d="M112.00 708.00L804.00 708.00" stroke="#d2dfe6" stroke-width="1"/>
+<text x="92.00" y="713.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="end">0.50</text>
+<path d="M112.00 668.00L804.00 668.00" stroke="#d2dfe6" stroke-width="1"/>
+<text x="92.00" y="673.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="end">0.75</text>
+<path d="M112.00 628.00L804.00 628.00" stroke="#d2dfe6" stroke-width="1"/>
+<text x="92.00" y="633.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="end">1.00</text>
+<path d="M112.00 588.00L804.00 588.00" stroke="#d2dfe6" stroke-width="1"/>
+<text x="92.00" y="593.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="end">1.25</text>
+<path d="M112.00 576.80L112.00 788.00" stroke="#d2dfe6" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="112.00" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="middle">4.5</text>
+<path d="M205.50 576.80L205.50 788.00" stroke="#d2dfe6" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="205.50" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="middle">4.6</text>
+<path d="M299.00 576.80L299.00 788.00" stroke="#d2dfe6" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="299.00" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="middle">4.7</text>
+<path d="M392.50 576.80L392.50 788.00" stroke="#d2dfe6" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="392.50" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="middle">4.8</text>
+<path d="M486.00 576.80L486.00 788.00" stroke="#d2dfe6" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="486.00" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="middle">4.9</text>
+<path d="M579.50 576.80L579.50 788.00" stroke="#d2dfe6" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="579.50" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="middle">5.0</text>
+<path d="M673.00 576.80L673.00 788.00" stroke="#d2dfe6" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="673.00" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="middle">5.1</text>
+<path d="M766.50 576.80L766.50 788.00" stroke="#d2dfe6" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="766.50" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="middle">5.2</text>
+<text x="804.00" y="816.00" font-size="16" fill="#475f70" font-weight="400" text-anchor="start">秒</text>
+<polyline points="112.00,678.08 158.75,689.61 205.50,700.15 252.25,709.68 299.00,718.22 345.75,725.74 392.50,732.20 439.25,737.57 486.00,741.82 532.75,744.91 579.50,746.82 626.25,747.74 663.00,747.96" fill="none" stroke="#1b5f94" stroke-width="4"/>
+<circle cx="663.00" cy="747.96" r="6" fill="#1b5f94" stroke="white" stroke-width="1.5"/>
+<path d="M671.00 747.96L831.00 699.00" stroke="#1b5f94" stroke-width="1.3"/>
+<text x="845.00" y="705.00" font-size="19" fill="#1b5f94" font-weight="600" text-anchor="start">最近 25.0 公分</text>
+<polyline points="112.00,572.77 158.75,594.53 205.50,615.29 252.25,635.04 299.00,653.80 345.75,671.56 392.50,688.32 439.25,704.07 486.00,718.83 532.75,732.59 579.50,745.35 626.25,757.10 673.00,767.86 719.75,777.62 766.50,786.37 775.81,788.00" fill="none" stroke="#b7440e" stroke-width="4"/>
+<circle cx="775.81" cy="788.00" r="6" fill="#b7440e" stroke="white" stroke-width="1.5"/>
+<path d="M783.81 788.00L831.00 788.00" stroke="#b7440e" stroke-width="1.3"/>
+<text x="845.00" y="794.00" font-size="19" fill="#b7440e" font-weight="600" text-anchor="start">5.21 秒追撞</text>
+<polyline points="112.00,692.38 158.75,704.91 205.50,716.43 252.25,726.96 299.00,736.48 345.75,745.01 392.50,752.49 439.25,758.90 486.00,764.19 532.75,768.34 579.50,771.32 626.25,773.09 673.00,773.72 688.59,773.75" fill="none" stroke="#007467" stroke-width="4"/>
+<circle cx="688.59" cy="773.75" r="6" fill="#007467" stroke="white" stroke-width="1.5"/>
+<path d="M696.59 773.75L831.00 746.00" stroke="#007467" stroke-width="1.3"/>
+<text x="845.00" y="752.00" font-size="19" fill="#007467" font-weight="600" text-anchor="start">最近 8.9 公分</text>
+<text x="56.00" y="861.00" font-size="17" fill="#475f70" font-weight="400" text-anchor="start">上圖只改第一幀，下圖改全段。皆為合成觀測與假設後車，無實車量測。</text>
+</g></svg>

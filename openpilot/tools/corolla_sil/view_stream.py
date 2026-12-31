@@ -28,12 +28,12 @@ def motion(poses):
   return kitti_motion.Motion(p, p, empty, empty, empty)
 
 
-def predict(points, poses, p2):
+def predict(points, poses, p2, *, forecast=edge_support.predict):
   """Use only the current and five preceding observations in a fixed coordinate system."""
   # The first pose is the identity even when the buffer no longer contains t=0.
   cloud = np.concatenate(points).copy()
   cloud[:, 0] -= len(poses)-len(points)-1
-  check = edge_support.predict(cloud, motion([np.eye(4), *poses[-len(points):]]), p2, start=0)
+  check = forecast(cloud, motion([np.eye(4), *poses[-len(points):]]), p2, start=0)
   current = (cloud[:, 0] == len(points)) & check.selected
   return tuple(sorted(map(float, check.base.reference.z[current])))
 
@@ -53,10 +53,11 @@ def transform(recorded, distance, moving):
 
 class Stream:
   """History is local to one simulated camera and one vehicle trajectory."""
-  def __init__(self, world: view_camera.World, profile: Profile, delay: int):
+  def __init__(self, world: view_camera.World, profile: Profile, delay: int, *, forecast=edge_support.predict):
     if type(delay) is not int or delay not in (2, 3, 5) or len(world.actors) != len(world.scene.poses):
       raise ValueError("Invalid capture clock")
     self.world, self.profile, self.delay = world, profile, delay
+    self.forecast = forecast
     self.tracker = video_tracker.Tracker("guarded", 10.)
     self.poses: list[np.ndarray] = []
     self.points: list[np.ndarray] = []
@@ -83,7 +84,7 @@ class Stream:
     points = moving_projection.points(self.world.p2, [obs])
     points[:, 0] = frame
     self.points.append(points)
-    reports = predict(self.points[-6:], self.poses, self.world.p2) if len(points) else ()
+    reports = predict(self.points[-6:], self.poses, self.world.p2, forecast=self.forecast) if len(points) else ()
     self.reports.append(reports)
     return reports
 
@@ -94,7 +95,7 @@ class Stream:
       raise ValueError("Incomplete camera history")
     np.testing.assert_array_equal(result.cols["x"][::10], self.distances)
     cloud = np.concatenate(self.points)
-    check = edge_support.predict(cloud, motion(self.poses), self.world.p2, start=0)
+    check = self.forecast(cloud, motion(self.poses), self.world.p2, start=0)
     z = check.base.reference.z
     for i, row in enumerate(self.reports):
       expected = np.sort(z[check.selected & (cloud[:, 0] == i)])
@@ -124,8 +125,8 @@ class LiveSelection(Selection):
     return super().at(tick, distance)
 
 
-def run(world, profile, plant, delay):
-  stream = Stream(world, profile, delay)
+def run(world, profile, plant, delay, *, forecast=edge_support.predict):
+  stream = Stream(world, profile, delay, forecast=forecast)
   empty = Virtual(((),)*len(world.actors), False, stopped_hold=12, recheck=True)
   selector = LiveSelection(empty, stream)
 
