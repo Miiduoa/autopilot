@@ -1,0 +1,5 @@
+mode,release_s,front_s,last_line_s,stop_s,stop_m,restart_s,x20_m,speed20_kph,contact_s,impact_kph,person,type,arm,first_stop_s,first_move_s,add_s,until_s,end_s,end_m,stopped,blocked,invalid,rx_invalid
+strip,12.4,15.65227,15.65,16.43,18.5777,17.6,21.84951,12.6544,20.39646,15.50449,2,front,original,5.12,13.33,,,20.39646,23.4,,0,0,0
+strip,12.4,15.65227,15.65,16.74,18.6544,,18.6544,0.0,,,,,add,5.12,13.33,15.7,25.0,25.0,18.6544,True,0,0,0
+long,12.4,15.65227,15.65,16.43,18.5777,17.6,21.84951,12.6544,20.39646,15.50449,2,front,original,5.12,13.33,,,20.39646,23.4,,0,0,0
+long,12.4,15.65227,15.65,16.74,18.6544,,18.6544,0.0,,,,,add,5.12,13.33,15.7,25.0,25.0,18.6544,True,0,0,0
