@@ -123,6 +123,7 @@ class TestCorollaPCS(common.SafetyTestBase):
     Feed a conflicting request directly to the controller. Report the observations without
     assuming the planner would ask for this or the PCM would honor the ACC command.
     """
+    assert self.DBC is not None
     rx = CANParser(self.DBC, [("ACC_CONTROL", 33)], 0)
     control = structs.CarControl(enabled=True, longActive=True)
     control.actuators.longControlState = structs.CarControl.Actuators.LongControlState.pid

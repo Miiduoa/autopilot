@@ -117,7 +117,7 @@ class TestCorollaSim(OpenpilotTestCase):
   @parameterized.expand(BENDS, ids=lambda case: case.scenario.name)
   def test_without_the_steering_limit_curve_speed(self, case: Case):
     params = Params()
-    params.put_bool("SteerLimitSpeed", False)
+    params.put_bool("SteerLimitSpeed", False, block=True)
     r = run(case.scenario)
     assert case.max_speed_at is not None
     position, limit = case.max_speed_at

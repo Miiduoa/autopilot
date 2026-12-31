@@ -175,8 +175,10 @@ class ClosedLoop:
 
     self.params = Params()
     self.params_before = {k: self.params.get(k) for k in scenario.params}
+    # The planner reads these values in its constructor. Queued writes race
+    # that read and can also survive past the end of a short simulation.
     for k, v in scenario.params.items():
-      self.params.put(k, v)
+      self.params.put(k, v, block=True)
 
     self.CI = CarInterface(self.CP, self.CP_SP)
     self.RD = RadarD(self.CP, self.CP_SP, self.CP.radarDelay)
@@ -301,7 +303,7 @@ class ClosedLoop:
         return self._run()
     finally:
       for k, v in self.params_before.items():
-        self.params.remove(k) if v is None else self.params.put(k, v)
+        self.params.remove(k) if v is None else self.params.put(k, v, block=True)
 
   def _run(self) -> Result:
     sc = self.sc
