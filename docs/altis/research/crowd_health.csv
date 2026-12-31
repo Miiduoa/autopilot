@@ -1,0 +1,5 @@
+seq,source,frames,empty,marked,onsets,all_lost_flagged,one_left_flagged,same_as_baseline,same_as_outage_3s
+16,square,209,5,0,191,178,0,True,True
+16,faster,209,0,0,191,181,0,True,True
+17,square,145,0,0,127,105,0,True,True
+17,faster,145,0,0,127,120,0,True,True
