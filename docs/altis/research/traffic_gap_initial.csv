@@ -1,0 +1,7 @@
+kind,history_s,requests,reference,contact,added,removed,earlier,changed_actor,nose,tail,side,vs_half_added,vs_half_removed
+change,0.3,713,46,50,23,19,12,0,3,45,2,5,0
+change,0.5,713,48,45,17,20,11,0,3,40,2,0,0
+change,1.0,713,55,45,9,19,20,0,3,40,2,6,6
+steady,0.3,128,17,20,11,8,6,0,0,20,0,0,0
+steady,0.5,128,17,20,11,8,6,0,0,20,0,0,0
+steady,1.0,128,21,18,6,9,9,0,0,18,0,0,2

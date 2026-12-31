@@ -1,0 +1,13 @@
+kind,motion,response_s,requests,reference,contact,moved,removed,added,earlier,other_id,extra_pair,trade
+change,coast,0.3,713,48,27,69,21,0,0,0,3,3
+change,coast,0.8,713,48,30,67,18,0,0,0,3,3
+change,guard,0.3,713,45,11,146,34,0,0,0,4,3
+change,guard,0.8,713,45,13,127,32,0,0,0,3,3
+change,lag,0.3,713,64,22,193,42,0,0,0,3,3
+change,lag,0.8,713,64,29,184,35,0,0,0,3,3
+steady,coast,0.3,128,17,14,32,3,0,0,0,0,0
+steady,coast,0.8,128,17,14,28,3,0,0,0,0,0
+steady,guard,0.3,128,20,6,42,14,0,0,0,3,3
+steady,guard,0.8,128,20,7,41,13,0,0,0,0,0
+steady,lag,0.3,128,25,10,48,15,0,0,0,0,0
+steady,lag,0.8,128,25,11,47,14,0,0,0,0,0
