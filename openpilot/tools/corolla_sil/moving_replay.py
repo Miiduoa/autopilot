@@ -22,7 +22,7 @@ from openpilot.tools.corolla_sil.kitti_motion import Motion
 from openpilot.tools.corolla_sil.moving_eval import reference
 from openpilot.tools.corolla_sil.moving_gate import BUMPER, Schedule, Selection, Virtual, compare
 from openpilot.tools.corolla_sil.moving_projection import Prediction, anticipate, apply, points, predictions
-from openpilot.tools.corolla_sil.sim import ClosedLoop, Scenario, isolated_params
+from openpilot.tools.corolla_sil.sim import ClosedLoop, Result, Scenario, isolated_params
 
 # Retrospective diagnostic windows including three overlapping approaches
 # to the same crossing. The last annotated frame is included.
@@ -87,11 +87,19 @@ def schedule(start: int, poses: np.ndarray, captures: np.ndarray, prediction: Pr
   return tuple(lines)
 
 
+@dataclass(frozen=True)
+class Decision:
+  candidates: tuple[float, ...]
+  line: float | None
+  acceleration: float
+  stop: bool
+
+
 class Replay(ClosedLoop):
   def __init__(self, lines: Schedule | Virtual, speed: float, plant: str):
     self.lines = lines if isinstance(lines, tuple) else ()
     self.selection = Selection(lines) if isinstance(lines, Virtual) else None
-    self.log: list[tuple[int, bool, bool]] = []
+    self.log: list[Decision] = []
     super().__init__(Scenario("moving", (len(lines) - 1) * .1 + .01, v0=speed, set_speed_kph=max(30, round(speed * 3.6))),
                      plant=PLANTS[plant])
 
@@ -102,8 +110,8 @@ class Replay(ClosedLoop):
     x = self.car.plant.x
     candidates = self.lines[tick // 2] if self.selection is None else self.selection.at(tick, x)
     line = next((bound for bound in candidates if bound > x), None)
-    self.log.append((tick, bool(candidates), line is not None))
     acceleration, stop = forecast(x, v_ego, a_ego, line or 0., line is not None, None)
+    self.log.append(Decision(candidates, line, acceleration, stop))
     self.sc.e2e_accel = ([t], [acceleration])
     radar, model = super()._perceive(t, v_ego, a_ego, states)
     model.action.shouldStop = stop
@@ -111,6 +119,11 @@ class Replay(ClosedLoop):
 
 
 def evaluate(scene: Window, lines: Schedule | Virtual, plant: str) -> dict:
+  return execute(scene, lines, plant)[0]
+
+
+def execute(scene: Window, lines: Schedule | Virtual, plant: str) -> tuple[dict, Result, list[Decision]]:
+  """Retain the unrounded trajectory and actual anonymous 20 Hz decisions for offline audits."""
   with isolated_params():
     loop = Replay(lines, scene.speed, plant)
     result = loop.run()
@@ -121,8 +134,8 @@ def evaluate(scene: Window, lines: Schedule | Virtual, plant: str) -> dict:
   stats = score(scene.gt, result, -BUMPER)
   gps = score(scene.gps_gt, result, -BUMPER)
   end = stats["end_s"]
-  times = [i / 20. for i, active, _ in loop.log if active and i / 20. <= end + 1e-10]
-  waits = [i / 20. for i, _, wait in loop.log if wait and i / 20. <= end + 1e-10]
+  times = [i / 20. for i, d in enumerate(loop.log) if d.candidates and i / 20. <= end + 1e-10]
+  waits = [i / 20. for i, d in enumerate(loop.log) if d.line is not None and i / 20. <= end + 1e-10]
   v = result.cols["v_true"]
   starts = np.flatnonzero((v[:-1] == 0.) & (v[1:] > 0.) & (result.t[1:] <= end + 1e-10)) + 1
   front = result.cols["x"] + BUMPER
@@ -141,7 +154,7 @@ def evaluate(scene: Window, lines: Schedule | Virtual, plant: str) -> dict:
     "passed_ticks": len(times) - len(waits), "occupied_restarts": occupied_starts,
     **stats, "gps_contact": gps["contact"], "gps_contact_s": gps["contact_s"], "gps_impact_kph": gps["impact_kph"],
     **differences,
-  }
+  }, result, loop.log
 
 
 def cases(directory: Path, cache: Path | None, source: str, *, early=False):

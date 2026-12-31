@@ -17,8 +17,17 @@ BUMPER = 1.50
 Schedule = tuple[tuple[float, ...], ...]
 
 
-def swept_depths(captures: np.ndarray, motion: Motion, start: int, end: int) -> Schedule:
-  """At receipt, emit absolute Z in the start camera, before the virtual 35 m depth test.
+def swept_depths(captures: np.ndarray, motion: Motion, start: int, end: int, *, half_width: float = 1.20) -> Schedule:
+  frames, _, z = swept_observations(captures, motion, start, end, half_width=half_width)
+  depths: list[list[float]] = [[] for _ in range(end - start + 1)]
+  for frame, depth in zip(frames, z, strict=True):
+    depths[frame].append(float(depth))
+  return tuple(tuple(sorted(row)) for row in depths)
+
+
+def swept_observations(captures: np.ndarray, motion: Motion, start: int, end: int,
+                       *, half_width: float = 1.20) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+  """Emit relative receipt frame, anonymous capture index and absolute Z in the start camera, before the virtual 35 m depth test.
 
   The regression includes warm history. Only in-window captures with in-window
   delivery may generate candidates. There is no longitudinal extrapolation.
@@ -26,6 +35,8 @@ def swept_depths(captures: np.ndarray, motion: Motion, start: int, end: int) -> 
   n = len(motion.speed)
   if not 0 <= start < end < n:
     raise ValueError("Invalid window")
+  if not math.isfinite(half_width) or half_width < 1.20:
+    raise ValueError("Expected a finite screening band covering the full contact width")
   frames, tracks = capture_ids(captures, n)
   world = apply(motion.integrated[frames], captures[:, 2:])
   velocity = track_velocity(frames, tracks, world)
@@ -34,12 +45,9 @@ def swept_depths(captures: np.ndarray, motion: Motion, start: int, end: int) -> 
   x, _, z = local.T
   vx = np.clip(velocity @ inverse[0, :3], -2.5, 2.5)
   future = x + (LAG * DT + 1.5) * vx
-  crosses = (np.minimum(x, future) <= 1.20) & (np.maximum(x, future) >= -1.20)
+  crosses = (np.minimum(x, future) <= half_width) & (np.maximum(x, future) >= -half_width)
   selected = crosses & (frames >= start) & (frames + LAG <= end)
-  depths: list[list[float]] = [[] for _ in range(end - start + 1)]
-  for frame, depth in zip(frames[selected], z[selected], strict=True):
-    depths[frame + LAG - start].append(float(depth))
-  return tuple(tuple(sorted(row)) for row in depths)
+  return frames[selected] + LAG - start, np.flatnonzero(selected), z[selected]
 
 
 @dataclass(frozen=True)

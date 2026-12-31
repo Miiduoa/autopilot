@@ -29,7 +29,9 @@ def controls(path: Path) -> tuple[tuple[int, int, int], ...]:
   return tuple(windows)
 
 
-def cases(directory: Path, cache: Path | None, source: str, selection: Path | None, *, restart=False):
+def cases(directory: Path, cache: Path | None, source: str, selection: Path | None, *, restart=False, margins=False):
+  if margins and restart:
+    raise ValueError("Margin and stationary extension experiments are separate")
   if selection is not None and source != "public":
     raise ValueError("Control clips require public detections")
   windows = WINDOWS if selection is None else controls(selection)
@@ -55,8 +57,15 @@ def cases(directory: Path, cache: Path | None, source: str, selection: Path | No
         if k != key:
           continue
         scene = window(key, start, end, seq.people, poses)
-        depths = swept_depths(captures, poses, start, end)
         baseline = schedule(start, scene.poses, captures, cross, 3)
+        if margins:
+          # Screening sensitivity only. Neither the contact oracle nor the hold changes.
+          for cm in (150, 180):
+            widened = swept_depths(captures, poses, start, end, half_width=cm / 100.)
+            for plant in PLANTS:
+              yield scene, Virtual(widened, False, reference=baseline), plant, [(name, f"width_{cm}", 3)]
+          continue
+        depths = swept_depths(captures, poses, start, end)
         for method in (("restart",) if restart else ("recenter", "combine")):
           plan = Virtual(depths, combine=method == "combine", reference=baseline, stopped_hold=12 if restart else None)
           for plant in PLANTS:
@@ -70,10 +79,12 @@ def main() -> None:
   parser.add_argument("--cache", type=Path)
   parser.add_argument("--selection", type=Path, help="Use moving_selection.csv instead of the six approaches")
   parser.add_argument("--jobs", type=int, default=2)
-  parser.add_argument("--restart", action="store_true", help="Extend retention only at simulated standstill")
+  mode = parser.add_mutually_exclusive_group()
+  mode.add_argument("--margins", action="store_true", help="Test 1.50 and 1.80 m half-width around the virtual path")
+  mode.add_argument("--restart", action="store_true", help="Extend retention only at simulated standstill")
   parser.add_argument("--csv", type=Path, required=True)
   args = parser.parse_args()
-  tasks = list(cases(args.directory, args.cache, args.source, args.selection, restart=args.restart))
+  tasks = list(cases(args.directory, args.cache, args.source, args.selection, restart=args.restart, margins=args.margins))
   run(tasks, args.jobs, args.csv)
 
 
