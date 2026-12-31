@@ -1,0 +1,5 @@
+seq,source,method,labels,available,matched,alive,person_frames,matched_current_people,covered_people,all_covered,wrong_only,sum_abs_x_m,sum_abs_z_m,inside_abs_x_m,inside_abs_z_m
+15,faster,far,752,719,399,395,82,50,48,15,0,155.316301,301.284606,6.829309,28.150751
+15,faster,cross,752,719,399,395,82,50,48,15,0,155.316301,301.284606,6.829309,28.150751
+19,faster,far,6088,7598,3814,3774,798,628,605,310,38,1000.81452,3147.279477,54.475222,404.536615
+19,faster,cross,6088,7598,3814,3774,798,628,621,320,36,1000.81452,3147.279477,54.475222,404.536615

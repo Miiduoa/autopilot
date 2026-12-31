@@ -20,6 +20,7 @@ from openpilot.tools.corolla_sil.crowd_score import score
 from openpilot.tools.corolla_sil.junction import PLANTS, forecast
 from openpilot.tools.corolla_sil.kitti_motion import Motion
 from openpilot.tools.corolla_sil.moving_eval import reference
+from openpilot.tools.corolla_sil.moving_gate import BUMPER, Schedule, Selection, Virtual, compare
 from openpilot.tools.corolla_sil.moving_projection import Prediction, anticipate, apply, points, predictions
 from openpilot.tools.corolla_sil.sim import ClosedLoop, Scenario, isolated_params
 
@@ -28,8 +29,6 @@ from openpilot.tools.corolla_sil.sim import ClosedLoop, Scenario, isolated_param
 WINDOWS = ((15, 30, 165), (15, 40, 165), (15, 50, 165), (19, 155, 225), (19, 580, 740), (19, 900, 1058))
 COMPARISONS = (("stale", 0), ("integrated", 0), ("trend", 0), ("either", 0), ("either", 3), ("either", 12))
 EARLY = (("far", 0), ("cross", 0), ("cross", 3))
-BUMPER = 1.50
-Schedule = tuple[tuple[float, ...], ...]
 
 
 @dataclass(frozen=True)
@@ -89,8 +88,9 @@ def schedule(start: int, poses: np.ndarray, captures: np.ndarray, prediction: Pr
 
 
 class Replay(ClosedLoop):
-  def __init__(self, lines: Schedule, speed: float, plant: str):
-    self.lines = lines
+  def __init__(self, lines: Schedule | Virtual, speed: float, plant: str):
+    self.lines = lines if isinstance(lines, tuple) else ()
+    self.selection = Selection(lines) if isinstance(lines, Virtual) else None
     self.log: list[tuple[int, bool, bool]] = []
     super().__init__(Scenario("moving", (len(lines) - 1) * .1 + .01, v0=speed, set_speed_kph=max(30, round(speed * 3.6))),
                      plant=PLANTS[plant])
@@ -100,7 +100,7 @@ class Replay(ClosedLoop):
     if tick != len(self.log):
       raise RuntimeError("Discontinuous perception clock")
     x = self.car.plant.x
-    candidates = self.lines[tick // 2]
+    candidates = self.lines[tick // 2] if self.selection is None else self.selection.at(tick, x)
     line = next((bound for bound in candidates if bound > x), None)
     self.log.append((tick, bool(candidates), line is not None))
     acceleration, stop = forecast(x, v_ego, a_ego, line or 0., line is not None, None)
@@ -110,7 +110,7 @@ class Replay(ClosedLoop):
     return radar, model
 
 
-def evaluate(scene: Window, lines: Schedule, plant: str) -> dict:
+def evaluate(scene: Window, lines: Schedule | Virtual, plant: str) -> dict:
   with isolated_params():
     loop = Replay(lines, scene.speed, plant)
     result = loop.run()
@@ -131,6 +131,7 @@ def evaluate(scene: Window, lines: Schedule, plant: str) -> dict:
   j = min(math.floor(10. * end + 1e-9), n)
   recorded = scene.poses[:j + 1]
   dz = result.cols["x"][:10 * j + 1:10] - recorded[:, 2, 3]
+  differences = compare(lines, result.cols["x"], scene.poses, end) if isinstance(lines, Virtual) and lines.reference is not None else {}
   return {
     "seq": scene.key, "start": scene.start, "end": scene.end, "plant": plant,
     "initial_kph": 3.6 * scene.speed, "set_kph": loop.sc.set_speed_kph, "frames_scored": j + 1,
@@ -139,6 +140,7 @@ def evaluate(scene: Window, lines: Schedule, plant: str) -> dict:
     "alert_s": times[0] if times else None, "wait_s": waits[0] if waits else None, "waiting_ticks": len(waits),
     "passed_ticks": len(times) - len(waits), "occupied_restarts": occupied_starts,
     **stats, "gps_contact": gps["contact"], "gps_contact_s": gps["contact_s"], "gps_impact_kph": gps["impact_kph"],
+    **differences,
   }
 
 

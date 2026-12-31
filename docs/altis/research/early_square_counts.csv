@@ -1,0 +1,5 @@
+seq,source,method,labels,available,matched,alive,person_frames,matched_current_people,covered_people,all_covered,wrong_only,sum_abs_x_m,sum_abs_z_m,inside_abs_x_m,inside_abs_z_m
+15,square,far,752,401,332,330,82,40,40,8,2,103.060402,189.298531,4.491563,24.333087
+15,square,cross,752,401,332,330,82,40,40,8,2,103.060402,189.298531,4.491563,24.333087
+19,square,far,6088,4049,2890,2853,798,459,440,199,7,734.562388,1749.047203,38.456356,255.217142
+19,square,cross,6088,4049,2890,2853,798,459,455,204,42,734.562388,1749.047203,38.456356,255.217142

@@ -43,7 +43,7 @@ def apply(transform: np.ndarray, xyz: np.ndarray) -> np.ndarray:
   return np.einsum("nij,nj->ni", transform[:, :3, :3], xyz) + transform[:, :3, 3]
 
 
-def _velocity(frames: np.ndarray, tracks: np.ndarray, world: np.ndarray) -> np.ndarray:
+def track_velocity(frames: np.ndarray, tracks: np.ndarray, world: np.ndarray) -> np.ndarray:
   """Independent three- to six-sample regressions, reset at each gap or ID change."""
   last: dict[int, list[int]] = {}
   result = np.zeros_like(world)
@@ -60,14 +60,19 @@ def _velocity(frames: np.ndarray, tracks: np.ndarray, world: np.ndarray) -> np.n
   return result
 
 
-def predictions(captures: np.ndarray, motion: Motion) -> list[Prediction]:
-  n = len(motion.speed)
+def capture_ids(captures: np.ndarray, n: int) -> tuple[np.ndarray, np.ndarray]:
+  """Validate an ordered single-camera stream and return the frame and track indices."""
   if (captures.ndim != 2 or captures.shape[1] != 5 or not np.isfinite(captures).all() or
       np.any(captures[:, :2] != np.floor(captures[:, :2])) or np.any(captures[:, 1] < 1) or np.any(captures[:, 4] <= 0.) or
       np.any((captures[:, 0] < 0) | (captures[:, 0] >= n)) or np.any(np.diff(captures[:, 0]) < 0.) or
       len(np.unique(captures[:, :2], axis=0)) != len(captures)):
     raise ValueError("Expected unique active tracks, ordered frames and finite points in front of camera")
-  frames, tracks = captures[:, :2].astype(int).T
+  return captures[:, 0].astype(int), captures[:, 1].astype(int)
+
+
+def predictions(captures: np.ndarray, motion: Motion) -> list[Prediction]:
+  n = len(motion.speed)
+  frames, tracks = capture_ids(captures, n)
   xyz = captures[:, 2:]
   xz = xyz[:, [0, 2]]
   now = Prediction("now", np.arange(len(frames)), frames, xz, in_band(xz))
@@ -82,7 +87,7 @@ def predictions(captures: np.ndarray, motion: Motion) -> list[Prediction]:
   # At each target frame only poses up to that frame and detections through
   # its latest delivered capture are available. Only predict lateral motion.
   world = apply(motion.integrated[origin], xyz[index])
-  velocity = _velocity(origin, tracks[index], world)
+  velocity = track_velocity(origin, tracks[index], world)
   rotation = np.linalg.inv(motion.integrated[target])[:, 0, :3]
   lateral = np.einsum("ni,ni->n", rotation, velocity)
   integrated = outputs[-1]
