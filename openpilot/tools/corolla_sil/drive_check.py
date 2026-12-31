@@ -43,6 +43,7 @@ ACC_CONTROL = 0x343
 PRE_COLLISION = 0x283
 # Pair a new TX echo only with a recent camera sample. This log filter is not a vehicle timing specification.
 AEB_MAX_AGE_NS = 50_000_000
+CMD_MAX_AGE_NS = 100_000_000  # diagnostic limit for interpolating the ~33 Hz TX signal across CAN packets
 # openpilot's own messages on this car. panda treats anyone else sending them on the car side as a harness relay that failed
 # to switch (opendbc/safety/modes/toyota.h, check_relay)
 OPENPILOT_ONLY = {0x191: "車道維持轉向 LTA", 0x2E4: "車道維持轉向 LKA", ACC_CONTROL: "ACC 加減速指令", 0x412: "車道維持儀表顯示"}
@@ -171,7 +172,7 @@ def read_drive(msgs: Iterable) -> Drive:
   camera_acc = _Tap("ACC_CONTROL", 2)
   openpilot_acc = CANParser(DBC, [("ACC_CONTROL", 0)], 128)
   aeb_nanos = previous_nanos = None
-  cmd, cancel_req = 0.0, False
+  cmd, cmd_nanos = np.nan, None
   t0 = last_t = None
   toyota_since = openpilot_since = last_openpilot_tx = None
   blocked_first = blocked_last = None
@@ -179,7 +180,7 @@ def read_drive(msgs: Iterable) -> Drive:
   n_can = 0
 
   def replay(packet):
-    nonlocal cmd, cancel_req, aeb_nanos, previous_nanos
+    nonlocal cmd, cmd_nanos, aeb_nanos, previous_nanos
     assert CI is not None and t0 is not None
     nanos, frames, valid = packet
     t = (nanos - t0) * 1e-9
@@ -190,6 +191,10 @@ def read_drive(msgs: Iterable) -> Drive:
     cam_parser = CI.can_parsers[Bus.cam]
     ordered = previous_nanos is None or nanos > previous_nanos
     previous_nanos = nanos
+    usable = ordered and valid and CS.canValid
+    cancel_req = False  # record cancellation as an event, never a latched state
+    if not usable or cmd_nanos is None or nanos - cmd_nanos > CMD_MAX_AGE_NS:
+      cmd, cmd_nanos = np.nan, None
     bad_pcs = pcs and (len(pcs) != 1 or len(pcs[0].dat) != 7 or cam_parser.ts_nanos["PRE_COLLISION"]["FORCE"] != nanos)
     if not (ordered and valid and CS.canValid) or bad_pcs:
       if pcs or aeb_nanos is not None:
@@ -203,14 +208,17 @@ def read_drive(msgs: Iterable) -> Drive:
     for f in frames:
       if (f.src, f.address) != (128, ACC_CONTROL):
         continue
-      if len(f.dat) != 8 or ACC_CONTROL not in openpilot_acc.update([(nanos, [f])]):
+      if not usable or len(f.dat) != 8 or ACC_CONTROL not in openpilot_acc.update([(nanos, [f])]):
+        cmd, cmd_nanos = np.nan, None
         if aeb_nanos is not None:
           d.aeb.invalid += 1
         continue
       sent = openpilot_acc.vl["ACC_CONTROL"]
-      cmd, cancel_req = float(sent["ACCEL_CMD"]), bool(sent["CANCEL_REQ"])
+      accel, cancel = float(sent["ACCEL_CMD"]), bool(sent["CANCEL_REQ"])
+      cancel_req |= cancel
+      cmd, cmd_nanos = (np.nan, None) if cancel else (accel, nanos)
       if aeb_nanos is not None:
-        d.aeb.observe(t, nanos - aeb_nanos, cmd, cancel_req)
+        d.aeb.observe(t, nanos - aeb_nanos, accel, cancel)
       if t > CAMERA_BOOT:
         d.openpilot_acc_type[int(sent["ACC_TYPE"])] += 1
     cam = camera_acc.update([(nanos, frames)])
@@ -220,7 +228,7 @@ def read_drive(msgs: Iterable) -> Drive:
     if pt.ts_nanos["PCM_CRUISE_2"]["LOW_SPEED_LOCKOUT"]:
       d.lockout[int(pt.vl["PCM_CRUISE_2"]["LOW_SPEED_LOCKOUT"])] += 1
     rows.append((t, CS.vEgo, CS.cruiseState.enabled, CS.cruiseState.available, CS.standstill, CS.brakePressed, CS.gasPressed,
-                 CS.accFaulted, CS.canValid, cmd, cancel_req))
+                 CS.accFaulted, usable, cmd, cancel_req))
 
   for msg in msgs:
     which = msg.which()
@@ -242,7 +250,7 @@ def read_drive(msgs: Iterable) -> Drive:
         for f in frames:
           if f.src in d.ids:
             d.ids[f.src][f.address] += 1
-            if f.src == 2 and f.address == ACC_CONTROL and toyota_checksum(f.address, None, bytearray(f.dat)) != f.dat[-1]:
+            if f.src == 2 and f.address == ACC_CONTROL and (len(f.dat) != 8 or toyota_checksum(f.address, None, bytearray(f.dat)) != f.dat[-1]):
               d.camera_acc_bad_checksum += 1
       last_t = t
       if n_can <= FRAME_FINGERPRINT:
@@ -489,7 +497,7 @@ def _dropouts(d: Drive) -> list[tuple[float, float, bool, bool]]:
   out = []
   for i in np.where(d.enabled[:-1] & ~d.enabled[1:])[0]:
     asked = bool(d.brake[max(0, i - 50):i + 20].any() or d.cancel_req[max(0, i - 50):i + 2].any() or not d.available[min(i + 20, len(d.t) - 1)])
-    braking = bool(d.cmd[max(0, i - 100):i + 1].min() < -1.0 and not d.gas[max(0, i - 300):i + 1].any())
+    braking = bool((d.cmd[max(0, i - 100):i + 1] < -1.0).any() and not d.gas[max(0, i - 300):i + 1].any())
     out.append((float(d.t[i]), float(d.v[i]), asked, braking))
   return out
 
@@ -525,11 +533,21 @@ def _stops(d: Drive) -> list[tuple[float, float, str]]:
     if j >= n:
       end = "紀錄結束"
     elif not d.enabled[j]:
-      end = "踩煞車" if d.brake[max(i, j - 50):j + 20].any() or d.cancel_req[max(i, j - 50):j + 2].any() else "自己解除"
+      end = "自己解除"
+      if d.brake[max(i, j - 50):j + 20].any():
+        end = "踩煞車"
+      elif d.cancel_req[max(i, j - 50):j + 2].any():
+        end = "取消請求"
     elif d.gas[max(i, j - 100):j + 1].any():
       end = "踩油門起步"
+    elif not np.isfinite(d.cmd[j]):
+      end = "起步指令資料不足"
+    elif d.cmd[j] < 0.:
+      end = "煞車指令還在卻動了"
+    elif (d.cmd[max(i, j - 100):j + 1] > 0.05).any():
+      end = "自動起步"
     else:
-      end = "自動起步" if d.cmd[max(i, j - 100):j + 1].max() > 0.05 else "煞車指令還在卻動了"
+      end = "未見明確起步請求"
     out.append((float(d.t[i]), float(d.t[min(j, n - 1)] - d.t[i]), end))
   return out
 
@@ -546,10 +564,12 @@ def check_stops(d: Drive) -> Finding:
   summary = f"接合狀態下停住 {len(stops)} 次，最長保持 {longest:.0f} 秒；結束方式：" + "、".join(f"{k} {n} 次" for k, n in ends.most_common()) + "。"
   if ends["自己解除"]:
     t = next(s[0] for s in stops if s[2] == "自己解除")
-    return Finding(FAIL, title, summary + f"第 {t:.0f} 秒起的那次，停住期間定速自己解除了，車子不再被煞住。")
+    return Finding(FAIL, title, summary + f"第 {t:.0f} 秒起的那次，停住期間定速解除。無法由此判定煞車是否保持。")
   if ends["煞車指令還在卻動了"]:
     t = next(s[0] for s in stops if s[2] == "煞車指令還在卻動了")
     return Finding(FAIL, title, summary + f"第 {t:.0f} 秒起的那次，openpilot 還在要求煞住，車子卻動了。")
+  if ends["起步指令資料不足"] or ends["未見明確起步請求"]:
+    return Finding(WARN, title, summary + "有車速恢復但沒有足夠的加速請求紀錄，需核對模組與車端反應。")
   if longest < 30.0:
     return Finding(NOTE, title, summary + "都正常，但最長只停了不到 30 秒，還沒驗證長時間停等。")
   return Finding(OK, title, summary)
@@ -564,10 +584,13 @@ TRACKING_RANGE = (0.55, 1.45)
 def tracking_windows(d: Drive, v_max: float = 100.0) -> list[float]:
   """Measured / requested deceleration over 1.5 s windows of steady braking with no pedal pressed."""
   ratios = []
-  ok = d.enabled & ~d.gas & ~d.brake & (d.v > 1.0) & (d.v < v_max)
+  ok = d.enabled & d.can_valid & np.isfinite(d.cmd) & ~d.cancel_req & ~d.gas & ~d.brake & (d.v > 1.0) & (d.v < v_max)
   for i in range(0, len(d.t) - 150, 100):
     w = slice(i, i + 150)
-    if ok[w].all() and d.cmd[w].std() < 0.08 and d.cmd[w].mean() < -0.3 and d.t[i + 149] - d.t[i] < 1.7:
+    if not ok[w].all() or not 1.3 < d.t[i + 149] - d.t[i] < 1.7:
+      continue
+    dt = np.diff(d.t[w])
+    if (dt > 0.).all() and dt.max() <= .1 and d.cmd[w].std() < 0.08 and d.cmd[w].mean() < -0.3:
       measured = (d.v[i + 149] - d.v[i + 50]) / (d.t[i + 149] - d.t[i + 50])
       ratios.append(float(measured / d.cmd[w].mean()))
   return ratios

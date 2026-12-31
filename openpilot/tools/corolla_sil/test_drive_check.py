@@ -4,6 +4,7 @@ The drive checker must find each kind of interference in a log and stay quiet ab
 The logs come from the simulator: what the device would have recorded had it been in the simulated car, then tampered with the
 way a module in the wiring could.
 """
+import unittest
 from collections import Counter
 
 import numpy as np
@@ -46,7 +47,7 @@ def drive_log(name: str, tamper=None, gps=lambda v: v, **sim_kwargs) -> list:
 
   for i, (nanos, frames) in enumerate(loop.can_log):
     frames = tamper(i, frames) if tamper else frames
-    can = messaging.new_message("can", len(frames))
+    can = messaging.new_message("can", len(frames), valid=True)
     can.logMonoTime = START + nanos
     for c, f in zip(can.can, frames, strict=True):
       c.address, c.dat, c.src = f.address, f.dat, f.src
@@ -244,3 +245,35 @@ class TestPandaWithASecondSender(OpenpilotTestCase):
   @parameterized.expand(["PRE_COLLISION", "PCS_HUD"])
   def test_cameras_messages_from_the_car_side(self, name: str):
     assert self.state(name) == self.state(None)
+
+
+class TestStopEvidence(unittest.TestCase):
+  def test_unknown_and_zero_are_not_braking_or_launch(self):
+    d = synthetic(60)
+    d.standstill[1000:5000] = True
+    for cmd in (np.nan, 0.):
+      d.cmd[5000] = cmd
+      assert dc.check_stops(d).level == dc.WARN
+    d.cmd[4980:5000] = 1.
+    d.cmd[5000] = -1.
+    assert dc.check_stops(d).level == dc.FAIL
+
+  def test_cancel_event_is_not_brake_pedal(self):
+    d = synthetic(60)
+    d.standstill[1000:5000] = True
+    d.enabled[5000:] = False
+    d.cancel_req[4990] = True
+    assert "取消請求" in dc.check_stops(d).detail
+    assert "踩煞車" not in dc.check_stops(d).detail
+
+  def test_tracking_skips_invalid_time_and_commands(self):
+    d = synthetic(2)
+    d.v = 10. - d.t
+    d.cmd[:] = -1.
+    assert len(dc.tracking_windows(d)) == 1
+    for field, value in (("t", .1), ("cmd", np.nan), ("can_valid", False), ("cancel_req", True)):
+      signal = getattr(d, field)
+      original = signal[70]
+      signal[70] = value
+      assert not dc.tracking_windows(d)
+      signal[70] = original

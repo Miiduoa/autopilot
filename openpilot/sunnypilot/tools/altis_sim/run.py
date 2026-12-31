@@ -127,7 +127,7 @@ def main():
   print(table(normal))
   beyond = [r for r in results if "beyond_acc" in r["tags"]]
   if beyond:
-    print("\nbeyond what ACC is allowed to brake (the car's own AEB is what acts here):")
+    print("\nScenarios tagged beyond_acc. Factory AEB intervention is not simulated.")
     print(table(beyond))
   if args.per_scenario:
     print()

@@ -131,3 +131,41 @@ class TestNavigationReplay(unittest.TestCase):
     self.get.assert_not_called()
     self.assertTrue(self.step(20).valid)
     self.get.assert_called_once()
+
+  def test_invalid_position_and_recovery(self):
+    self.assertTrue(self.step(0).valid)
+    for east, south in ((float("nan"), 0.), (0., float("inf")), (10_000_000., 0.), (0., 15_000_000.)):
+      with self.subTest(east=east, south=south):
+        self.assertFalse(self.step(east, south).valid)
+    self.assertEqual(self.engine.last_position, point(0))
+    self.assertTrue(self.step(10).valid)
+    self.get.assert_called_once()
+
+  def test_invalid_destination_clears_previous_guidance(self):
+    for bad in ({}, {"longitude": 0., "latitude": 95.}, {"longitude": True, "latitude": 1.}, {"longitude": float("nan"), "latitude": 0.}):
+      with self.subTest(bad=bad):
+        lon, lat = point(120, 100)
+        self.params["NavDestination"] = {"longitude": lon, "latitude": lat}
+        self.assertTrue(self.step(0).valid)
+        self.params["NavDestination"] = bad
+        count = self.get.call_count
+        self.assertFalse(self.step(10).valid)
+        self.assertIsNone(self.engine.route)
+        self.assertEqual(self.get.call_count, count)
+
+  def test_reject_invalid_route_response(self):
+    response = self.get.return_value
+    good = response.json.return_value
+    steps = good["routes"][0]["legs"][0]["steps"]
+    for bad in ([], [{"geometry": {}}], [dict(steps[0], geometry={"coordinates": [point(0)]})],
+                [steps[0], dict(steps[1], geometry={"coordinates": [point(0), (0., 95.)]})],
+                [steps[0], dict(steps[1], distance=float("nan"))], [dict(steps[0], duration=-1.)]):
+      with self.subTest(bad=bad):
+        self.engine.recompute_hold = 0
+        response.json.return_value = {"routes": [{"legs": [{"steps": bad}]}]}
+        self.assertFalse(self.step(10).valid)
+        self.assertIsNone(self.engine.route)
+        self.assertIsNone(self.engine.route_geometry)
+    self.engine.recompute_hold = 0
+    response.json.return_value = good
+    self.assertTrue(self.step(20).valid)

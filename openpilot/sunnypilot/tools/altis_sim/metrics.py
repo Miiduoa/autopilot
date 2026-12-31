@@ -22,10 +22,16 @@ def lowpass(x, cutoff_hz):
 
 
 def evaluate(out: dict) -> dict:
+  # The virtual plant has no impact physics. Include first contact and discard
+  # subsequent samples before filtering acceleration or looking for restarts.
+  hit = np.flatnonzero(out["gap"] <= 0.)
+  if len(hit):
+    out = {k: v[:hit[0] + 1] for k, v in out.items()}
   t, v, a, gap, lead_v = out["t"], out["v"], out["a"], out["gap"], out["lead_v"]
   n = len(t)
   has_lead = ~np.isnan(gap)
-  m = {"duration": n * DT, "distance": float(out["x"][-1])}
+  duration = float(t[-1] - t[0])
+  m = {"duration": duration, "distance": float(out["x"][-1])}
 
   # *** safety ***
   if has_lead.any():
@@ -33,14 +39,11 @@ def evaluate(out: dict) -> dict:
     with np.errstate(divide="ignore", invalid="ignore"):
       ttc = np.where(has_lead & (closing > 0.1), gap / closing, np.inf)
       headway = np.where(has_lead & (v > 3.0), gap / v, np.inf)
-    hit = np.where(has_lead & (gap <= 0.0))[0]
     m["collision"] = bool(len(hit))
-    # what happens after a collision means nothing, safety numbers are taken up to that point
-    end = hit[0] + 1 if len(hit) else n
-    m["impact_speed"] = float(closing[hit[0]]) if len(hit) else 0.0
-    m["min_gap"] = float(max(np.nanmin(gap[:end]), 0.0))
-    m["min_ttc"] = float(ttc[:end].min())
-    m["min_thw"] = float(headway[:end].min())
+    m["impact_speed"] = max(float(closing[-1]), 0.) if len(hit) else 0.0
+    m["min_gap"] = float(max(np.nanmin(gap), 0.0))
+    m["min_ttc"] = 0. if len(hit) else float(ttc.min())
+    m["min_thw"] = float(max(headway.min(), 0.))
   else:
     m.update(min_gap=np.nan, min_ttc=np.inf, min_thw=np.inf, collision=False, impact_speed=0.0)
   m["max_decel"] = float(-a.min())
@@ -53,7 +56,7 @@ def evaluate(out: dict) -> dict:
   m["n_stops"] = len(stop_idx)
   m["stop_jolt"] = float(np.mean([-a[max(i - 2, 0):i + 1].min() for i in stop_idx])) if len(stop_idx) else np.nan
 
-  jerk = lowpass(np.gradient(a, DT), JERK_CUTOFF_HZ)
+  jerk = lowpass(np.gradient(a, DT), JERK_CUTOFF_HZ) if n > 1 else np.zeros_like(a)
   keep = moving & (t >= WARMUP)
   for i in np.concatenate([stop_idx, start_idx]).astype(int):
     keep[max(0, i - round(STOP_BLANK / DT)):i + round(STOP_BLANK / DT)] = False
@@ -67,7 +70,7 @@ def evaluate(out: dict) -> dict:
 
   # pedal dancing: how often the car goes from driving to braking and back
   pb = out["permit_braking"] > 0.5
-  m["gas_brake_switches_per_min"] = float(np.abs(np.diff(pb.astype(int))).sum() / (n * DT) * 60.0)
+  m["gas_brake_switches_per_min"] = float(np.abs(np.diff(pb.astype(int))).sum() / duration * 60.0) if duration else np.nan
   # reversals of the true acceleration across a +-0.15 dead band
   state, flips = 0, 0
   for x in a[::5]:
@@ -75,7 +78,7 @@ def evaluate(out: dict) -> dict:
     if ns != state and state != 0:
       flips += 1
     state = ns
-  m["accel_reversals_per_min"] = flips / (n * DT) * 60.0
+  m["accel_reversals_per_min"] = flips / duration * 60.0 if duration else np.nan
 
   # *** how well it does the job ***
   if has_lead.any():
@@ -96,7 +99,7 @@ def evaluate(out: dict) -> dict:
         continue
       i0 = still[-1]
       j = np.where(v[i0:] > 0.3)[0]
-      delays.append(j[0] * DT if len(j) else n * DT - t[i0])
+      delays.append(j[0] * DT if len(j) else t[-1] - t[i0])
     m["launch_delay"] = float(np.mean(delays)) if delays else np.nan
     m["launch_delay_max"] = float(np.max(delays)) if delays else np.nan
     # where it comes to rest behind a stopped lead

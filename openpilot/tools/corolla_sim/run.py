@@ -132,8 +132,11 @@ def main():
   if args.suite in ("all", "long"):
     from openpilot.tools.corolla_sim.long_sim import real_lead_scenarios, synthetic_scenarios
     scs = synthetic_scenarios() + real_lead_scenarios(limit=40 if args.quick else None)
-    rows = [m for m in pool_map(_run_long, [(sc, args.variant, PERSONALITIES[args.personality]) for sc in scs], args.jobs) if m is not None]
-    result["long"] = {"summary": summarize_long(rows), "rows": rows}
+    results = pool_map(_run_long, [(sc, args.variant, PERSONALITIES[args.personality]) for sc in scs], args.jobs)
+    rows = [m for m in results if m is not None]
+    unscored = [sc.name for sc, m in zip(scs, results, strict=True) if m is None]
+    result["long"] = {"summary": summarize_long(rows), "rows": rows, "unscored": unscored}
+    print(f"Scored {len(rows)}/{len(scs)} longitudinal scenarios. Unscored replays: {len(unscored)}")
     print_table(f"longitudinal, variant={args.variant}, personality={args.personality}", result["long"]["summary"])
     crashed = [m["name"] for m in rows if m["crash"]]
     if crashed:

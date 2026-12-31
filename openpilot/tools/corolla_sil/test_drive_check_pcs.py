@@ -1,6 +1,8 @@
 """Synthetic rlog packets only. No hardware, planner, or vehicle actuation."""
 import unittest
 
+import numpy as np
+
 from opendbc.can import CANPacker
 from opendbc.car.can_definitions import CanData
 from openpilot.cereal import messaging
@@ -79,3 +81,24 @@ class TestDriveCheckPCS(unittest.TestCase):
   def test_no_intervention_is_not_evidence_of_braking(self):
     self.packet(30, False, self.command(.3))
     self.assertEqual(dc.check_aeb_overlap(dc.read_drive(self.log)).level, dc.NODATA)
+
+  def test_drop_old_commands_and_do_not_latch_cancellation(self):
+    self.packet(30, False, self.command(-1.))
+    self.packet(130, False)
+    self.packet(131, False)
+    self.packet(140, False, self.command(.5, cancel=True))
+    self.packet(150, False)
+    d = dc.read_drive(self.log)
+    np.testing.assert_allclose(d.cmd[-5:], [-1., -1., np.nan, np.nan, np.nan])
+    np.testing.assert_array_equal(d.cancel_req[-5:], [False, False, False, True, False])
+
+  def test_corruption_and_invalid_packets_discard_history(self):
+    tx = self.command(-1.)
+    self.packet(30, False, tx)
+    self.packet(40, False, tx._replace(dat=tx.dat[:-1]))
+    self.packet(50, False)
+    self.packet(60, False, tx, valid=False)
+    self.packet(70, False)
+    d = dc.read_drive(self.log)
+    np.testing.assert_allclose(d.cmd[-5:], [-1., np.nan, np.nan, np.nan, np.nan])
+    self.assertFalse(d.can_valid[-2])

@@ -9,7 +9,7 @@ from openpilot.common.api import API_HOST, Api
 from openpilot.common.params import Params
 from openpilot.common.realtime import Ratekeeper
 from openpilot.common.swaglog import cloudlog
-from openpilot.selfdrive.navigation.helpers import latest_gps_source
+from openpilot.selfdrive.navigation.helpers import latest_gps_source, valid_coordinates
 from openpilot.selfdrive.navigation.route import along_path, local_meters
 
 REROUTE_DISTANCE = 25
@@ -17,6 +17,19 @@ MANEUVER_TRANSITION_THRESHOLD = 10
 REROUTE_COUNTER_MIN = 3
 ROUTE_RESEND_PERIOD = 10  # updates (seconds); a restarted mapsd gets the route within this
 RECOMPUTE_HOLD = 10  # updates (seconds) between route requests
+
+
+def step_geometry(step) -> np.ndarray:
+  for field in ('distance', 'duration'):
+    value = step[field]
+    if type(value) not in (int, float) or not 0 <= value < float('inf'):
+      raise ValueError(f"Invalid route step {field}")
+  points = step['geometry']['coordinates']
+  if len(points) < 2 or not all(valid_coordinates(*p) for p in points):
+    raise ValueError("Invalid route geometry")
+  if not isinstance(step['bannerInstructions'], list):
+    raise ValueError("Invalid route banners")
+  return np.array(points, dtype=np.float64)
 
 
 def set_banner(instruction, banners, distance_to_maneuver):
@@ -69,13 +82,17 @@ class RouteEngine:
       self.send_instruction(gps_ok=source is not None and latest_gps_source(self.sm) == source)
     except Exception:
       cloudlog.exception("navd.failed_to_compute")
+      self.clear_route()
+      self.send_instruction(gps_ok=False)
     # mapsd dedupes repeats, so a periodic resend is how a restarted mapsd gets the route
     if self.route is not route or self.sm.frame % ROUTE_RESEND_PERIOD == 0:
       self.send_route()
 
   def requested_destination(self) -> tuple[float, float] | None:
     destination = self.params.get("NavDestination")
-    return (destination['longitude'], destination['latitude']) if destination is not None else None
+    if isinstance(destination, dict) and valid_coordinates(destination.get('longitude'), destination.get('latitude')):
+      return destination['longitude'], destination['latitude']
+    return None
 
   def recompute_route(self, gps_ok: bool):
     destination = self.requested_destination()
@@ -131,14 +148,18 @@ class RouteEngine:
 
       r = resp.json()
       if len(r['routes']):
-        self.route = r['routes'][0]['legs'][0]['steps']
-        self.route_geometry = [np.array(step['geometry']['coordinates'], dtype=np.float64).reshape((-1, 2)) for step in self.route]
+        route = r['routes'][0]['legs'][0]['steps']
+        if not isinstance(route, list) or not route:
+          raise ValueError("Missing route steps")
+        # Validate the entire response before replacing either half of the route.
+        geometry = [step_geometry(step) for step in route]
+        self.route, self.route_geometry = route, geometry
         self.step_idx = 0
       else:
         cloudlog.warning("Got empty route response")
         self.clear_route()
 
-    except requests.exceptions.RequestException:
+    except (requests.exceptions.RequestException, ValueError, TypeError, KeyError, IndexError):
       cloudlog.exception("failed to get route")
       self.clear_route()
 

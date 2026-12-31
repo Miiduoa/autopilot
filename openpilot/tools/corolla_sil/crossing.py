@@ -73,14 +73,17 @@ class Track:
   vy: float = 0.
   conflict: bool = False
 
+  def velocity(self, now: float, y: float) -> float:
+    if self.last is not None and 0 < round(now - self.last[0], 9) <= 0.6:
+      return (y - self.last[2]) / (now - self.last[0])
+    return 0.
+
   def lead(self, now: float, observation: tuple[float, float] | None, mode: str) -> tuple[float, float] | None:
     if mode not in MODES:
       raise ValueError(mode)
     if observation is not None:
       x, y = observation
-      self.vy = 0.
-      if self.last is not None and 0 < round(now - self.last[0], 9) <= 0.6:
-        self.vy = (y - self.last[2]) / (now - self.last[0])
+      self.vy = self.velocity(now, y)
       self.last = now, x, y
     if self.last is None:
       return None
@@ -166,9 +169,11 @@ class Outcome:
   end_kph: float | None
 
 
-def evaluate(case: Crossing, plant: str, mode: str) -> Outcome:
+def evaluate(case: Crossing, plant: str, mode: str, *, tracker: Track | None = None) -> Outcome:
   with isolated_params():
     loop = CrossingLoop(case, plant, mode)
+    if tracker is not None:
+      loop.track = tracker
     r = loop.run()
   if r.blocked_tx or r.can_invalid or r.safety_invalid or r.disengagements or loop.crossing_x is None:
     raise RuntimeError(f"Invalid SIL run: {r.summary()}, {r.can_invalid=}, {r.safety_invalid=}, {r.disengagements=}")
