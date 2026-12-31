@@ -33,9 +33,12 @@ def track(cache: Path, key: int, source: str, method: str) -> list[np.ndarray]:
   """
   if key not in FRAMES or source not in SOURCES or SAMPLES[key].frames != tuple(range(FRAMES[key])):
     raise ValueError("Expected a complete KITTI 0016 or 0017 sequence and a supported source")
-  tracker = Tracker(method, FPS)
-  detections = cached(cache, key, source)
-  indices = np.searchsorted(detections[:, 0], np.arange(FRAMES[key] + 1))
+  return track_detections(Tracker(method, FPS), cached(cache, key, source), FRAMES[key])
+
+
+def track_detections(tracker: Tracker, detections: np.ndarray, count: int) -> list[np.ndarray]:
+  """Apply a fresh tracker to a validated zero-based cache, including every empty frame."""
+  indices = np.searchsorted(detections[:, 0], np.arange(count + 1))
   result = []
   for frame, (start, end) in enumerate(pairwise(indices), 1):
     obs = detections[start:end, 1:]

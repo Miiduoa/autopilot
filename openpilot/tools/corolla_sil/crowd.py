@@ -19,7 +19,7 @@ from openpilot.tools.corolla_sil.kitti_range import locate
 from openpilot.tools.corolla_sil.kitti_stationary import verify
 from openpilot.tools.corolla_sil.kitti_tracks import FRAMES, SOURCES, track
 from openpilot.tools.corolla_sil.range_replay import DELAY, PERIOD, RangeGate
-from openpilot.tools.corolla_sil.sim import ClosedLoop, Scenario, isolated_params
+from openpilot.tools.corolla_sil.sim import ClosedLoop, Result, Scenario, isolated_params
 from openpilot.tools.corolla_sil.video_eval import associate
 from openpilot.tools.corolla_sil.yielding import FRAME, Reading
 
@@ -166,6 +166,13 @@ def simulate(stream: Stream, policy: str, offset: int, plant: str):
   with isolated_params():
     loop = CrowdLoop(stream, policy, offset, plant)
     result = loop.run()
+  validate(result)
+  if len(result.t) != 10 * (len(stream) - 1) + 1 or loop.memory.next_ms != (len(stream) - 2) * PERIOD:
+    raise RuntimeError("Incomplete capture or delivery timeline")
+  return result, loop.log
+
+
+def validate(result: Result) -> None:
   c = result.cols
   if result.blocked_tx or result.can_invalid or result.safety_invalid or result.disengagements or result.collided:
     raise RuntimeError(f"Invalid longitudinal replay: {result.summary()}")
@@ -173,9 +180,7 @@ def simulate(stream: Stream, policy: str, offset: int, plant: str):
     raise RuntimeError("Unexpected loss of simulated control")
   if not all(np.isfinite(c[key]).all() for key in ("x", "v_true", "a_true", "pcm_cmd")) or np.any(np.diff(c["x"]) < 0.):
     raise RuntimeError("Expected finite forward trace")
-  if len(result.t) != 10 * (len(stream) - 1) + 1 or loop.memory.next_ms != (len(stream) - 2) * PERIOD:
-    raise RuntimeError("Incomplete capture or delivery timeline")
-  return result, loop.log
+
 
 def occupied(gt: np.ndarray, t: float, front: float) -> bool:
   """Scoring only. Any labeled pedestrian center in the next 20 m at this instant?"""

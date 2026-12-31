@@ -43,7 +43,7 @@ SAMPLES = {
 }
 
 
-def images(data: bytes, key: int) -> dict[int, memoryview]:
+def images(data: bytes, key: int, *, sample: Sample | None = None) -> dict[int, memoryview]:
   """Walk only pinned, uncompressed PNG members. No extraction, file paths or network I/O."""
   header = struct.Struct("<4s5H3I2H")
   frames = {}
@@ -63,7 +63,8 @@ def images(data: bytes, key: int) -> dict[int, memoryview]:
       raise ValueError("Corrupt or duplicate frame")
     frames[frame] = payload
     pos += size
-  if tuple(sorted(frames)) != SAMPLES[key].frames:
+  expected = SAMPLES[key] if sample is None else sample
+  if tuple(sorted(frames)) != expected.frames:
     raise ValueError("Incomplete sample")
   return frames
 
@@ -75,7 +76,7 @@ def squares(width: int, height: int) -> list[tuple[int, int, int, int]]:
   return [(x, 0, x + height, height) for x in (round(i * (width - height) / 4) for i in range(5))]
 
 
-def extract(key: int, *, directory: Path, weights: Path, out: Path, square: bool, faster: bool) -> str:
+def extract(key: int, *, directory: Path, weights: Path, out: Path, square: bool, faster: bool, sample: Sample | None = None) -> str:
   torch = import_module("torch")
   vision = import_module("torchvision")
   image = import_module("PIL.Image")
@@ -91,8 +92,8 @@ def extract(key: int, *, directory: Path, weights: Path, out: Path, square: bool
     model = vision.models.detection.ssdlite320_mobilenet_v3_large(weights=None, weights_backbone=None)
     model.load_state_dict(state)
   model.eval()
-  sample = SAMPLES[key]
-  frames = images(verified(directory / f"{key:04d}.part", sample.digest), key)
+  sample = SAMPLES[key] if sample is None else sample
+  frames = images(verified(directory / f"{key:04d}.part", sample.digest), key, sample=sample)
   chunks: dict[str, list[np.ndarray]] = {"square": []} if square else {"full": [], "small": []}
   if faster:
     chunks = {"faster": []}
@@ -115,8 +116,8 @@ def extract(key: int, *, directory: Path, weights: Path, out: Path, square: bool
   return f"{key:04d} {len(frames)} frames, " + ", ".join(f"{len(rows)} {mode}" for mode, rows in results.items())
 
 
-def cached(directory: Path, key: int, mode: str) -> np.ndarray:
-  sample = SAMPLES[key]
+def cached(directory: Path, key: int, mode: str, *, sample: Sample | None = None) -> np.ndarray:
+  sample = SAMPLES[key] if sample is None else sample
   suffix = f"-{mode}" if mode in ("square", "faster") else ""
   digest = FRCNN_SHA if mode == "faster" else MODEL_SHA
   with np.load(directory / f"{key:04d}{suffix}.npz", allow_pickle=False) as cache:
