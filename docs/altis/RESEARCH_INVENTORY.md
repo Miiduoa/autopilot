@@ -1,0 +1,76 @@
+# 離線回歸測試範圍
+
+[研究總表](RESEARCH.md)列出各項實驗，這裡列出如何核對用來回歸的測試清單。**測試通過只表示符合程式內的斷言。** 有些斷言要求重現接觸、誤煞、提示偏差、來不及退出等已知問題。針對結果表的測試也不等於重跑了產生該表的全部行程。
+
+## 每次由原始碼列出清單
+
+[清單程式](../../openpilot/tools/corolla_sil/research_inventory.py)從 `openpilot/tools/corolla_sil` 讀出每個頂層 `test_*.py`，依執行環境和工作量分組。新增檔案預設歸入 core。另加上兩個指定的導航與 PCS 測試模組。若分組重複或列入的檔案不在就報錯。[清單測試](../../openpilot/tools/corolla_sil/test_research_inventory.py)會比較所有檔名及實際分組的聯集和總數，並用暫存目錄確認不會在列清單時執行模組。
+
+這份清單不涵蓋整個 openpilot、sunnypilot 或外部依賴的測試。只會列模組，實際執行依 unittest 的發現規則。手動探查、重新生成 CSV、實景推論與外部資料下載需另依各篇文件執行。
+
+|分組|第 41 輪模組數|範圍|
+|---|---:|---|
+|core|228|226 個本目錄模組，另加 `openpilot.selfdrive.navigation.tests.test_navigation` 與 `opendbc.safety.tests.test_corolla_pcs`|
+|extended|21|先前分批清單漏列的桌面行人、遮蔽、機車、路口、PCS、重啟和追蹤等測試|
+|vision|17|使用另一套 Python 與 CPU 推論套件的車道、雙目、遮擋及影像檢查|
+|long|3|Corolla 完整情境及 ACC 對照、合成行車日誌檢查、地圖資料中斷|
+
+## 執行
+
+在[已完成建置的獨立 Linux 開發環境](RESEARCH.md#重新執行)使用 Bash。需要本機 IPC，導航測試另有本機測試伺服器。部分測試會清理暫存日誌，請使用無個人資料的獨立環境。以下從儲存庫根目錄執行，會列出清單並執行所有分組，包含耗時的整組 long。CPU 環境使用[車道試驗](LANES.md#重現與授權)的版本。
+
+```bash
+(
+  set -e
+  source .venv/bin/activate
+  unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+  p=openpilot.tools.corolla_sil
+  tmp=$(mktemp -d)
+  python -m "$p.research_inventory" counts
+  for group in core extended vision long; do
+    python -m "$p.research_inventory" "$group" > "$tmp/$group"
+    test -s "$tmp/$group"
+  done
+  uv venv --python 3.12 "$tmp/env"
+  cpu="$tmp/env/bin/python"
+  uv pip install --python "$cpu" --only-binary=:all: onnxruntime==1.22.1 opencv-python-headless==4.11.0.86 numpy==2.2.6 pillow==11.3.0
+  for group in core extended vision long; do
+    mapfile -t tests < "$tmp/$group"
+    exe=python
+    if [ "$group" = vision ]; then exe="$cpu"; fi
+    "$exe" -m unittest "${tests[@]}"
+  done
+)
+```
+
+## 第 41 輪實際執行範圍
+
+這輪長時間組別先執行全套地圖失訊及下列六項。保留原有速限、煞車、巡航退出和安全限制。第二個 ACC 測試依照合成情境在前車輸入裡提供行人位置，不測試影像辨識。測試全速域旗標相同或巡航退出後的日誌，不能代替加裝模組在接線上的量測。
+
+```bash
+(
+  set -e
+  source .venv/bin/activate
+  unset LOG_ROOT PARAMS_ROOT OPENPILOT_PREFIX
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+  python -m unittest openpilot.tools.corolla_sil.test_map_dropout
+  python -m unittest -v \
+  openpilot.tools.corolla_sil.test_corolla_sil.TestCorollaSim.test_scenario_56_CORE_limit_drops_to_60_then_a_loop_of_60_m_radius_with_a_queue_in_it_nominal \
+  openpilot.tools.corolla_sil.test_corolla_sil.TestCorollaSim.test_scenario_57_CORE_limit_drops_to_60_then_a_loop_of_60_m_radius_with_a_queue_in_it_pessimistic \
+  openpilot.tools.corolla_sil.test_corolla_sil.TestCorollaSim.test_acc_type_makes_no_difference_0_lead_brakes_to_a_stop_from_60_at_2_5_m_s_2 \
+  openpilot.tools.corolla_sil.test_corolla_sil.TestCorollaSim.test_acc_type_makes_no_difference_13_person_steps_out_30_m_ahead_at_30 \
+  openpilot.tools.corolla_sil.test_drive_check.TestDriveCheck.test_pcm_gives_up_at_low_speed \
+  openpilot.tools.corolla_sil.test_drive_check.TestDriveCheck.test_pcm_locks_out_although_camera_says_full_speed_range
+)
+```
+
+- `extended` 首次執行 158 項，156 項通過，另有兩項導航距離斷言仍沿用舊公式。往北偏 6 m 時，預期約 11.442 m，收到 12 m。再向後偏 0.5 m 時，原斷言預期約 12 m，收到 12.5 m。[路口重播](JUNCTION.md#改用導航距離決定轉彎位置)先獨立檢查東向進度及端點，再與實際訊息和舊公式分開核對。沒有調寬容許誤差來消除失敗，原歷史表仍可重建。 第二次整批 159 項通過。執行期間另加入完整 72 列核對，單獨執行距離模組 6 項通過，扣除重複 5 項後共 160 項。另跑的 289 項導航相關測試也有重疊，未重複計入。
+- [速限地圖中斷](../../openpilot/tools/corolla_sil/test_map_dropout.py)測試兩種模擬車、兩種速限模式，四項都符合斷言。第 2 秒至第 24 秒前停止更新，最後一筆地圖時間戳留在第 1 秒。輔助調速模式下，通過 500 m 的 80 km/h 標誌時，正常資料組車速不超過 82.5 km/h。失訊組在兩套模型都超過 88 km/h，恢復後才降到接近 80 km/h。資訊顯示模式即使速限資訊不同，PCM 命令仍逐筆相同。
+- [車輛情境](../../openpilot/tools/corolla_sil/test_corolla_sil.py)中，限速降低、彎道、排隊同時出現的兩種模型這次都符合原斷言。前車從 60 km/h 煞停與 30 km/h 時前方 30 m 出現行人的兩項對照各用 `ACC_TYPE` 1、2 跑一次。兩種旗標的命令與車速逐筆相同。
+- [合成行車日誌](../../openpilot/tools/corolla_sil/test_drive_check.py)另兩項故意讓低速鎖定生效。回報全速域卻鎖定時，檢查器能標出巡航故障，未進入巡航。回報非全速域的減速情境中，檢查器能指出一次自行解除。這些失敗保留為測試預期結果。
+
+這次長時間組共有 10 項符合斷言，尚未重跑其餘 135 項（情境模組 109 項中跑 4 項、日誌模組 32 項中跑 2 項）。各篇報告中完整閉迴路或影像重算的次數另外列出。
+
+- `core` 先執行 223 個模組的 1,718 項，接著另外 5 個模組 44 項，共 1,762 項。確認兩批沒有重疊且合起來與清單完全相符。`vision` 另執行 100 項。
+- 合計 1,762 + 160 + 100 + 10 = **2,032 項不同的檢查符合斷言**。這是本輪實測範圍，並非所有操作、路況或感測器均已驗證。
