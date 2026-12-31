@@ -43,8 +43,10 @@ SAMPLES = {
 }
 
 
-def images(data: bytes, key: int, *, sample: Sample | None = None) -> dict[int, memoryview]:
+def images(data: bytes, key: int, *, sample: Sample | None = None, camera: int = 2) -> dict[int, memoryview]:
   """Walk only pinned, uncompressed PNG members. No extraction, file paths or network I/O."""
+  if camera not in (2, 3):
+    raise ValueError("Expected a color camera")
   header = struct.Struct("<4s5H3I2H")
   frames = {}
   pos = 0
@@ -53,7 +55,7 @@ def images(data: bytes, key: int, *, sample: Sample | None = None) -> dict[int, 
       raise ValueError("Incomplete member")
     tag, _, flags, method, _, _, crc, size, raw, name_len, extra = header.unpack_from(data, pos)
     pos += header.size
-    match = re.fullmatch(rb"training/image_02/%04d/([0-9]{6})\.png" % key, data[pos:pos + name_len])
+    match = re.fullmatch(rb"training/image_%02d/%04d/([0-9]{6})\.png" % (camera, key), data[pos:pos + name_len])
     if tag != b"PK\x03\x04" or flags or method or raw != size or not match:
       raise ValueError("Unexpected member")
     frame = int(match[1])

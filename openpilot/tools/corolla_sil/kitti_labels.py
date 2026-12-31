@@ -35,10 +35,12 @@ class Sequence:
   people: np.ndarray
 
 
-def _projection(text: str) -> np.ndarray:
-  rows = [line.split()[1:] for line in text.splitlines() if line.split()[:1] == ["P2:"]]
+def _projection(text: str, camera: int = 2) -> np.ndarray:
+  if camera not in (2, 3):
+    raise ValueError("Expected a color camera")
+  rows = [line.split()[1:] for line in text.splitlines() if line.split()[:1] == [f"P{camera}:"]]
   if len(rows) != 1 or len(rows[0]) != 12:
-    raise ValueError("Expected one 3 by 4 P2 matrix")
+    raise ValueError(f"Expected one 3 by 4 P{camera} matrix")
   p2 = np.array(rows[0], dtype=float).reshape(3, 4)
   if (not np.isfinite(p2).all() or not np.array_equal(p2[2, :3], [0., 0., 1.]) or
       p2[0, 0] <= 0. or p2[1, 1] <= 0. or p2[0, 1] != 0. or p2[1, 0] != 0.):
