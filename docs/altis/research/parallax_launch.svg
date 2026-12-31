@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 760" role="img" aria-labelledby="title desc">
+<title id="title">第 107 組，移除接近警示的起步時間比較</title>
+<desc id="desc">拿掉未配對的一次警示，車子便在片尾前零點四八秒起步。四次重播皆未接觸行人。</desc>
+<rect width="1140" height="760" fill="#F8FAFA"/><g font-family="Noto Sans CJK TC, Noto Sans CJK SC, sans-serif">
+<text x="54.0" y="48" font-size="19" fill="#445D70" font-weight="600" text-anchor="start">第 107 組   /   未通報的行人偵測失效   /   桌面模擬</text>
+<text x="54.0" y="105" font-size="39" fill="#142E42" font-weight="700" text-anchor="start">少一筆未配對的警示，車就會在片尾前起步</text>
+<text x="54.0" y="149" font-size="20" fill="#445D70" font-weight="400" text-anchor="start">預測未來 3 秒的橫向移動，警示再保留 2 秒。只刪除指定時點的預告，保留原始物體觀測。</text>
+<path d="M272.0 208 L272.0 615" stroke="#CFDDE2" stroke-width="1"/>
+<text x="272.0" y="198" font-size="16" fill="#445D70" font-weight="500" text-anchor="middle">9.5 秒</text>
+<path d="M394.0 208 L394.0 615" stroke="#CFDDE2" stroke-width="1"/>
+<text x="394.0" y="198" font-size="16" fill="#445D70" font-weight="500" text-anchor="middle">10.5 秒</text>
+<path d="M516.0 208 L516.0 615" stroke="#CFDDE2" stroke-width="1"/>
+<text x="516.0" y="198" font-size="16" fill="#445D70" font-weight="500" text-anchor="middle">11.5 秒</text>
+<path d="M638.0 208 L638.0 615" stroke="#CFDDE2" stroke-width="1"/>
+<text x="638.0" y="198" font-size="16" fill="#445D70" font-weight="500" text-anchor="middle">12.5 秒</text>
+<path d="M760.0 208 L760.0 615" stroke="#CFDDE2" stroke-width="1"/>
+<text x="760.0" y="198" font-size="16" fill="#445D70" font-weight="500" text-anchor="middle">13.5 秒</text>
+<path d="M882.0 208 L882.0 615" stroke="#CFDDE2" stroke-width="1"/>
+<text x="882.0" y="198" font-size="16" fill="#445D70" font-weight="500" text-anchor="middle">14.5 秒</text>
+<path d="M1040.6 208 L1040.6 615" stroke="#CFDDE2" stroke-width="1"/>
+<text x="1040.6" y="198" font-size="16" fill="#445D70" font-weight="500" text-anchor="middle">15.8 秒</text>
+<text x="54.0" y="269" font-size="20" fill="#142E42" font-weight="600" text-anchor="start">接近預告收件</text>
+<circle cx="503.8" cy="262" r="5" fill="#00796C"/>
+<circle cx="516.0" cy="262" r="5" fill="#00796C"/>
+<circle cx="528.2" cy="262" r="5" fill="#00796C"/>
+<circle cx="540.4" cy="262" r="5" fill="#00796C"/>
+<circle cx="552.6" cy="262" r="5" fill="#00796C"/>
+<circle cx="564.8" cy="262" r="5" fill="#00796C"/>
+<circle cx="577.0" cy="262" r="5" fill="#00796C"/>
+<circle cx="784.4" cy="262" r="5" fill="#BA6A12"/>
+<text x="540.4" y="241" font-size="18" fill="#00796C" font-weight="600" text-anchor="middle">配到第 83 號</text>
+<text x="784.4" y="241" font-size="18" fill="#BA6A12" font-weight="600" text-anchor="middle">未配到行人</text>
+<path d="M54.0 298 L1086.0 298" stroke="#CFDDE2" stroke-width="1"/>
+<text x="54.0" y="361" font-size="19" fill="#142E42" font-weight="600" text-anchor="start">全部保留</text>
+<path d="M272.0 355 L1040.6 355" stroke="#33739C" stroke-width="8"/>
+<text x="1040.6" y="338" font-size="18" fill="#225D80" font-weight="600" text-anchor="end">至片尾仍靜止</text>
+<text x="54.0" y="441" font-size="19" fill="#142E42" font-weight="600" text-anchor="start">移除未配對的一筆</text>
+<path d="M272.0 435 L982.0 435" stroke="#33739C" stroke-width="8"/>
+<path d="M982.0 435 L1040.6 435" stroke="#B23B30" stroke-width="8"/>
+<circle cx="982.0" cy="435" r="8" fill="#B23B30"/>
+<text x="982.0" y="418" font-size="18" fill="#B23B30" font-weight="600" text-anchor="end">15.32 秒起步，前進 0.027 m</text>
+<text x="54.0" y="521" font-size="19" fill="#142E42" font-weight="600" text-anchor="start">移除第 83 號七筆</text>
+<path d="M272.0 515 L689.2 515" stroke="#33739C" stroke-width="8"/>
+<path d="M689.2 515 L1040.6 515" stroke="#B23B30" stroke-width="8"/>
+<circle cx="689.2" cy="515" r="8" fill="#B23B30"/>
+<text x="689.2" y="498" font-size="18" fill="#B23B30" font-weight="600" text-anchor="end">12.92 秒起步，前進 4.269 m</text>
+<text x="54.0" y="601" font-size="19" fill="#142E42" font-weight="600" text-anchor="start">移除全部八筆</text>
+<path d="M272.0 595 L689.2 595" stroke="#33739C" stroke-width="8"/>
+<path d="M689.2 595 L1040.6 595" stroke="#B23B30" stroke-width="8"/>
+<circle cx="689.2" cy="595" r="8" fill="#B23B30"/>
+<text x="689.2" y="578" font-size="18" fill="#B23B30" font-weight="600" text-anchor="end">12.92 秒起步，前進 4.269 m</text>
+<path d="M54.0 640 L1086.0 640" stroke="#CFDDE2" stroke-width="1"/>
+<text x="54.0" y="686" font-size="19" fill="#445D70" font-weight="400" text-anchor="start">藍線為停車，紅線為起步後的觀察時間。四次都沒有行人接觸，其中兩次在車前有人時起步。</text>
+<text x="54.0" y="721" font-size="19" fill="#445D70" font-weight="400" text-anchor="start">第 13.7 秒的訊號來源未明。配對只在事後檢查位置，不能證明感測器辨識出行人。</text>
+</g></svg>

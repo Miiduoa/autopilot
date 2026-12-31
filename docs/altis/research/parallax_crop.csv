@@ -1,0 +1,13 @@
+seq,view,samples,paired,predicted,occluded
+15,full,72,45,28,23
+all,full,664,554,326,176
+19,full,304,264,123,67
+19,partial,43,25,12,0
+all,partial,48,27,12,0
+19,none,1,0,0,0
+all,none,2,0,0,0
+16,full,190,168,141,57
+17,full,95,74,34,28
+17,none,1,0,0,0
+17,partial,5,2,0,0
+14,full,3,3,0,1

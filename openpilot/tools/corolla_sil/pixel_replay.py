@@ -149,6 +149,13 @@ def run(case, start, fault, config, grids, *, substitute=None):
     if len(substitute) != len(data)-cut:
       raise ValueError("Incomplete negative control")
     data[cut:] = substitute
+  return simulate(case, start, fault, config, world, data)
+
+
+def simulate(case, start, fault, config, world, data):
+  """Run the same desktop loop with precomputed observations, one finite x,z cloud per capture."""
+  if len(data) != len(world.scene.poses) or any(a.ndim != 2 or a.shape[1] != 2 or not np.isfinite(a).all() for a in data):
+    raise ValueError("Incomplete stereo observations")
   sensor = con.Pair(world, fault, start)
   stream = view_stream.Stream(replace(world, camera=sensor), view_replay.PROFILES["live40"], case.delay)
   empty = Virtual(((),)*len(data), False, stopped_hold=12, recheck=True)

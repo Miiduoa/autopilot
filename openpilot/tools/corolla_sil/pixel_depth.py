@@ -37,23 +37,26 @@ def xyz(u, v, disparity, left, right):
   return x, y, depth
 
 
-def support(x, y, z, focal_product):
+def support(x, y, z, focal_product, *, radius=12):
   """Minimum projected area across three vertical bands in overlapping .4 x 1 m columns."""
   if (x.ndim != 1 or x.shape != y.shape or x.shape != z.shape or not np.isfinite([x, y, z]).all()
       or not np.isfinite(focal_product) or focal_product <= 0):
     raise ValueError("Expected finite aligned 3D points and camera calibration")
-  keep = (x >= -1.4) & (x < 1.4) & (y >= -.15) & (y < 1.05) & (z >= 2.5) & (z < 20.5)
-  i = np.floor(x[keep]*10).astype(int)+14
+  if type(radius) is not int or not 1 <= radius <= 100:
+    raise ValueError("Expected a half width in decimetres")
+  limit, width = (radius+2)/10., 2*radius+4
+  keep = (x >= -limit) & (x < limit) & (y >= -.15) & (y < 1.05) & (z >= 2.5) & (z < 20.5)
+  i = np.floor(x[keep]*10).astype(int)+radius+2
   j = np.floor(z[keep]*4).astype(int)-10
   band = np.searchsorted([.25, .65], y[keep], side="right")
   weight = z[keep]**2/focal_product
-  bins = np.bincount((band*28+i)*72+j, weights=weight, minlength=3*28*72).reshape(3, 28, 72)
+  bins = np.bincount((band*width+i)*72+j, weights=weight, minlength=3*width*72).reshape(3, width, 72)
   integral = np.pad(bins.cumsum(1).cumsum(2), ((0, 0), (1, 0), (1, 0)))
   area = integral[:, 4:, 4:]-integral[:, :-4, 4:]-integral[:, 4:, :-4]+integral[:, :-4, :-4]
   return np.round(np.maximum(0., area.min(axis=0)), 6)
 
 
-def surfaces(raw, left, right, scale=1):
+def surfaces(raw, left, right, scale=1, *, radius=12):
   """OpenCV 1/16 pixel disparity, positive candidates only. This is not a pedestrian classifier."""
   if raw.ndim != 2 or raw.dtype != np.int16:
     raise ValueError("Expected a fixed point disparity map")
@@ -64,7 +67,7 @@ def surfaces(raw, left, right, scale=1):
   if scale == 2:
     u, v = u*2+96.5, v*2+98.5
   x, y, z = xyz(u, v, disparity, left, right)
-  return support(x, y, z, left[0, 0]*left[1, 1]/scale**2)
+  return support(x, y, z, left[0, 0]*left[1, 1]/scale**2, radius=radius)
 
 
 def decode(cv, data, sample, scale):
@@ -76,7 +79,7 @@ def decode(cv, data, sample, scale):
   return image
 
 
-def calculate(directory, parts, key, scale, lags=LAGS):
+def calculate(directory, parts, key, scale, lags=LAGS, *, radius=12):
   cv = import_module("cv2")
   cv.setNumThreads(1)
   cv.ocl.setUseOpenCL(False)
@@ -87,7 +90,7 @@ def calculate(directory, parts, key, scale, lags=LAGS):
   stereo = cv.StereoSGBM_create(minDisparity=16//scale, numDisparities=128//scale, blockSize=5, P1=200, P2=800,
                                disp12MaxDiff=1, preFilterCap=31, uniquenessRatio=10, speckleWindowSize=60//scale**2,
                                speckleRange=2, mode=cv.STEREO_SGBM_MODE_SGBM)
-  result = np.zeros((len(lags), len(source), len(X), len(Z)), dtype=np.float32)
+  result = np.zeros((len(lags), len(source), 2*radius+1, len(Z)), dtype=np.float32)
   history = []
   for i in sample.frames:
     a = decode(cv, source[i], sample, scale)
@@ -95,7 +98,7 @@ def calculate(directory, parts, key, scale, lags=LAGS):
     history = history[-(max(lags)+1):]
     for slot, delay in enumerate(lags):
       if i >= delay:
-        result[slot, i] = surfaces(stereo.compute(a, history[-1-delay]), left, right, scale)
+        result[slot, i] = surfaces(stereo.compute(a, history[-1-delay]), left, right, scale, radius=radius)
   return result
 
 

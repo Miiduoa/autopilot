@@ -1,0 +1,9 @@
+keep_s,omit,run,fault,mode,shared_s,changed_s,positive,first_s,last_s,max_dz_m,added,first_hold_s,delay_s,stop_s,until_s,starts,launch_s,move_s,travel_m,rear_s,at_launch,occupied,contact_s,contact_type,contact_ids,impact_kph,gps_at_launch,gps_occupied,gps_contact_s,gps_contact_type,gps_contact_ids,gps_impact_kph
+2.0,all,107,unmarked,long,15.8,,74,3.0,13.7,2.1564,222,4.7,0.5,2.93,15.8,0,,,0.0,,,0,,,,,,0,,,,
+2.0,first,107,unmarked,long,15.8,11.7,67,3.0,13.7,2.1564,140,4.7,0.5,2.93,15.8,1,12.92,13.69,4.26921,,-,0,,,,,83,1,,,,
+2.0,last,107,unmarked,long,15.8,14.1,73,3.0,12.0,2.1564,188,4.7,0.5,2.93,15.8,1,15.32,,0.02691,,-,0,,,,,-,0,,,,
+2.0,both,107,unmarked,long,15.8,11.7,66,3.0,9.6,2.1564,140,4.7,0.5,2.93,15.8,1,12.92,13.69,4.26921,,-,0,,,,,83,1,,,,
+2.5,all,107,unmarked,long,15.8,,74,3.0,13.7,2.1564,223,4.7,0.5,2.93,15.8,0,,,0.0,,,0,,,,,,0,,,,
+2.5,first,107,unmarked,long,15.8,12.2,67,3.0,13.7,2.1564,150,4.7,0.5,2.93,15.8,1,13.43,14.2,2.55895,,83,1,,,,,83,1,,,,
+2.5,last,107,unmarked,long,15.8,14.6,73,3.0,12.0,2.1564,198,4.7,0.5,2.93,15.8,0,,,0.0,,,0,,,,,,0,,,,
+2.5,both,107,unmarked,long,15.8,12.2,66,3.0,9.6,2.1564,150,4.7,0.5,2.93,15.8,1,13.43,14.2,2.55895,,83,1,,,,,83,1,,,,
