@@ -1,0 +1,2 @@
+seq,start,delay,rule,previous_id,active,alert_s,wait_s,waiting_ticks,stop_s,restart_s,contact_s,impact_kph,terminal_stop,peak_decel,plan_s,pcm_s,decel_s,gap_s,min_kph,remain_m,clear_min_kph,clear_end_kph,clear_peak_decel
+0,0,0,steady_20,12,131,0.0,0.0,261,5.12,,,,True,1.63342,0.51,0.63,0.79,,0.0,2.70255,0.0,0.0,1.63342
