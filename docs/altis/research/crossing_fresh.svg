@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1322" viewBox="0 0 1400 1322">
+<title>攔下重送或提早減速，能否避開行人？</title>
+<rect width="1400" height="1322" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, sans-serif">
+<text x="40" y="57" font-size="34" text-anchor="start" font-weight="700" fill="#19374d">攔下重送或提早減速，能否避開行人？</text>
+<text x="40" y="102" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">每列 24 組橫穿，每種路邊對照各 12 組。計至首次接觸或第 35 秒，數字越小越好。橫線表示沒有這項試驗。</text>
+<text x="600" y="156" font-size="21" text-anchor="middle" font-weight="700" fill="#ad352e">橫穿接觸</text>
+<text x="815" y="156" font-size="21" text-anchor="middle" font-weight="700" fill="#975500">靜止多停</text>
+<text x="1030" y="156" font-size="21" text-anchor="middle" font-weight="700" fill="#975500">雙幀誤停</text>
+<text x="1245" y="156" font-size="21" text-anchor="middle" font-weight="700" fill="#975500">三幀誤停</text>
+<text x="40" y="202" font-size="23" text-anchor="start" font-weight="700" fill="#145577">一　車角資料重送</text>
+<path d="M40.00 218.00L1350.00 218.00" stroke="#145577" stroke-width="2" stroke-dasharray="none"/>
+<text x="60" y="250" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">正常傳送，核對行程</text>
+<path d="M514.00 243.00L686.00 243.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="250" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">0 / 24</text>
+<path d="M729.00 243.00L901.00 243.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="250" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<text x="1030" y="250" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="1245" y="250" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="60" y="295" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">正常傳送，再查內容重複</text>
+<path d="M514.00 288.00L686.00 288.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="295" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">0 / 24</text>
+<path d="M729.00 288.00L901.00 288.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M729.00 288.00L901.00 288.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="295" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">12 / 12</text>
+<text x="1030" y="295" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="1245" y="295" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="60" y="340" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">重貼時間與編號，只核對外層</text>
+<path d="M514.00 333.00L686.00 333.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M514.00 333.00L585.67 333.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="340" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">10 / 24</text>
+<path d="M729.00 333.00L901.00 333.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="340" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<text x="1030" y="340" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="1245" y="340" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="60" y="385" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">重貼時間與編號，再核對行程</text>
+<path d="M514.00 378.00L686.00 378.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="385" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">0 / 24</text>
+<path d="M729.00 378.00L901.00 378.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M729.00 378.00L901.00 378.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="385" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">12 / 12</text>
+<text x="1030" y="385" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="1245" y="385" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="60" y="430" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">連行程也更新，核對行程</text>
+<path d="M514.00 423.00L686.00 423.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M514.00 423.00L585.67 423.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="430" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">10 / 24</text>
+<path d="M729.00 423.00L901.00 423.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="430" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<text x="1030" y="430" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="1245" y="430" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="60" y="475" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">連行程也更新，再查內容重複</text>
+<path d="M514.00 468.00L686.00 468.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="475" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">0 / 24</text>
+<path d="M729.00 468.00L901.00 468.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M729.00 468.00L901.00 468.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="475" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">12 / 12</text>
+<text x="1030" y="475" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="1245" y="475" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="40" y="537" font-size="23" text-anchor="start" font-weight="700" fill="#145577">二　行人先移動、停步一秒，再橫穿</text>
+<path d="M40.00 553.00L1350.00 553.00" stroke="#145577" stroke-width="2" stroke-dasharray="none"/>
+<text x="60" y="586" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">完整觀測</text>
+<path d="M514.00 579.00L686.00 579.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="586" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">0 / 24</text>
+<path d="M729.00 579.00L901.00 579.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="586" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<text x="1030" y="586" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="1245" y="586" font-size="17" text-anchor="middle" font-weight="400" fill="#73808c">—</text>
+<text x="60" y="631" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">漏看最初兩幀</text>
+<path d="M514.00 624.00L686.00 624.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M514.00 624.00L686.00 624.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="631" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">24 / 24</text>
+<path d="M729.00 624.00L901.00 624.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="631" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<path d="M944.00 624.00L1116.00 624.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="1030" y="631" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<path d="M1159.00 624.00L1331.00 624.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="1245" y="631" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<text x="60" y="676" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">消失時先減速</text>
+<path d="M514.00 669.00L686.00 669.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="676" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">0 / 24</text>
+<path d="M729.00 669.00L901.00 669.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M729.00 669.00L757.67 669.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="676" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">2 / 12</text>
+<path d="M944.00 669.00L1116.00 669.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M944.00 669.00L1116.00 669.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="1030" y="676" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">12 / 12</text>
+<path d="M1159.00 669.00L1331.00 669.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1159.00 669.00L1331.00 669.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="1245" y="676" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">12 / 12</text>
+<text x="60" y="721" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">重新出現時比位置</text>
+<path d="M514.00 714.00L686.00 714.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M514.00 714.00L614.33 714.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="721" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">14 / 24</text>
+<path d="M729.00 714.00L901.00 714.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="721" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<path d="M944.00 714.00L1116.00 714.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M944.00 714.00L1116.00 714.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="1030" y="721" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">12 / 12</text>
+<path d="M1159.00 714.00L1331.00 714.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1159.00 714.00L1331.00 714.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="1245" y="721" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">12 / 12</text>
+<text x="60" y="766" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">等重現後三筆確認</text>
+<path d="M514.00 759.00L686.00 759.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M514.00 759.00L657.33 759.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="600" y="766" font-size="19" text-anchor="middle" font-weight="700" fill="#ad352e">20 / 24</text>
+<path d="M729.00 759.00L901.00 759.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="815" y="766" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<path d="M944.00 759.00L1116.00 759.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="1030" y="766" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">0 / 12</text>
+<path d="M1159.00 759.00L1331.00 759.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1159.00 759.00L1331.00 759.00" stroke="#f8dfac" stroke-width="34" stroke-dasharray="none"/>
+<text x="1245" y="766" font-size="19" text-anchor="middle" font-weight="700" fill="#975500">12 / 12</text>
+<path d="M40.00 802.00L1350.00 802.00" stroke="#cee0ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="40" y="846" font-size="19" text-anchor="start" font-weight="400" fill="#19374d">接觸包含車速為零時的車側接觸。多停指第二人沒有移動，車子卻再次停下。雙幀、三幀是向內錯報 30 cm 的次數。</text>
+<text x="40" y="912" font-size="23" text-anchor="start" font-weight="700" fill="#145577">三　保留原感測和行車軌跡，將行人真實位置往車輛方向移近</text>
+<path d="M40.00 928.00L1350.00 928.00" stroke="#145577" stroke-width="2" stroke-dasharray="none"/>
+<text x="60" y="970" font-size="19" text-anchor="start" font-weight="400" fill="#145577">每格 24 組的接觸數</text>
+<text x="364" y="970" font-size="20" text-anchor="middle" font-weight="700" fill="#145577">0 cm</text>
+<text x="60" y="1016" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">完整觀測</text>
+<path d="M299.00 1009.00L429.00 1009.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="364" y="1016" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">0</text>
+<text x="60" y="1060" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">漏看最初兩幀</text>
+<path d="M299.00 1053.00L429.00 1053.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M299.00 1053.00L429.00 1053.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="364" y="1060" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<text x="60" y="1104" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">消失時先減速</text>
+<path d="M299.00 1097.00L429.00 1097.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="364" y="1104" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">0</text>
+<text x="60" y="1148" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">重現時比位置</text>
+<path d="M299.00 1141.00L429.00 1141.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M299.00 1141.00L374.83 1141.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="364" y="1148" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">14</text>
+<text x="60" y="1192" font-size="20" text-anchor="start" font-weight="400" fill="#19374d">三筆確認</text>
+<path d="M299.00 1185.00L429.00 1185.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M299.00 1185.00L407.33 1185.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="364" y="1192" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">20</text>
+<text x="514" y="970" font-size="20" text-anchor="middle" font-weight="700" fill="#145577">5 cm</text>
+<path d="M449.00 1009.00L579.00 1009.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="514" y="1016" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">0</text>
+<path d="M449.00 1053.00L579.00 1053.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M449.00 1053.00L579.00 1053.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="514" y="1060" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M449.00 1097.00L579.00 1097.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="514" y="1104" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">0</text>
+<path d="M449.00 1141.00L579.00 1141.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M449.00 1141.00L557.33 1141.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="514" y="1148" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">20</text>
+<path d="M449.00 1185.00L579.00 1185.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M449.00 1185.00L579.00 1185.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="514" y="1192" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<text x="664" y="970" font-size="20" text-anchor="middle" font-weight="700" fill="#145577">10 cm</text>
+<path d="M599.00 1009.00L729.00 1009.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<text x="664" y="1016" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">0</text>
+<path d="M599.00 1053.00L729.00 1053.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M599.00 1053.00L729.00 1053.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="664" y="1060" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M599.00 1097.00L729.00 1097.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M599.00 1097.00L631.50 1097.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="664" y="1104" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">6</text>
+<path d="M599.00 1141.00L729.00 1141.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M599.00 1141.00L729.00 1141.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="664" y="1148" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M599.00 1185.00L729.00 1185.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M599.00 1185.00L729.00 1185.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="664" y="1192" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<text x="814" y="970" font-size="20" text-anchor="middle" font-weight="700" fill="#145577">15 cm</text>
+<path d="M749.00 1009.00L879.00 1009.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M749.00 1009.00L759.83 1009.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="814" y="1016" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">2</text>
+<path d="M749.00 1053.00L879.00 1053.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M749.00 1053.00L879.00 1053.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="814" y="1060" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M749.00 1097.00L879.00 1097.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M749.00 1097.00L814.00 1097.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="814" y="1104" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">12</text>
+<path d="M749.00 1141.00L879.00 1141.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M749.00 1141.00L879.00 1141.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="814" y="1148" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M749.00 1185.00L879.00 1185.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M749.00 1185.00L879.00 1185.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="814" y="1192" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<text x="964" y="970" font-size="20" text-anchor="middle" font-weight="700" fill="#145577">20 cm</text>
+<path d="M899.00 1009.00L1029.00 1009.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M899.00 1009.00L964.00 1009.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="964" y="1016" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">12</text>
+<path d="M899.00 1053.00L1029.00 1053.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M899.00 1053.00L1029.00 1053.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="964" y="1060" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M899.00 1097.00L1029.00 1097.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M899.00 1097.00L964.00 1097.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="964" y="1104" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">12</text>
+<path d="M899.00 1141.00L1029.00 1141.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M899.00 1141.00L1029.00 1141.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="964" y="1148" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M899.00 1185.00L1029.00 1185.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M899.00 1185.00L1029.00 1185.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="964" y="1192" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<text x="1114" y="970" font-size="20" text-anchor="middle" font-weight="700" fill="#145577">30 cm</text>
+<path d="M1049.00 1009.00L1179.00 1009.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1049.00 1009.00L1114.00 1009.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1114" y="1016" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">12</text>
+<path d="M1049.00 1053.00L1179.00 1053.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1049.00 1053.00L1179.00 1053.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1114" y="1060" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M1049.00 1097.00L1179.00 1097.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1049.00 1097.00L1157.33 1097.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1114" y="1104" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">20</text>
+<path d="M1049.00 1141.00L1179.00 1141.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1049.00 1141.00L1179.00 1141.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1114" y="1148" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M1049.00 1185.00L1179.00 1185.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1049.00 1185.00L1179.00 1185.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1114" y="1192" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<text x="1264" y="970" font-size="20" text-anchor="middle" font-weight="700" fill="#145577">40 cm</text>
+<path d="M1199.00 1009.00L1329.00 1009.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1199.00 1009.00L1329.00 1009.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1264" y="1016" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M1199.00 1053.00L1329.00 1053.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1199.00 1053.00L1329.00 1053.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1264" y="1060" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M1199.00 1097.00L1329.00 1097.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1199.00 1097.00L1329.00 1097.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1264" y="1104" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M1199.00 1141.00L1329.00 1141.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1199.00 1141.00L1329.00 1141.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1264" y="1148" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<path d="M1199.00 1185.00L1329.00 1185.00" stroke="#f0f4f7" stroke-width="34" stroke-dasharray="none"/>
+<path d="M1199.00 1185.00L1329.00 1185.00" stroke="#f8c9c2" stroke-width="34" stroke-dasharray="none"/>
+<text x="1264" y="1192" font-size="20" text-anchor="middle" font-weight="700" fill="#ad352e">24</text>
+<text x="40" y="1253" font-size="19" text-anchor="start" font-weight="400" fill="#19374d">第三項是第二項的幾何敏感度分析，沒有重新生成影像。橫穿與停步的時間不變，只改動第二人沿車道方向的位置。</text>
+<text x="40" y="1292" font-size="19" text-anchor="start" font-weight="400" fill="#19374d">第一、二項的起步時刻與動作不同。只比較同批同劇本，不能推估道路事故率。假想感測器和合成預測均未上車。</text>
+</g>
+</svg>
